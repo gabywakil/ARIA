@@ -9,7 +9,7 @@ import { CATEGORIES, imageSrc, money } from '../data/products'
 import refsInfo from '../data/refs-count.json'
 import { BRANDS, FAQ, STEPS } from '../data/site'
 import { useFluidRail } from '../hooks/useFluidRail'
-import { SpringValue, reducedMotion } from '../lib/spring'
+import { reducedMotion } from '../lib/spring'
 import { useStore } from '../state/store'
 import './home.css'
 
@@ -18,62 +18,41 @@ import './home.css'
    Giran con el cursor (resortes) y se separan al hacer scroll.
    ===================================================================== */
 
-const HERO_LAYERS = [
-  { image: 'cummins', slug: 'cummins-generador-residencial-con-transferencia-automatica', cls: 'hl--back', depth: 0.35 },
-  { image: 'terralord', slug: 'zx-auto-terralord', cls: 'hl--mid', depth: 0.6 },
-  { image: 'loncin-250nk', slug: 'loncin-250nk-2026', cls: 'hl--front', depth: 1 },
+/** Portada: un producto a la vez, grande y sin nada encima */
+const HERO_SLIDES = [
+  { image: 'loncin-250nk', label: 'Motos' },
+  { image: 'terralord', label: 'Vehículos' },
+  { image: 'cummins', label: 'Plantas eléctricas' },
+  { image: 'hisun-uxv700', label: 'Cuatrimotos y UTV' },
 ]
+const HERO_MS = 4500
 
 function HeroStudio() {
-  const { site } = useStore()
-  const scene = useRef<HTMLDivElement>(null)
-  const [rot] = useState(() => {
-    const paint = () => {
-      const el = scene.current
-      if (!el) return
-      el.style.setProperty('--rx', `${o.x.value}`)
-      el.style.setProperty('--ry', `${o.y.value}`)
-    }
-    const o = { x: new SpringValue(0, paint), y: new SpringValue(0, paint) }
-    return o
-  })
+  const { site, products } = useStore()
+  const [i, setI] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const slides = useMemo(
+    () => HERO_SLIDES.flatMap((s) => {
+      const p = products.find((x) => x.image === s.image)
+      return p ? [{ ...s, p }] : []
+    }),
+    [products],
+  )
 
   useEffect(() => {
-    const el = scene.current
-    if (!el || reducedMotion()) return
-    let raf = 0
-    const update = () => {
-      raf = 0
-      el.style.setProperty('--sp', String(Math.min(1, scrollY / (innerHeight * 0.9))))
-    }
-    const on = () => (raf ||= requestAnimationFrame(update))
-    addEventListener('scroll', on, { passive: true })
-    return () => {
-      removeEventListener('scroll', on)
-      cancelAnimationFrame(raf)
-      rot.x.stop()
-      rot.y.stop()
-    }
-  }, [rot])
+    if (paused || reducedMotion() || slides.length < 2) return
+    const t = setTimeout(() => setI((n) => (n + 1) % slides.length), HERO_MS)
+    return () => clearTimeout(t)
+  }, [i, paused, slides.length])
 
   // La última palabra del título va en la segunda línea, con el degradado
   const words = site.heroTitle.trim().split(' ')
   const last = words.pop() ?? ''
   const first = words.join(' ')
+  const cur = slides[i % Math.max(1, slides.length)]
 
   return (
-    <section
-      className="hs"
-      onPointerMove={(e) => {
-        if (e.pointerType !== 'mouse' || reducedMotion()) return
-        rot.x.to(e.clientX / innerWidth - 0.5, { damping: 1, response: 0.6 })
-        rot.y.to(e.clientY / innerHeight - 0.5, { damping: 1, response: 0.6 })
-      }}
-      onPointerLeave={() => {
-        rot.x.to(0, { damping: 0.8, response: 0.8 })
-        rot.y.to(0, { damping: 0.8, response: 0.8 })
-      }}
-    >
+    <section className="hs">
       <div className="wrap hs__intro">
         <span className="tag hs__tag"><span className="hs__dot" /> {site.announcement}</span>
         <h1 className="hs__title display">
@@ -87,18 +66,45 @@ function HeroStudio() {
         </div>
       </div>
 
-      <div className="hs__scene" ref={scene} aria-label="Productos en exhibición">
-        <div className="hs__floor" aria-hidden="true" />
-        {HERO_LAYERS.map((l) => (
-          <Link key={l.image} to={`/producto/${l.slug}`} className={`hl ${l.cls}`} style={{ '--z': l.depth } as React.CSSProperties}>
-            <span className="hl__shadow" aria-hidden="true" />
-            <img src={imageSrc(l.image)} alt="" fetchPriority={l.cls === 'hl--front' ? 'high' : 'auto'} draggable={false} />
-          </Link>
-        ))}
-        <div className="gl gl--a"><span className="gl__in"><Icon name="shield" size={18} /> Garantía de fábrica</span></div>
-        <div className="gl gl--b"><span className="gl__in"><Icon name="doc" size={18} /> Factura en línea</span></div>
-        <div className="gl gl--c"><span className="gl__in"><Icon name="truck" size={18} /> Entrega a todo el país</span></div>
-      </div>
+      {cur ? (
+        <div
+          className="hx wrap"
+          aria-roledescription="carrusel"
+          aria-label="Productos destacados"
+          onPointerEnter={(e) => e.pointerType === 'mouse' && setPaused(true)}
+          onPointerLeave={() => setPaused(false)}
+        >
+          <div className="hx__stage">
+            {slides.map((s, n) => (
+              <Link
+                key={s.image}
+                to={`/producto/${s.p.slug}`}
+                className="hx__slide"
+                data-on={n === i || undefined}
+                aria-hidden={n !== i}
+                tabIndex={n === i ? 0 : -1}
+              >
+                <img src={imageSrc(s.image)} alt={`${s.p.brand} ${s.p.name}`} fetchPriority={n === 0 ? 'high' : 'auto'} loading={n === 0 ? 'eager' : 'lazy'} draggable={false} />
+              </Link>
+            ))}
+            <span className="hx__floor" aria-hidden="true" />
+          </div>
+          <div className="hx__bar">
+            <div className="hx__info" key={cur.image} aria-live="polite">
+              <small>{cur.label}</small>
+              <strong>{cur.p.brand} {cur.p.name}</strong>
+            </div>
+            <div className="hx__dots" role="group" aria-label="Elegir producto">
+              {slides.map((s, n) => (
+                <button key={s.image} className="hx__dot" aria-label={s.label} aria-pressed={n === i} onClick={() => setI(n)}>
+                  {n === i && !paused ? <span style={{ animationDuration: `${HERO_MS}ms` }} /> : null}
+                </button>
+              ))}
+            </div>
+            <Link className="hx__go" to={`/producto/${cur.p.slug}`}>Ver producto <Icon name="arrowRight" size={16} /></Link>
+          </div>
+        </div>
+      ) : null}
     </section>
   )
 }
@@ -260,7 +266,7 @@ function Categories() {
 
 /* Fotos que ya salen arriba en el inicio: las secciones de abajo no las repiten. */
 const USED_ABOVE = new Set<string>([
-  ...HERO_LAYERS.map((l) => l.image),
+  ...HERO_SLIDES.map((l) => l.image),
   ...Object.values(CAT_IMG).map((c) => c.image),
 ])
 

@@ -28,7 +28,7 @@ export function CartSheet() {
   const { pathname } = useLocation()
   // En el carrito y en el pago ya no hace falta el aviso
   useEffect(() => {
-    if (added && (pathname === '/carrito' || pathname === '/pago')) onClose()
+    if (added && (pathname === '/carrito' || pathname === '/pedido' || pathname.startsWith('/recibo'))) onClose()
   }, [pathname, added, onClose])
 
 

@@ -4,7 +4,7 @@ import type { Invoice } from '../state/cart'
 
 const HINT: Record<string, string> = {
   Recibido: 'Tenemos tu pedido. Un asesor te escribe para confirmarlo.',
-  'Pago confirmado': 'Verificamos tu pago.',
+  Confirmado: 'Un asesor confirmó tu pedido y acordó contigo el pago.',
   Preparando: 'Estamos alistando tus productos.',
   'Listo para entregar': 'Listo para retirar o en camino a tu dirección.',
   Entregado: 'Pedido entregado. ¡Gracias por comprar en ARIA!',

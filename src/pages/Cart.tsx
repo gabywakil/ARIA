@@ -3,7 +3,7 @@ import { Flow } from '../components/Flow'
 import { Icon } from '../components/Icon'
 import { ProductShot } from '../components/ProductCard'
 import { money } from '../data/products'
-import { lineName, unitPrice, useCart } from '../state/cart'
+import { docName, lineName, unitPrice, useCart } from '../state/cart'
 import { useStore } from '../state/store'
 import './pages.css'
 
@@ -62,15 +62,15 @@ export default function Cart() {
                 <p className="notice" style={{ fontSize: 'var(--fs-sm)' }}>
                   <Icon name="doc" /> <span>Tienes {pending === 1 ? 'un producto' : `${pending} productos`} con precio a consultar. Pide la cotización y te enviamos el precio final en menos de 24 horas.</span>
                 </p>
-                <button className="btn btn--block" onClick={() => nav('/pago?tipo=cotizacion')}>Solicitar cotización</button>
+                <button className="btn btn--block" onClick={() => nav('/pedido?tipo=cotizacion')}>Solicitar cotización</button>
               </>
             ) : (
               <>
-                <button className="btn btn--block" onClick={() => nav('/pago?tipo=factura')}>Generar factura</button>
-                <button className="btn btn--line btn--block" onClick={() => nav('/pago?tipo=cotizacion')}>Solicitar cotización</button>
+                <button className="btn btn--block" onClick={() => nav('/pedido?tipo=factura')}>Hacer mi pedido</button>
+                <button className="btn btn--line btn--block" onClick={() => nav('/pedido?tipo=cotizacion')}>Solicitar cotización</button>
               </>
             )}
-            <p className="field__hint">La cotización no te compromete a pagar. Las dos llegan a tu correo y se descargan en PDF.</p>
+            <p className="field__hint">En la web no se paga nada: recibes la factura o la cotización en tu correo, en PDF, y un asesor te contacta para acordar el pago.</p>
           </aside>
         </div>
       )}
@@ -86,7 +86,7 @@ export default function Cart() {
                   <tr key={i.number}>
                     <td><Link to={`/recibo/${i.number}`}>{i.number}</Link></td>
                     <td>{i.date}</td>
-                    <td>{i.kind}</td>
+                    <td>{docName(i.kind)}</td>
                     <td>{i.lines.reduce((s, x) => s + x.qty, 0)}</td>
                     <td>{money(i.total)}{i.pending ? ' + por cotizar' : ''}</td>
                   </tr>

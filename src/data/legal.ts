@@ -9,8 +9,8 @@ export const LEGAL: LegalDoc[] = [
     sections: [
       { h: 'Quiénes somos', p: ['ARIA Inventory & Mobility es una tienda con presencia en Anzoátegui y Distrito Capital, Venezuela, que vende motos, cuatrimotos, vehículos, plantas eléctricas, equipos de energía solar y ferretería.'] },
       { h: 'Precios', p: ['Los precios se muestran en dólares estadounidenses y no incluyen IVA, que se suma en el carrito. Los precios de ferretería son de referencia a la tasa BCV del día.', 'Los productos marcados “precio a consultar” se cotizan aparte. Una cotización es válida por 7 días.'] },
-      { h: 'Pedidos', p: ['Al confirmar un pedido recibes un número y las instrucciones de pago. El pedido queda reservado por 48 horas; si no recibimos el pago en ese plazo, se libera.', 'Un asesor confirma la disponibilidad antes de procesar el pago. Si un producto no está disponible, te ofrecemos una alternativa o te devolvemos lo pagado.'] },
-      { h: 'Pagos', p: ['No cobramos en la web. Los pagos se hacen por Zelle, pago móvil, transferencia o efectivo en tienda, siguiendo las instrucciones de tu recibo. Nunca te pediremos datos de tarjetas ni contraseñas.'] },
+      { h: 'Pedidos', p: ['Al confirmar un pedido en la web recibes en tu correo una factura con su número y el detalle de los productos. Esta factura no es un comprobante de pago.', 'Un asesor te contacta para confirmar la disponibilidad. Si un producto no está disponible, te ofrecemos una alternativa.'] },
+      { h: 'Pagos', p: ['En la web no se realizan pagos. El pago se acuerda directamente con tu asesor de ARIA una vez confirmado el pedido. Nunca te pediremos datos de tarjetas ni contraseñas por la web.'] },
       { h: 'Entregas', p: ['Puedes retirar en tienda, pedir entrega local o envío nacional. Los costos de envío se confirman antes de despachar. Las motos, vehículos y plantas se entregan de forma coordinada con un asesor.'] },
       { h: 'Garantía', p: ['Todos los productos tienen la garantía de fábrica que ofrece cada marca. Las condiciones específicas se indican en la ficha del producto o te las confirma tu asesor.'] },
       { h: 'Contacto', p: ['Para cualquier duda sobre estos términos, escríbenos por WhatsApp o al correo de la tienda.'] },
@@ -36,8 +36,8 @@ export const LEGAL: LegalDoc[] = [
       { h: 'Entrega local', p: ['En Anzoátegui y Distrito Capital. El costo depende de la dirección y te lo confirmamos antes de despachar.'] },
       { h: 'Envío nacional', p: ['A cualquier estado por la agencia de encomiendas que prefieras, con cobro en destino. Te enviamos el número de guía para que sigas el paquete.'] },
       { h: 'Motos, vehículos y plantas', p: ['La entrega, el traslado y los papeles se coordinan con un asesor. Puedes revisar el equipo en persona antes de llevártelo.'] },
-      { h: 'Garantía', p: ['Todos los productos tienen garantía de fábrica según la marca. Guarda tu factura: la necesitas para cualquier reclamo.'] },
-      { h: 'Si algo llega mal', p: ['Si un producto llega dañado o no corresponde con tu pedido, escríbenos por WhatsApp con tu número de pedido y fotos lo antes posible. Revisamos el caso y te damos una solución: cambio, reparación por garantía o devolución del pago.'] },
+      { h: 'Garantía', p: ['Todos los productos tienen garantía de fábrica según la marca. Guarda tu factura y el comprobante de pago que te entregue tu asesor: los necesitas para cualquier reclamo.'] },
+      { h: 'Si algo llega mal', p: ['Si un producto llega dañado o no corresponde con tu pedido, escríbenos por WhatsApp con tu número de pedido y fotos lo antes posible. Revisamos el caso y te damos una solución: cambio, reparación por garantía o devolución.'] },
     ],
   },
 ]

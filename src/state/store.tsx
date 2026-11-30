@@ -7,10 +7,10 @@ import { SITE as SITE_BASE } from '../data/site'
 
 export type SiteContent = typeof SITE_BASE & { heroTitle: string; heroLead: string; announcement: string }
 /** Estados de un pedido, en el orden en que avanza */
-export const ORDER_FLOW = ['Recibido', 'Pago confirmado', 'Preparando', 'Listo para entregar', 'Entregado'] as const
+export const ORDER_FLOW = ['Recibido', 'Confirmado', 'Preparando', 'Listo para entregar', 'Entregado'] as const
 export type OrderStatus = (typeof ORDER_FLOW)[number] | 'Cancelado'
 export const ORDER_STATUSES: OrderStatus[] = [...ORDER_FLOW, 'Cancelado']
-const LEGACY: Record<string, OrderStatus> = { Pendiente: 'Recibido', Pagado: 'Pago confirmado' }
+const LEGACY: Record<string, OrderStatus> = { Pendiente: 'Recibido', Pagado: 'Confirmado', 'Pago confirmado': 'Confirmado' }
 export const normStatus = (s?: string): OrderStatus => (s ? LEGACY[s] ?? (s as OrderStatus) : 'Recibido')
 
 /** Solicitud de una empresa, flota u obra (página Empresas) */
@@ -71,7 +71,7 @@ function load(): Data {
 
 const DEFAULT_CONTENT = {
   heroTitle: 'Movilidad y energía, elevadas.',
-  heroLead: 'Motos, vehículos, plantas eléctricas, energía solar y ferretería de marcas seleccionadas, con garantía real, factura en línea y un asesor que te atiende por tu nombre.',
+  heroLead: 'Motos, vehículos, plantas eléctricas, energía solar y ferretería de marcas seleccionadas, con garantía real, factura al instante en tu correo y un asesor que te atiende por tu nombre.',
   announcement: 'Nuevos ingresos cada semana',
 }
 

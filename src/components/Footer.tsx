@@ -52,9 +52,7 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap ftr__pay">
-        <span className="muted">Formas de pago</span>
-        {['Zelle', 'Pago móvil', 'Transferencia', 'Efectivo'].map((m) => <span key={m} className="ftr__chip">{m}</span>)}
-        <span className="muted" style={{ marginLeft: 'auto' }}>Envíos a todo el país</span>
+        {['Factura al correo', 'Sin pagos en la web', 'Garantía de fábrica', 'Envíos a todo el país'].map((m) => <span key={m} className="ftr__chip">{m}</span>)}
       </div>
       <div className="wrap ftr__legal">
         <span>© {year} ARIA Inventory & Mobility. Precios en dólares, IVA 16 % aparte.</span>

@@ -6,7 +6,7 @@ import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-route
 import { Icon, type IconName } from '../components/Icon'
 import { Logo } from '../components/Logo'
 import { CATEGORIES, fromPrice, imageSrc, money, priceLabel, type Category, type Product, type Variant } from '../data/products'
-import { useCart, type Invoice } from '../state/cart'
+import { docName, useCart, type Invoice } from '../state/cart'
 import { ORDER_STATUSES, useStore, type AllyRequest, type Lead, type OrderStatus } from '../state/store'
 import { Timeline } from '../components/Timeline'
 import './admin.css'
@@ -182,7 +182,7 @@ function Kpi({ label, value, hint, strong }: { label: string; value: string; hin
 }
 
 function StatusPill({ s }: { s: string }) {
-  const cls = ['Pago confirmado', 'Entregado', 'Aprobada', 'Cerrada', 'Listo para entregar'].includes(s) ? 'pill--ok' : s === 'Cancelado' || s === 'Rechazada' ? 'pill--off' : 'pill--wait'
+  const cls = ['Confirmado', 'Entregado', 'Aprobada', 'Cerrada', 'Listo para entregar'].includes(s) ? 'pill--ok' : s === 'Cancelado' || s === 'Rechazada' ? 'pill--off' : 'pill--wait'
   return <span className={`pill ${cls}`}>{s}</span>
 }
 
@@ -467,7 +467,7 @@ function Orders() {
   const list = invoices.filter((i) => tab === 'Todos' || i.kind === tab)
   return (
     <>
-      <Head title="Pedidos y cotizaciones" lead="Facturas y cotizaciones generadas desde la web." />
+      <Head title="Pedidos y cotizaciones" lead="Facturas y cotizaciones generadas desde la web. El pago se acuerda con el cliente fuera de la web." />
       <div className="seg" role="group" aria-label="Tipo" style={{ marginBottom: 18 }}>
         {(['Todos', 'Factura', 'Cotización'] as const).map((t) => (
           <button key={t} className="seg__opt seg__opt--sm" aria-pressed={tab === t} onClick={() => setTab(t)}>{t === 'Todos' ? 'Todos' : t === 'Factura' ? 'Facturas' : 'Cotizaciones'}</button>
@@ -477,14 +477,14 @@ function Orders() {
         {list.length ? (
           <div className="scrollx">
             <table className="ptable">
-              <thead><tr><th>Documento</th><th>Cliente</th><th>Fecha</th><th>Entrega y pago</th><th>Total</th><th>Estado</th></tr></thead>
+              <thead><tr><th>Documento</th><th>Cliente</th><th>Fecha</th><th>Entrega</th><th>Total</th><th>Estado</th></tr></thead>
               <tbody>
                 {list.map((i) => (
                   <tr key={i.number}>
-                    <td><button className="linkbtn" onClick={() => setOpen(i)}>{i.number}</button><small className="muted" style={{ display: 'block' }}>{i.kind}</small></td>
+                    <td><button className="linkbtn" onClick={() => setOpen(i)}>{i.number}</button><small className="muted" style={{ display: 'block' }}>{docName(i.kind)}</small></td>
                     <td><strong>{i.customer.name}</strong><small className="muted" style={{ display: 'block' }}>{i.customer.phone}</small></td>
                     <td>{i.date}</td>
-                    <td>{i.delivery?.mode ?? '—'}<small className="muted" style={{ display: 'block' }}>{i.kind === 'Factura' ? i.method : 'Sin pago'}</small></td>
+                    <td>{i.delivery?.mode ?? '—'}</td>
                     <td className="num">{money(i.total)}{i.pending ? <small className="muted" style={{ display: 'block' }}>+ {i.pending} por cotizar</small> : null}</td>
                     <td>
                       {i.kind === 'Factura' ? (
@@ -508,7 +508,7 @@ function Orders() {
         <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="od-t">
           <button className="sheet__scrim" aria-label="Cerrar" onClick={() => setOpen(null)} />
           <div className="sheet__panel">
-            <header className="sheet__head"><h2 id="od-t">{open.kind} {open.number}</h2><button className="iconbtn" aria-label="Cerrar" onClick={() => setOpen(null)}><Icon name="close" size={18} /></button></header>
+            <header className="sheet__head"><h2 id="od-t">{docName(open.kind)} {open.number}</h2><button className="iconbtn" aria-label="Cerrar" onClick={() => setOpen(null)}><Icon name="close" size={18} /></button></header>
             <div className="sheet__body">
               <p><strong>{open.customer.name}</strong><br />{open.customer.doc}<br />{open.customer.email}<br />{open.customer.phone}</p>
               {open.delivery ? (

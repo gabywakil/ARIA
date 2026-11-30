@@ -56,7 +56,7 @@ export default function Business() {
           <h2 className="sec__title">Cuéntanos qué necesitas.</h2>
           <p className="sec__lead">Un asesor revisa tu solicitud y te escribe en menos de 24 horas hábiles con una propuesta.</p>
           <ul className="list-plain">
-            <li><strong>Una sola factura</strong><span>Todo el pedido en un documento, a nombre de tu empresa.</span></li>
+            <li><strong>Un solo documento</strong><span>Todo el pedido en una cotización a nombre de tu empresa.</span></li>
             <li><strong>Entrega coordinada</strong><span>Despachamos donde está tu operación u obra.</span></li>
             <li><strong>Seguimiento</strong><span>Ves el estado de cada pedido con su número.</span></li>
           </ul>

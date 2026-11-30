@@ -79,6 +79,7 @@ export function App() {
               <Route path="/noticias/:slug" element={<Article />} />
               <Route path="/contacto" element={<Contact />} />
               <Route path="/carrito" element={<Cart />} />
+              <Route path="/pedido" element={<Checkout />} />
               <Route path="/pago" element={<Checkout />} />
               <Route path="/recibo/:number" element={<Receipt />} />
               <Route path="/seguimiento" element={<Tracking />} />

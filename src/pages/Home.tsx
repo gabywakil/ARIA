@@ -552,8 +552,8 @@ function HowItWorks() {
 
 const PROMISES: { icon: IconName; t: string; d: string }[] = [
   { icon: 'truck', t: 'Envíos a todo el país', d: 'Retiro gratis en tienda, entrega local o encomienda nacional.' },
-  { icon: 'card', t: 'Pago sin riesgos', d: 'No cobramos en la web. Instrucciones verificadas y pedido reservado 48 h.' },
-  { icon: 'shield', t: 'Garantía de fábrica', d: 'En todo el catálogo, con factura a tu nombre.' },
+  { icon: 'doc', t: 'Factura al instante', d: 'Llega a tu correo en PDF. Sin pagos en la web: un asesor acuerda contigo el pago.' },
+  { icon: 'shield', t: 'Garantía de fábrica', d: 'En todo el catálogo, con marcas originales.' },
   { icon: 'chat', t: 'Un asesor real', d: 'Por WhatsApp, antes, durante y después de tu compra.' },
 ]
 
@@ -575,8 +575,8 @@ function Promises() {
 
 const CMP = [
   { k: 'Precio', a: 'Publicado en la web o cotizado por escrito en 24 horas.', b: 'Cambia en cada conversación.' },
-  { k: 'Pago', a: 'Instrucciones verificadas y tu pedido reservado mientras confirmamos.', b: 'Transfieres a alguien que no conoces.' },
-  { k: 'Factura y garantía', a: 'Factura a tu nombre y garantía de fábrica.', b: 'Sin factura, no hay a quién reclamar.' },
+  { k: 'Pago', a: 'Nada se paga en la web: un asesor confirma tu pedido y acuerda el pago contigo.', b: 'Pagas por adelantado a alguien que no conoces.' },
+  { k: 'Factura y garantía', a: 'Factura en tu correo con el detalle del pedido y garantía de fábrica.', b: 'Sin comprobante, no hay a quién reclamar.' },
   { k: 'Seguimiento', a: 'Número de pedido y estado en línea en cada paso.', b: 'Preguntar y esperar respuesta.' },
   { k: 'Entrega', a: 'Retiro, entrega local o envío nacional coordinado.', b: 'Te toca resolver el traslado.' },
 ]
@@ -643,7 +643,7 @@ function AlliesCta() {
       <div className="alc" data-rv onPointerMove={glow}>
         <div className="alc__txt">
           <h2 className="sec__title">¿Compras para una empresa, una flota o una obra?</h2>
-          <p>Te armamos una sola propuesta con precio por volumen, una factura y un asesor dedicado. Si compras seguido, postúlate como aliado.</p>
+          <p>Te armamos una sola propuesta con precio por volumen y un asesor dedicado. Si compras seguido, postúlate como aliado.</p>
           <div className="alc__btns">
             <Magnetic><Link className="btn btn--white btn--lg" to="/empresas">Pedir propuesta</Link></Magnetic>
             <Link className="btn btn--ghost-white btn--lg" to="/aliados">Ser aliado</Link>
@@ -699,7 +699,7 @@ function Faq() {
     <section className="sec wrap faqsec" data-rv>
       <h2 className="sec__title">Preguntas frecuentes.</h2>
       <div>
-        {FAQ.filter((_, i) => [0, 1, 3, 5, 8, 11].includes(i)).map((f) => (
+        {FAQ.filter((_, i) => [0, 3, 4, 5, 7, 10].includes(i)).map((f) => (
           <details key={f.q} className="faq">
             <summary>{f.q}<Icon name="plus" /></summary>
             <p>{f.a}</p>

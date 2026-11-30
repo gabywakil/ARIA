@@ -34,7 +34,7 @@ export const STEPS = [
   { title: 'Elige', text: 'Busca por categoría, marca o código y compara fichas técnicas.' },
   { title: 'Agrega al carrito', text: 'Compra lo que tiene precio o pide cotización de lo que no.' },
   { title: 'Datos y entrega', text: 'Sin crear cuenta. Retiras en tienda o te lo enviamos.' },
-  { title: 'Paga seguro', text: 'Zelle, pago móvil, transferencia o efectivo, con instrucciones verificadas.' },
+  { title: 'Recibe tu factura', text: 'Llega a tu correo en PDF. En la web no se paga: un asesor acuerda contigo el pago.' },
   { title: 'Sigue tu pedido', text: 'Con tu número ves cada paso hasta que lo tienes en tus manos.' },
 ]
 
@@ -50,13 +50,12 @@ export const SERVICES = [
 export const FAQ_CATS = ['Compras', 'Pagos', 'Entregas', 'Garantía', 'Productos'] as const
 export const FAQ: { q: string; a: string; cat: (typeof FAQ_CATS)[number] }[] = [
   { cat: 'Compras', q: '¿Necesito crear una cuenta para comprar?', a: 'No. Agregas los productos al carrito, escribes tus datos una sola vez y listo. Si quieres, el navegador recuerda tus datos para la próxima compra.' },
-  { cat: 'Compras', q: '¿Puedo pedir una cotización sin pagar?', a: 'Sí. En el carrito eliges “Pedir cotización”. Te llega al correo, la puedes descargar en PDF y no te compromete a nada.' },
+  { cat: 'Compras', q: '¿Puedo pedir una cotización sin compromiso?', a: 'Sí. En el carrito eliges “Pedir cotización”. Te llega al correo, la puedes descargar en PDF y no te compromete a nada.' },
   { cat: 'Compras', q: '¿Por qué algunos productos dicen “precio a consultar”?', a: 'Los precios de motos, vehículos y plantas cambian con frecuencia. Agrégalos a tu cotización y te enviamos el precio del día en menos de 24 horas.' },
   { cat: 'Compras', q: '¿Cómo sé en qué va mi pedido?', a: 'En “Seguir mi pedido” escribes tu número de pedido y los últimos 4 dígitos de tu teléfono. Ves cada paso: recibido, pago confirmado, preparando, listo y entregado.' },
-  { cat: 'Pagos', q: '¿En qué monedas puedo pagar?', a: 'Dólares por Zelle, transferencia o efectivo en tienda, y bolívares por pago móvil a la tasa BCV del día.' },
-  { cat: 'Pagos', q: '¿Pago en la página?', a: 'No cobramos en la web. Al confirmar recibes las instrucciones de pago con tu número de pedido, y un asesor verifica el pago antes de despachar.' },
-  { cat: 'Pagos', q: '¿Cuánto tiempo reservan mi pedido?', a: 'Reservamos los productos por 48 horas mientras confirmamos el pago.' },
-  { cat: 'Pagos', q: '¿Los precios de ferretería son en dólares?', a: 'Sí. Son precios de referencia en dólares a la tasa BCV del día, sin IVA. Puedes pagar en bolívares al cambio oficial.' },
+  { cat: 'Pagos', q: '¿Se paga en la página?', a: 'No. La web te envía una factura al correo con el detalle de tu pedido. Un asesor de ARIA te escribe para confirmar la disponibilidad y acordar contigo cómo y dónde pagar.' },
+  { cat: 'Pagos', q: '¿Para qué sirve la factura?', a: 'Es el detalle de tu pedido con su número, en PDF. Lo usas para hablar con tu asesor, seguir el estado del pedido y presentarlo al retirar o recibir.' },
+  { cat: 'Pagos', q: '¿Los precios de ferretería son en dólares?', a: 'Sí. Son precios de referencia en dólares a la tasa BCV del día, sin IVA. El pago se acuerda con tu asesor.' },
   { cat: 'Entregas', q: '¿Cómo recibo mi compra?', a: 'Puedes retirar gratis en nuestras sedes de Anzoátegui y Distrito Capital, pedir entrega local en esos dos estados o envío nacional por encomienda con cobro en destino.' },
   { cat: 'Entregas', q: '¿Y si compro una moto, un vehículo o una planta?', a: 'Un asesor coordina contigo la entrega, el traslado y los papeles. Puedes verlo en persona en la sede antes de llevártelo.' },
   { cat: 'Entregas', q: '¿Dónde están?', a: 'En Anzoátegui y Distrito Capital. Te atendemos con cita para que veas el producto en persona.' },
@@ -78,20 +77,6 @@ export const DELIVERY = [
   { id: 'Entrega local', short: 'Según la dirección', detail: 'En Anzoátegui y Distrito Capital. Te confirmamos el costo antes de despachar.' },
   { id: 'Envío nacional', short: 'Cobro en destino', detail: 'A cualquier estado por la agencia de encomiendas que prefieras.' },
 ] as const
-
-export const PAY_METHODS = [
-  { id: 'Zelle', detail: 'Pago en dólares. Te enviamos el correo de destino con el recibo.' },
-  { id: 'Pago móvil', detail: 'En bolívares a la tasa BCV del día. Datos bancarios en el recibo.' },
-  { id: 'Transferencia', detail: 'Transferencia nacional o internacional en dólares.' },
-  { id: 'Efectivo en tienda', detail: 'Pagas al retirar en tienda, con cita previa.' },
-] as const
-
-export const payInfo = (city: string): Record<string, string> => ({
-  Zelle: 'Envía el total a pagos@aria.com (dato de ejemplo) y responde el correo con el comprobante.',
-  'Pago móvil': 'Banco de Venezuela, 0414 000 0000, RIF J-00000000-0 (datos de ejemplo). Monto en bolívares a la tasa BCV del día.',
-  Transferencia: 'Te enviamos los datos bancarios al correo. Indica el número del pedido en la referencia.',
-  'Efectivo en tienda': `Paga al retirar en ${city}. Agenda tu cita por WhatsApp.`,
-})
 
 export const STATES_VE = [
   'Amazonas', 'Anzoátegui', 'Apure', 'Aragua', 'Barinas', 'Bolívar', 'Carabobo', 'Cojedes', 'Delta Amacuro', 'Distrito Capital',

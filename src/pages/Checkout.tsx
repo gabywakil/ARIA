@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { money, type Category } from '../data/products'
-import { DELIVERY, PAY_METHODS, STATES_VE } from '../data/site'
+import { DELIVERY, STATES_VE } from '../data/site'
 import { lineName, unitPrice, useCart, type Invoice } from '../state/cart'
 import { useStore } from '../state/store'
 import { Flow } from '../components/Flow'
@@ -41,7 +41,7 @@ function errorsFor(step: number, f: Form) {
     if (f.name.trim().length < 3) e.name = 'Escribe tu nombre completo o el de tu empresa.'
     if (!/^[VEJGP]-?\d{6,9}(-?\d)?$/i.test(f.doc.trim())) e.doc = 'Usa el formato V-12345678 o J-12345678-9.'
     if (f.phone.replace(/\D/g, '').length < 10) e.phone = 'Escribe un teléfono con código de área.'
-    if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) e.email = 'Revisa el correo: ahí te llega el recibo.'
+    if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) e.email = 'Revisa el correo: ahí te llega la factura.'
   }
   if (step === 3 && f.mode !== DELIVERY[0].id) {
     if (f.city.trim().length < 2) e.city = 'Escribe la ciudad.'
@@ -55,7 +55,6 @@ export default function Checkout() {
   const [kind, setKind] = useState<Invoice['kind']>(params.get('tipo') === 'cotizacion' ? 'Cotización' : 'Factura')
   const [form, setForm] = useState<Form>(loadSaved)
   const [remember, setRemember] = useState(() => form.name !== '')
-  const [method, setMethod] = useState<string>(PAY_METHODS[0].id)
   const [step, setStep] = useState(2)
   const [tried, setTried] = useState(false)
   const [accept, setAccept] = useState(false)
@@ -89,8 +88,8 @@ export default function Checkout() {
   const next = () => {
     setTried(true)
     if (Object.keys(errors).length) return
-    // La cotización no pide método de pago: salta directo a revisar
-    go(step === 3 && effKind === 'Cotización' ? 5 : step + 1)
+    // Paso 2 datos → 3 entrega → 4 revisar. En la web no se paga nada.
+    go(step + 1)
   }
 
   const confirm = () => {
@@ -113,7 +112,7 @@ export default function Checkout() {
         form.mode === DELIVERY[0].id
           ? { mode: form.mode, notes: form.notes.trim() }
           : { mode: form.mode, state: form.state, city: form.city.trim(), address: form.address.trim(), notes: form.notes.trim() },
-      method: effKind === 'Factura' ? method : '',
+      method: '',
       lines: lines.flatMap((l) => {
         const p = byId.get(l.id)
         return p ? [{ name: `${p.brand} ${lineName(p, l.code)}`, qty: l.qty, price: unitPrice(p, l.code) }] : []
@@ -124,7 +123,7 @@ export default function Checkout() {
       pending,
     }
     saveInvoice(invoice)
-    nav(`/recibo/${invoice.number}`)
+    nav(`/recibo/${invoice.number}`, { state: { send: true } })
   }
 
   const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => setForm((f) => ({ ...f, [k]: e.target.value }))
@@ -136,13 +135,13 @@ export default function Checkout() {
     </label>
   )
   const delivery = DELIVERY.find((d) => d.id === form.mode) ?? DELIVERY[0]
-  // Paso visible en la barra: 2 datos, 3 entrega, 4 pago, 5 revisar
-  const title = { 2: 'Tus datos', 3: '¿Cómo lo recibes?', 4: '¿Cómo pagas?', 5: 'Revisa y confirma' }[step]
+  // Pasos: 2 datos, 3 entrega, 4 revisar (luego la factura)
+  const title = { 2: 'Tus datos', 3: '¿Cómo lo recibes?', 4: 'Revisa y confirma' }[step]
 
   return (
     <div className="wrap" ref={top} style={{ scrollMarginTop: 90 }}>
       <div style={{ paddingTop: 40 }}>
-        <Flow step={Math.min(step, 5)} onPick={(n) => n >= 2 && go(n)} />
+        <Flow step={Math.min(step, 4)} onPick={(n) => n >= 2 && go(n)} />
         <h1 className="phead__title">{title}</h1>
       </div>
       <div className="cart">
@@ -151,7 +150,7 @@ export default function Checkout() {
           noValidate
           onSubmit={(e) => {
             e.preventDefault()
-            if (step === 5) confirm()
+            if (step === 4) confirm()
             else next()
           }}
         >
@@ -162,16 +161,17 @@ export default function Checkout() {
                 <div className="seg">
                   {(['Factura', 'Cotización'] as const).map((k) => (
                     <button type="button" key={k} className="seg__opt" aria-pressed={effKind === k} disabled={k === 'Factura' && pending > 0} onClick={() => setKind(k)}>
-                      {k === 'Factura' ? 'Comprar' : 'Pedir cotización'}
+                      {k === 'Factura' ? 'Hacer mi pedido' : 'Pedir cotización'}
                     </button>
                   ))}
                 </div>
                 <p className="field__hint">
                   {pending
-                    ? 'Tu carrito tiene productos con precio a consultar, así que te enviamos una cotización. No pagas nada ahora.'
+                    ? 'Tu carrito tiene productos con precio a consultar, así que te enviamos una cotización.'
                     : effKind === 'Factura'
-                      ? 'Confirmas el pedido y recibes las instrucciones de pago.'
+                      ? 'Te llega al correo una factura en PDF con el detalle de tu pedido. Un asesor te escribe para confirmar y acordar el pago y la entrega.'
                       : 'Recibes los precios por escrito, válidos por 7 días, sin compromiso.'}
+                  {' '}En la web no se paga nada.
                 </p>
               </fieldset>
               <div className="form">
@@ -180,7 +180,7 @@ export default function Checkout() {
                   {field('doc', 'Cédula o RIF', { placeholder: 'V-12345678' })}
                   {field('phone', 'Teléfono (WhatsApp)', { type: 'tel', autoComplete: 'tel', placeholder: '0414 000 0000' })}
                 </div>
-                {field('email', 'Correo', { type: 'email', autoComplete: 'email' }, 'Aquí te llega el recibo.')}
+                {field('email', 'Correo', { type: 'email', autoComplete: 'email' }, 'Aquí te llega la factura en PDF.')}
                 <label className="check">
                   <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
                   <span>Recordar mis datos en este equipo para la próxima compra</span>
@@ -224,20 +224,8 @@ export default function Checkout() {
             </>
           ) : null}
 
-          {step === 4 ? (
-            <fieldset className="pay co__set">
-              <legend className="pdp__h">Método de pago</legend>
-              {PAY_METHODS.filter((m) => m.id !== 'Efectivo en tienda' || form.mode === DELIVERY[0].id).map((m) => (
-                <label key={m.id} className="pay__opt">
-                  <input type="radio" name="method" value={m.id} checked={method === m.id} onChange={() => setMethod(m.id)} />
-                  <span><strong>{m.id}</strong><span>{m.detail}</span></span>
-                </label>
-              ))}
-              <p className="field__hint">No cobramos nada en esta página. Recibes las instrucciones con tu número de pedido y reservamos los productos por 48 horas.</p>
-            </fieldset>
-          ) : null}
 
-          {step === 5 ? (
+          {step === 4 ? (
             <div className="review">
               <section>
                 <header><h2 className="pdp__h">Datos</h2><button type="button" className="link" onClick={() => go(2)}>Cambiar</button></header>
@@ -251,12 +239,6 @@ export default function Checkout() {
                   {form.notes ? <><br /><span className="muted">{form.notes}</span></> : null}
                 </p>
               </section>
-              {effKind === 'Factura' ? (
-                <section>
-                  <header><h2 className="pdp__h">Pago</h2><button type="button" className="link" onClick={() => go(4)}>Cambiar</button></header>
-                  <p>{method}</p>
-                </section>
-              ) : null}
               <label className="check">
                 <input type="checkbox" checked={accept} onChange={(e) => setAccept(e.target.checked)} aria-invalid={tried && !accept ? true : undefined} />
                 <span>Acepto los <Link to="/legal/terminos" target="_blank">términos de compra</Link> y la <Link to="/legal/privacidad" target="_blank">política de privacidad</Link>.</span>
@@ -268,12 +250,12 @@ export default function Checkout() {
           {tried && Object.keys(errors).length ? <p className="field__error" role="alert">Revisa los campos marcados.</p> : null}
           <div className="co__nav">
             {step > 2 ? (
-              <button type="button" className="btn btn--line" onClick={() => go(step === 5 && effKind === 'Cotización' ? 3 : step - 1)}>Atrás</button>
+              <button type="button" className="btn btn--line" onClick={() => go(step - 1)}>Atrás</button>
             ) : (
               <Link to="/carrito" className="btn btn--line">Volver al carrito</Link>
             )}
             <button className="btn" type="submit">
-              {step === 5 ? (effKind === 'Factura' ? 'Confirmar pedido' : 'Enviar cotización') : 'Continuar'}
+              {step === 4 ? (effKind === 'Factura' ? 'Generar mi factura' : 'Enviar cotización') : 'Continuar'}
             </button>
           </div>
         </form>
@@ -301,7 +283,7 @@ export default function Checkout() {
           </div>
           <ul className="trust">
             <li><Icon name="shield" size={18} />Garantía de fábrica en todo el catálogo</li>
-            <li><Icon name="card" size={18} />No cobramos en la web: pagas con instrucciones verificadas</li>
+            <li><Icon name="card" size={18} />En la web no se paga nada: el pago lo acuerdas con tu asesor</li>
             <li><Icon name="chat" size={18} />Un asesor te escribe para confirmar</li>
           </ul>
         </aside>

@@ -49,7 +49,7 @@ export default function ProductPage() {
   const buyNow = () => {
     add(p.id, qty, variant?.code)
     clearAdded()
-    nav(price !== null ? '/pago' : '/pago?tipo=cotizacion')
+    nav(price !== null ? '/pedido' : '/pedido?tipo=cotizacion')
   }
   const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hola ARIA, me interesa: ${p.brand} ${p.name}${variant ? ` (código ${variant.code})` : ''}.`)}`
 
@@ -117,8 +117,8 @@ export default function ProductPage() {
             <ul className="feature-list" style={{ fontSize: 'var(--fs-sm)' }}>
               {p.specs['Garantía'] ? <li><Icon name="shield" size={18} /> Garantía: {p.specs['Garantía']}</li> : <li><Icon name="shield" size={18} /> Garantía de fábrica</li>}
               <li><Icon name="truck" size={18} /> Retiro gratis en tienda o envío a todo el país</li>
-              <li><Icon name="card" size={18} /> Sin cobros en la web: pagas con instrucciones verificadas</li>
-              <li><Icon name="doc" size={18} /> Factura a tu nombre y seguimiento del pedido en línea</li>
+              <li><Icon name="card" size={18} /> Sin pagos en la web: recibes tu factura y un asesor acuerda el pago contigo</li>
+              <li><Icon name="doc" size={18} /> Factura en tu correo y seguimiento en línea</li>
             </ul>
             {p.features?.length ? (
               <div>

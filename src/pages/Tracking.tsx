@@ -21,7 +21,7 @@ export default function Tracking() {
 
   return (
     <>
-      <PageHead crumb="Seguimiento" title="¿Dónde está mi pedido?" lead="Escribe el número que aparece en tu recibo y los últimos 4 dígitos de tu teléfono. No necesitas cuenta." />
+      <PageHead crumb="Seguimiento" title="¿Dónde está mi pedido?" lead="Escribe el número que aparece en tu factura y los últimos 4 dígitos de tu teléfono. No necesitas cuenta." />
       <div className="wrap track">
         <form
           className="track__form box"
@@ -63,7 +63,7 @@ export default function Tracking() {
             </div>
           ) : (
             <div className="order-card muted">
-              <p>El estado se actualiza cada vez que avanzamos con tu pedido: recibido, pago confirmado, preparando, listo para retirar o en camino, y entregado.</p>
+              <p>El estado se actualiza cada vez que avanzamos con tu pedido: recibido, confirmado, preparando, listo para retirar o en camino, y entregado.</p>
             </div>
           )}
         </div>

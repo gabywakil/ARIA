@@ -444,3 +444,41 @@
   .cmp__row > .cmp__k + span, .cmp__row > .cmp__k + span + span { border-top: 0; }
   .cmp__row--head > span:first-child { display: none; }
 }
+
+/* ---------- Categorías: foto arriba, texto abajo (nunca se cruzan) ---------- */
+.ctg2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ct2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; gap: 4px 12px; padding: 12px 12px 18px; border: 1px solid var(--line); border-radius: 24px; background: var(--paper); transition: border-color var(--t-fast), box-shadow var(--t-med) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+.ct2:hover { border-color: var(--green); box-shadow: 0 24px 50px -30px rgb(0 0 0 / 0.3); }
+.ct2:active { transform: scale(0.985); }
+.ct2__img { grid-column: 1 / -1; display: grid; place-items: center; aspect-ratio: 16 / 10; border-radius: 16px; background: radial-gradient(120% 90% at 50% 85%, #eef0f2, #f8f9fa 70%); overflow: hidden; margin-bottom: 10px; }
+.ct2__img img { width: 82%; height: 82%; object-fit: contain; filter: drop-shadow(0 16px 14px rgb(0 0 0 / 0.14)); transition: transform 600ms var(--ease-out); }
+.ct2:hover .ct2__img img { transform: scale(1.05); }
+.ct2__txt { display: grid; gap: 2px; padding-left: 8px; min-width: 0; }
+.ct2__txt strong { font-size: var(--fs-xl); letter-spacing: -0.03em; line-height: 1.15; }
+.ct2__txt small { color: var(--ink-2); font-size: var(--fs-sm); }
+.ct2__go { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: var(--r-pill); background: var(--green); color: #fff; font-size: var(--fs-sm); font-weight: 700; margin-right: 6px; }
+@media (max-width: 980px) { .ctg2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .ctg2 { gap: 10px; }
+  .ct2 { grid-template-columns: 1fr; padding: 8px 8px 14px; border-radius: 20px; }
+  .ct2__txt { padding-left: 6px; }
+  .ct2__txt strong { font-size: var(--fs-base, 1rem); }
+  .ct2__go { justify-self: start; padding: 0 0 0 6px; background: none; color: var(--green); margin: 4px 0 0; }
+}
+/* Portada: sin la palabra de fondo y sin etiquetas flotantes en el celular */
+@media (max-width: 760px) { .gl { display: none; } }
+
+/* ---------- Sala: sin palabras de fondo; en celular, foto y datos separados ---------- */
+.sala__mhead { display: none; }
+@media (max-width: 1024px) {
+  .sala__mhead { display: grid; gap: 8px; justify-items: start; }
+  .sala__mhead .sec__title { font-size: clamp(1.6rem, 1.1rem + 2vw, 2.2rem); }
+}
+@media (max-width: 760px) {
+  .sala__pin { gap: 10px; }
+  .sala__stage { clip-path: inset(0); height: 30vh; margin-bottom: 8px; }
+  .sala__item { inset: 4% 4% 6%; }
+  .sala__big { font-size: 2.4rem; }
+  .bw { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bw a { padding: 14px 16px; }
+}

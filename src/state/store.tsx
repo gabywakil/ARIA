@@ -72,7 +72,7 @@ function load(): Data {
 const DEFAULT_CONTENT = {
   heroTitle: 'Movilidad y energía, elevadas.',
   heroLead: 'Motos, vehículos, plantas eléctricas, energía solar y ferretería de marcas seleccionadas, con garantía real, factura en línea y un asesor que te atiende por tu nombre.',
-  announcement: 'Nuevos ingresos cada semana en Lechería',
+  announcement: 'Nuevos ingresos cada semana',
 }
 
 type Ctx = {

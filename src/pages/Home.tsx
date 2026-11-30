@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import showroom from '../assets/photos/showroom-sentra.jpg'
 import trunk from '../assets/photos/sentra-maleta.jpg'
-import { CountUp, LitText, Magnetic, Tilt, Words, glow, useScrollProgress } from '../components/fx'
+import { Magnetic, Tilt, Words, glow, useScrollProgress } from '../components/fx'
 import { Icon, type IconName } from '../components/Icon'
 import { ProductCard, ProductShot } from '../components/ProductCard'
 import { CATEGORIES, imageSrc, money } from '../data/products'
@@ -89,7 +88,6 @@ function HeroStudio() {
       </div>
 
       <div className="hs__scene" ref={scene} aria-label="Productos en exhibición">
-        <span className="hs__word" aria-hidden="true">ARIA</span>
         <div className="hs__floor" aria-hidden="true" />
         {HERO_LAYERS.map((l) => (
           <Link key={l.image} to={`/producto/${l.slug}`} className={`hl ${l.cls}`} style={{ '--z': l.depth } as React.CSSProperties}>
@@ -151,6 +149,10 @@ function Sala() {
   return (
     <section className="sala" ref={ref} style={{ '--n': sala.length } as React.CSSProperties}>
       <div className="sala__pin">
+        <div className="wrap sala__mhead">
+          <span className="tag">La sala</span>
+          <h2 className="sec__title">Desliza y recorre la sala.</h2>
+        </div>
         <div className="wrap sala__grid">
           <div className="sala__left">
             <span className="tag">La sala</span>
@@ -165,7 +167,6 @@ function Sala() {
             </ol>
           </div>
           <div className="sala__stage" ref={items}>
-            <span className="sala__bg" aria-hidden="true" key={s.p.category}>{s.p.category.split(' ')[0]}</span>
             <div className="sala__floor" aria-hidden="true" />
             {sala.map((x) => (
               <div key={x.slug} className="sala__item">
@@ -214,28 +215,6 @@ function Marquee() {
 
 /* ---------------- Cifras (salen del catálogo real) ---------------- */
 
-function Counters({ refs }: { refs: number }) {
-  const { products } = useStore()
-  const vehicles = products.filter((p) => ['Motos', 'Cuatrimotos y UTV', 'Vehículos'].includes(p.category)).length
-  const brands = new Set(products.map((p) => p.brand)).size
-  const COUNTERS = [
-    { to: brands, s: '', l: 'marcas en un solo lugar' },
-    { to: vehicles, s: '', l: 'modelos de motos, cuatrimotos y vehículos' },
-    { to: refs, s: '+', l: 'referencias de ferretería con precio' },
-    { to: 24, s: ' h', l: 'para responder una cotización' },
-  ]
-  return (
-    <section className="wrap cnts">
-      {COUNTERS.map((c) => (
-        <div key={c.l} data-rv>
-          <b className="display"><CountUp to={c.to} suffix={c.s} /></b>
-          <span className="muted">{c.l}</span>
-        </div>
-      ))}
-    </section>
-  )
-}
-
 /* ---------------- Categorías ---------------- */
 
 const CAT_IMG: Record<string, { image: string; cls: string }> = {
@@ -254,23 +233,23 @@ function Categories() {
       <div className="sec__head sec__head--row" data-rv>
         <div style={{ display: 'grid', gap: 12 }}>
           <span className="tag">Categorías</span>
-          <h2 className="sec__title">Todo lo que mueve tu día.</h2>
+          <h2 className="sec__title">¿Qué estás buscando?</h2>
+          <p className="sec__lead">Toca una categoría para ver los productos, sus precios y comprarlos.</p>
         </div>
-        <Link to="/catalogo" className="btn btn--line btn--sm">Ver catálogo</Link>
+        <Link to="/catalogo" className="btn btn--line btn--sm">Ver todo el catálogo</Link>
       </div>
-      <div className="ctg" data-rv>
+      <div className="ctg2" data-rv>
         {CATEGORIES.map((c) => {
           const v = CAT_IMG[c.slug]
           const n = products.filter((p) => p.category === c.name).length
           return (
-            <Link key={c.slug} to={`/catalogo/${c.slug}`} className={`ct ct--cut ${v?.cls ?? ''}`} onPointerMove={glow}>
-              <div className="ct__txt">
-                <h3>{c.name}</h3>
-                <p>{n} productos</p>
-                <span className="ct__buy">{c.slug === 'plantas' || c.slug === 'vehiculos' ? 'Cotizar' : 'Comprar'} →</span>
-              </div>
-              <span className="ct__go" aria-hidden="true"><Icon name="arrowRight" size={18} /></span>
-              {v ? <img className="ct__img" src={imageSrc(v.image)} alt="" loading="lazy" /> : null}
+            <Link key={c.slug} to={`/catalogo/${c.slug}`} className="ct2">
+              <span className="ct2__img">{v ? <img src={imageSrc(v.image)} alt="" loading="lazy" /> : null}</span>
+              <span className="ct2__txt">
+                <strong>{c.name}</strong>
+                <small>{n} productos</small>
+              </span>
+              <span className="ct2__go">{c.slug === 'plantas' || c.slug === 'vehiculos' ? 'Cotizar' : 'Comprar'} <Icon name="arrowRight" size={16} /></span>
             </Link>
           )
         })}
@@ -383,29 +362,6 @@ function Hardware({ refs }: { refs: number }) {
 }
 
 /* ---------------- Por qué ARIA (bento con brillo) ---------------- */
-
-function Bento() {
-  return (
-    <section className="sec wrap">
-      <div className="center-head" data-rv>
-        <span className="tag">Por qué ARIA</span>
-        <h2 className="sec__title">Todo lo que importa, resuelto.</h2>
-      </div>
-      <div className="bt" data-rv>
-        <div className="bti bti--im" onPointerMove={glow}>
-          <img src={showroom} alt="Nissan Sentra en la sala de exhibición" loading="lazy" />
-          <div><h3>Ven a verlo en persona</h3><p>Vehículos en exhibición, listos para prueba y entrega con papeles al día.</p></div>
-        </div>
-        <div className="bti" onPointerMove={glow}><span className="ib"><Icon name="shield" size={24} /></span><h3>Póliza incluida</h3><p>Todas las motos Vento salen aseguradas.</p></div>
-        <div className="bti bti--gr" onPointerMove={glow}><b className="display">3 años</b><p>De garantía en pickups ZX Auto, o 100.000 km</p></div>
-        <div className="bti" onPointerMove={glow}><span className="ib"><Icon name="truck" size={24} /></span><h3>Entrega coordinada</h3><p>A todo el país, con seguimiento.</p></div>
-        <div className="bti" onPointerMove={glow}><span className="ib"><Icon name="card" size={24} /></span><h3>Paga como quieras</h3><p>Zelle, pago móvil, transferencia o efectivo.</p></div>
-        <div className="bti bti--wd" onPointerMove={glow}><span className="ib"><Icon name="bolt" size={24} /></span><h3>Energía sin cortes</h3><p>Plantas Hyundai GD Power de 25 a 1000 kVA, Cummins residenciales y energía solar Greenenergy con instalación.</p></div>
-        <div className="bti bti--wd" onPointerMove={glow}><span className="ib"><Icon name="users" size={24} /></span><h3>Un asesor que te conoce</h3><p>Te atiende la misma persona por WhatsApp, por teléfono y en la tienda.</p></div>
-      </div>
-    </section>
-  )
-}
 
 /* ---------------- Herramientas: planta y cuotas ---------------- */
 
@@ -589,7 +545,7 @@ function HowItWorks() {
 /* ---------------- Promesas de compra (debajo de las cifras) ---------------- */
 
 const PROMISES: { icon: IconName; t: string; d: string }[] = [
-  { icon: 'truck', t: 'Envíos a todo el país', d: 'Retiro gratis en Lechería, entrega local o encomienda nacional.' },
+  { icon: 'truck', t: 'Envíos a todo el país', d: 'Retiro gratis en tienda, entrega local o encomienda nacional.' },
   { icon: 'card', t: 'Pago sin riesgos', d: 'No cobramos en la web. Instrucciones verificadas y pedido reservado 48 h.' },
   { icon: 'shield', t: 'Garantía de fábrica', d: 'En todo el catálogo, con factura a tu nombre.' },
   { icon: 'chat', t: 'Un asesor real', d: 'Por WhatsApp, antes, durante y después de tu compra.' },
@@ -716,10 +672,9 @@ function Visit() {
           <table className="spec visit__cov">
             <caption className="vh">Tiempos de entrega</caption>
             <tbody>
-              <tr><th scope="row">Lechería, Barcelona y Puerto La Cruz</th><td>El mismo día</td></tr>
-              <tr><th scope="row">Resto de Anzoátegui</th><td>24 horas</td></tr>
-              <tr><th scope="row">Caracas y el centro del país</th><td>48 horas</td></tr>
-              <tr><th scope="row">Resto de Venezuela</th><td>3 a 5 días</td></tr>
+              <tr><th scope="row">Anzoátegui</th><td>El mismo día o al siguiente</td></tr>
+              <tr><th scope="row">Distrito Capital</th><td>El mismo día o al siguiente</td></tr>
+              <tr><th scope="row">Resto de Venezuela</th><td>3 a 5 días por encomienda</td></tr>
             </tbody>
           </table>
           <div className="hs__cta" style={{ justifyContent: 'flex-start', opacity: 1, animation: 'none', marginTop: 0 }}>
@@ -750,47 +705,27 @@ function Faq() {
   )
 }
 
-function Closing() {
-  return (
-    <section className="closing wrap">
-      <h2 className="closing__title display" data-rv>Tu próxima moto ya está en Lechería.</h2>
-      <div className="closing__row">
-        <p className="sec__lead">Ven a verla, pruébala y llévatela con factura y garantía. O pídela desde aquí y te la llevamos.</p>
-        <div className="hs__cta" style={{ opacity: 1, animation: 'none' }}>
-          <Link to="/catalogo/motos" className="btn">Ver motos</Link>
-          <Link to="/contacto" className="btn btn--line">Agendar visita</Link>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 /* ---------------- Página ---------------- */
 
 export default function Home() {
   const refs = (refsInfo as { count: number }).count
   return (
     <>
+      {/* Orden guiado por Tilín: promesa → qué vendemos → por qué confiar → cómo comprar → empresas → dudas */}
       <HeroStudio />
       <Marquee />
-      <Sala />
-      <section className="sec wrap lit-wrap">
-        <LitText text="Somos ARIA. Reunimos motos, cuatrimotos, vehículos, plantas eléctricas, energía solar y ferretería de marcas reconocidas para que muevas tu vida e ilumines tu negocio, con garantía real y una atención que te conoce por tu nombre." />
-      </section>
-      <Counters refs={refs} />
-      <Promises />
       <Categories />
+      <Promises />
+      <Sala />
       <Featured />
-      <Hardware refs={refs} />
-      <Bento />
-      <Tools />
       <HowItWorks />
       <Compare />
+      <Hardware refs={refs} />
+      <Tools />
       <BrandWall />
       <AlliesCta />
       <Visit />
       <Faq />
-      <Closing />
     </>
   )
 }

@@ -13,7 +13,7 @@ export function Footer() {
       <div className="wrap ftr__grid">
         <div className="ftr__brand">
           <Logo size="lg" />
-          <p>Motos, vehículos, energía y ferretería con garantía real, desde Lechería para todo el país.</p>
+          <p>Motos, vehículos, energía y ferretería con garantía real, en Anzoátegui y Distrito Capital, con envíos a todo el país.</p>
           <a className="ftr__ig" href={SITE.instagram} target="_blank" rel="noreferrer">
             <Icon name="instagram" size={18} /> @ariainventory
           </a>

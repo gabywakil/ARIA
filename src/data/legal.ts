@@ -7,7 +7,7 @@ export const LEGAL: LegalDoc[] = [
     title: 'Términos de compra',
     lead: 'Las condiciones que aplican cuando compras o pides una cotización en la web de ARIA Inventory & Mobility.',
     sections: [
-      { h: 'Quiénes somos', p: ['ARIA Inventory & Mobility es una tienda ubicada en Lechería, estado Anzoátegui, Venezuela, que vende motos, cuatrimotos, vehículos, plantas eléctricas, equipos de energía solar y ferretería.'] },
+      { h: 'Quiénes somos', p: ['ARIA Inventory & Mobility es una tienda con presencia en Anzoátegui y Distrito Capital, Venezuela, que vende motos, cuatrimotos, vehículos, plantas eléctricas, equipos de energía solar y ferretería.'] },
       { h: 'Precios', p: ['Los precios se muestran en dólares estadounidenses y no incluyen IVA, que se suma en el carrito. Los precios de ferretería son de referencia a la tasa BCV del día.', 'Los productos marcados “precio a consultar” se cotizan aparte. Una cotización es válida por 7 días.'] },
       { h: 'Pedidos', p: ['Al confirmar un pedido recibes un número y las instrucciones de pago. El pedido queda reservado por 48 horas; si no recibimos el pago en ese plazo, se libera.', 'Un asesor confirma la disponibilidad antes de procesar el pago. Si un producto no está disponible, te ofrecemos una alternativa o te devolvemos lo pagado.'] },
       { h: 'Pagos', p: ['No cobramos en la web. Los pagos se hacen por Zelle, pago móvil, transferencia o efectivo en tienda, siguiendo las instrucciones de tu recibo. Nunca te pediremos datos de tarjetas ni contraseñas.'] },
@@ -32,8 +32,8 @@ export const LEGAL: LegalDoc[] = [
     title: 'Envíos, garantía y devoluciones',
     lead: 'Cómo llega tu pedido y qué hacer si algo no está bien.',
     sections: [
-      { h: 'Retiro en tienda', p: ['Gratis. Te avisamos por WhatsApp cuando tu pedido esté listo y agendas el retiro en nuestra sede de Lechería.'] },
-      { h: 'Entrega local', p: ['En Lechería, Barcelona, Puerto La Cruz y Guanta. El costo depende de la dirección y te lo confirmamos antes de despachar.'] },
+      { h: 'Retiro en tienda', p: ['Gratis. Te avisamos por WhatsApp cuando tu pedido esté listo y agendas el retiro en nuestra sede de Anzoátegui o de Distrito Capital.'] },
+      { h: 'Entrega local', p: ['En Anzoátegui y Distrito Capital. El costo depende de la dirección y te lo confirmamos antes de despachar.'] },
       { h: 'Envío nacional', p: ['A cualquier estado por la agencia de encomiendas que prefieras, con cobro en destino. Te enviamos el número de guía para que sigas el paquete.'] },
       { h: 'Motos, vehículos y plantas', p: ['La entrega, el traslado y los papeles se coordinan con un asesor. Puedes revisar el equipo en persona antes de llevártelo.'] },
       { h: 'Garantía', p: ['Todos los productos tienen garantía de fábrica según la marca. Guarda tu factura: la necesitas para cualquier reclamo.'] },

@@ -10,7 +10,7 @@ export default function About() {
   const { products } = useStore()
   return (
     <>
-      <PageHead crumb="Nosotros" title="Somos ARIA Inventory & Mobility." lead="Una comercializadora de Lechería que reúne movilidad, energía y ferretería de marcas reconocidas, con precio claro, garantía y seguimiento después de la venta." />
+      <PageHead crumb="Nosotros" title="Somos ARIA Inventory & Mobility." lead="Una comercializadora de Anzoátegui y Distrito Capital que reúne movilidad, energía y ferretería de marcas reconocidas, con precio claro, garantía y seguimiento después de la venta." />
       <section className="sec wrap">
         <img className="photo-band" src={showroom} alt="Nissan Sentra en la sala de exhibición de ARIA" />
         <div className="two" style={{ marginTop: 48 }}>

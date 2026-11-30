@@ -1,8 +1,8 @@
 // Información de la marca. Todo lo marcado como ejemplo se reemplaza con datos reales de ARIA.
 export const SITE = {
   name: 'ARIA Inventory & Mobility',
-  city: 'Lechería, Anzoátegui',
-  address: 'Av. Principal de Lechería, Centro Comercial (dirección de ejemplo)',
+  city: 'Anzoátegui y Distrito Capital',
+  address: 'Anzoátegui y Distrito Capital (dirección de ejemplo)',
   hours: 'Lunes a sábado, 9:00 a 6:00, con cita previa',
   phone: '+58 414 000 0000',
   whatsapp: '584140000000',
@@ -57,12 +57,12 @@ export const FAQ: { q: string; a: string; cat: (typeof FAQ_CATS)[number] }[] = [
   { cat: 'Pagos', q: '¿Pago en la página?', a: 'No cobramos en la web. Al confirmar recibes las instrucciones de pago con tu número de pedido, y un asesor verifica el pago antes de despachar.' },
   { cat: 'Pagos', q: '¿Cuánto tiempo reservan mi pedido?', a: 'Reservamos los productos por 48 horas mientras confirmamos el pago.' },
   { cat: 'Pagos', q: '¿Los precios de ferretería son en dólares?', a: 'Sí. Son precios de referencia en dólares a la tasa BCV del día, sin IVA. Puedes pagar en bolívares al cambio oficial.' },
-  { cat: 'Entregas', q: '¿Cómo recibo mi compra?', a: 'Puedes retirar gratis en Lechería, pedir entrega local en Lechería, Barcelona, Puerto La Cruz y Guanta, o envío nacional por encomienda con cobro en destino.' },
+  { cat: 'Entregas', q: '¿Cómo recibo mi compra?', a: 'Puedes retirar gratis en nuestras sedes de Anzoátegui y Distrito Capital, pedir entrega local en esos dos estados o envío nacional por encomienda con cobro en destino.' },
   { cat: 'Entregas', q: '¿Y si compro una moto, un vehículo o una planta?', a: 'Un asesor coordina contigo la entrega, el traslado y los papeles. Puedes verlo en persona en la sede antes de llevártelo.' },
-  { cat: 'Entregas', q: '¿Dónde están?', a: 'En Lechería, Anzoátegui. Te atendemos con cita para que veas el producto en persona.' },
+  { cat: 'Entregas', q: '¿Dónde están?', a: 'En Anzoátegui y Distrito Capital. Te atendemos con cita para que veas el producto en persona.' },
   { cat: 'Garantía', q: '¿Los productos tienen garantía?', a: 'Sí, todos tienen garantía de fábrica según la marca y el producto. Las condiciones de cada uno vienen en la ficha o te las confirma tu asesor.' },
   { cat: 'Garantía', q: '¿Las motos incluyen seguro?', a: 'Todas las motos Vento salen con póliza de seguro. En las demás marcas te cotizamos la póliza junto con la moto.' },
-  { cat: 'Productos', q: '¿Puedo ver el producto antes de comprar?', a: 'Sí. Agenda una visita por WhatsApp y te mostramos el producto en la sala de Lechería.' },
+  { cat: 'Productos', q: '¿Puedo ver el producto antes de comprar?', a: 'Sí. Agenda una visita por WhatsApp y te mostramos el producto en nuestra sala de exhibición.' },
   { cat: 'Productos', q: '¿No encuentro lo que busco?', a: 'En ferretería tenemos más de 1.700 referencias en el buscador. Si no aparece, escríbenos por WhatsApp y lo buscamos por ti.' },
 ]
 
@@ -74,8 +74,8 @@ export const NEWS = [
 
 /* ---------- Compra en línea ---------- */
 export const DELIVERY = [
-  { id: 'Retiro en tienda', short: 'Gratis', detail: 'Retiras en nuestra sede de Lechería. Te avisamos por WhatsApp cuando esté listo.' },
-  { id: 'Entrega local', short: 'Según la dirección', detail: 'Lechería, Barcelona, Puerto La Cruz y Guanta. Te confirmamos el costo antes de despachar.' },
+  { id: 'Retiro en tienda', short: 'Gratis', detail: 'Retiras en nuestra sede de Anzoátegui o de Distrito Capital. Te avisamos por WhatsApp cuando esté listo.' },
+  { id: 'Entrega local', short: 'Según la dirección', detail: 'En Anzoátegui y Distrito Capital. Te confirmamos el costo antes de despachar.' },
   { id: 'Envío nacional', short: 'Cobro en destino', detail: 'A cualquier estado por la agencia de encomiendas que prefieras.' },
 ] as const
 
@@ -83,7 +83,7 @@ export const PAY_METHODS = [
   { id: 'Zelle', detail: 'Pago en dólares. Te enviamos el correo de destino con el recibo.' },
   { id: 'Pago móvil', detail: 'En bolívares a la tasa BCV del día. Datos bancarios en el recibo.' },
   { id: 'Transferencia', detail: 'Transferencia nacional o internacional en dólares.' },
-  { id: 'Efectivo en tienda', detail: 'Pagas al retirar en Lechería, con cita previa.' },
+  { id: 'Efectivo en tienda', detail: 'Pagas al retirar en tienda, con cita previa.' },
 ] as const
 
 export const payInfo = (city: string): Record<string, string> => ({

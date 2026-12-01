@@ -1,5 +1,12 @@
 # ARIA Inventory & Mobility — web oficial
 
+<p align="center">
+  <img src="docs/preview.jpg" alt="Vista previa de ARIA Inventory & Mobility" width="900">
+</p>
+
+
+**[Ver en vivo / Live demo →](https://gabywakil.github.io/ARIA/)**
+
 Tienda en línea de ARIA (Lechería, Anzoátegui): motos, vehículos, plantas eléctricas, energía solar, accesorios y ferretería.
 Hecha en **React + TypeScript + Vite**. Diseño y desarrollo: GW Studios.
 
@@ -49,3 +56,18 @@ prototipo/     el prototipo HTML anterior, como referencia
 - Conectar el catálogo al panel de administrador (hoy vive en `src/data/products.ts`).
 - Envío real del recibo por correo (necesita un backend o servicio de correo).
 - Fotos de producto en alta resolución.
+
+## Proyectos relacionados
+- [Panel de administrador](https://github.com/gabywakil/ARIA_PanelAdmin)
+- [Registro de aliados](https://github.com/gabywakil/ARIA_RegistroAliados)
+
+## English
+
+Online store for ARIA Inventory & Mobility (Lechería, Venezuela): motorcycles, vehicles, generators, solar energy, accessories and hardware. Built with **React + TypeScript + Vite**, with a cart, invoices/quotes and PDF receipts. Run it with `npm install` and `npm run dev`.
+
+Related: [admin panel](https://github.com/gabywakil/ARIA_PanelAdmin) · [partner sign-up](https://github.com/gabywakil/ARIA_RegistroAliados)
+
+---
+
+Diseño y desarrollo: **Gabriella Wakil** · [GW Studios](https://www.instagram.com/gw.studios_/)  
+Design & development: **Gabriella Wakil** · [GW Studios](https://www.instagram.com/gw.studios_/)

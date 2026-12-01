@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Outlet, Route, Routes } from 'react-router-dom'
+import { Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { CartSheet } from './components/CartSheet'
 import { Footer } from './components/Footer'
 import { RevealOnScroll, ScrollProgress } from './components/fx'
@@ -33,6 +33,7 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 const Admin = lazy(() => import('./admin/Admin'))
 
 function SiteLayout() {
+  const { pathname } = useLocation()
   return (
     <>
       <ScrollProgress />
@@ -40,9 +41,11 @@ function SiteLayout() {
       <a className="skip" href="#contenido">Saltar al contenido</a>
       <Header />
       <main id="contenido">
-        <Suspense fallback={<div className="loading" aria-busy="true" />}>
-          <Outlet />
-        </Suspense>
+        <div className="route" key={pathname}>
+          <Suspense fallback={<div className="loading" aria-busy="true" />}>
+            <Outlet />
+          </Suspense>
+        </div>
       </main>
       <Footer />
       <CartSheet />

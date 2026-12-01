@@ -223,8 +223,8 @@
 .alg div { display: flex; gap: 10px; align-items: center; padding: 18px; border-radius: 20px; background: rgb(255 255 255 / 0.14); font-weight: 600; }
 
 /* ---------- Aparición al hacer scroll ---------- */
-[data-rv] { opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity 900ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 900ms; }
-[data-rv][data-in] { opacity: 1; transform: none; filter: none; }
+
+
 
 /* Barra de progreso */
 .pbar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70; background: var(--green); transform: scaleX(0); transform-origin: left; pointer-events: none; }

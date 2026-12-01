@@ -19,7 +19,7 @@ export default function Cart() {
         <h1 className="phead__title">Tu carrito</h1>
       </div>
       {count === 0 ? (
-        <div className="empty" style={{ justifyItems: 'start', textAlign: 'left' }}>
+        <div className="empty">
           <p className="sec__lead">Todavía no agregas productos. Explora el catálogo y vuelve cuando quieras: el carrito se guarda en este dispositivo.</p>
           <Link className="btn" to="/catalogo">Ir al catálogo</Link>
         </div>

@@ -402,3 +402,77 @@ details.faq p { padding: 0 0 22px; color: var(--ink-2); max-width: 62ch; }
 .tmenu__small a:hover { color: #fff; }
 @media (max-width: 560px) { .tmenu__cols { grid-template-columns: 1fr; } .tmenu__cta { align-self: stretch; } }
 .hdr[data-open] .hdr__search { background: transparent; }
+
+/* =====================================================================
+   Armonía con el inicio (estructura de Tilín) + efecto Apple en toda la web
+   ===================================================================== */
+:root { --dw: 900; --track-display: -0.035em; --spring: cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* Entrada suave de cada página */
+.route { animation: routeIn 520ms var(--spring) both; }
+@keyframes routeIn { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
+
+/* Aparición al hacer scroll, con cascada entre hermanos */
+[data-rv] { opacity: 0; transform: translateY(26px) scale(0.985); filter: blur(6px); transition: opacity 800ms var(--spring), transform 900ms var(--spring), filter 800ms var(--spring); transition-delay: calc(var(--rv-i, 0) * 70ms); }
+[data-rv][data-in] { opacity: 1; transform: none; filter: none; }
+
+/* Encabezado de páginas interiores */
+.phead { padding: 0; background: #f2f3f4; }
+.phead__in { display: grid; justify-items: center; text-align: center; gap: 14px; padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(2.5rem, 1.6rem + 3vw, 4.5rem); }
+.phead__crumb { margin: 0; justify-content: center; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.phead__eyebrow { font-size: 12px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); }
+.phead__title { font-size: clamp(2.3rem, 1.4rem + 3.6vw, 4.2rem); max-width: 18ch; line-height: 1.02; }
+.phead__lead { margin: 0; max-width: 56ch; }
+.phead__extra { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.phead__extra > * { margin-top: 6px !important; justify-content: center; }
+
+/* Títulos y botones con el mismo lenguaje del inicio */
+.sec__title, .pdp__title { font-weight: 900; letter-spacing: -0.035em; }
+.btn { min-height: 48px; padding: 0 24px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 0 10px 24px -14px rgb(7 128 63 / 0.75); transition: background 160ms, transform 200ms var(--spring), box-shadow 200ms, border-color 160ms, color 160ms; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: scale(0.96); }
+.btn--line { box-shadow: inset 0 0 0 1.5px var(--ink); border-color: transparent; }
+.btn--line:hover { background: var(--ink); color: #fff; border-color: transparent; }
+.btn--sm { min-height: 40px; padding: 0 16px; font-size: 12px; }
+.seg__opt { font-weight: 700; }
+.seg__opt[aria-pressed='true'] { box-shadow: 0 8px 20px -12px rgb(7 128 63 / 0.8); }
+.tag { font-size: 12px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* Superficies: tarjetas y cajas con el gris suave del inicio y respuesta física al tocar */
+.box, .card { border-radius: 26px; }
+.pcard { transition: transform 360ms var(--spring); }
+.pcard:hover { transform: translateY(-4px); }
+.pcard:active { transform: scale(0.98); }
+.pcard .shot { border-radius: 22px; transition: box-shadow 360ms var(--spring); }
+.pcard:hover .shot { box-shadow: 0 26px 50px -30px rgb(0 0 0 / 0.35); }
+.pcard .shot img { transition: transform 700ms var(--spring); }
+.pcard:hover .shot img { transform: scale(1.05); }
+details.faq summary { font-weight: 800; }
+details.faq p { animation: faqIn 380ms var(--spring); }
+@keyframes faqIn { from { opacity: 0; transform: translateY(-6px); } }
+.input { transition: border-color 160ms, box-shadow 200ms var(--spring); }
+.input:focus { box-shadow: 0 0 0 4px rgb(7 128 63 / 0.14); }
+
+/* Pie oscuro, igual que el menú */
+.ftr { background: #1f2326; color: #fff; border-top: 0; margin-top: clamp(3rem, 2rem + 3vw, 5rem); }
+.ftr .logo { filter: brightness(0) invert(1); }
+.ftr__grid a, .ftr__grid p, .ftr__legal, .ftr__legal a { color: rgb(255 255 255 / 0.68); }
+.ftr__grid a:hover { color: #fff; }
+.ftr__h { font-size: 12px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; }
+.ftr__chip { border-color: rgb(255 255 255 / 0.22); color: rgb(255 255 255 / 0.85); }
+.ftr__legal::before { border-color: rgb(255 255 255 / 0.12); }
+
+@media (prefers-reduced-motion: reduce) {
+  .route, details.faq p { animation: none; }
+  [data-rv] { transform: none; filter: none; transition: opacity 300ms; transition-delay: 0s; }
+  .pcard:hover, .pcard:hover .shot img, .btn:hover { transform: none; }
+}
+
+/* Carrito, pedido y factura: misma banda gris de las demás páginas */
+#contenido .wrap > div:has(> .phead__title) { position: relative; display: grid; justify-items: center; text-align: center; gap: 12px; padding: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 clamp(2rem, 1.5rem + 2vw, 3rem) !important; margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem); background: #f2f3f4; box-shadow: 0 0 0 100vmax #f2f3f4; clip-path: inset(0 -100vmax); }
+#contenido .wrap > div:has(> .phead__title) .flow { justify-content: center; margin-bottom: 8px; }
+#contenido .wrap > div:has(> .phead__title) .phead__lead { margin-top: 0; }
+@media print { #contenido .wrap > div:has(> .phead__title) { box-shadow: none; background: none; } }
+/* Precio "a consultar" en la ficha: tamaño de dato, no de titular */
+.pdp__price--ask { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem) !important; letter-spacing: -0.03em; }
+.empty .phead__title { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.2rem); }

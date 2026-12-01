@@ -6,6 +6,14 @@ import { useLocation } from 'react-router-dom'
 import { SpringValue, reducedMotion } from '../lib/spring'
 
 /* ---------- Aparición al hacer scroll: cualquier elemento con data-rv ---------- */
+const AUTO = [
+  '#contenido .pcard', '#contenido .box', '#contenido .card', '#contenido details.faq', '#contenido .tsec__head', '#contenido .tt', '#contenido .tpill',
+  '#contenido .tsteps li', '#contenido .tdiff__row', '#contenido .twhat', '#contenido .ttrust__in', '#contenido .tjoin', '#contenido .steps6 li',
+  '#contenido .biz__card', '#contenido .list-plain li', '#contenido .sec__head', '#contenido .sec__title', '#contenido .legal__body section',
+  '#contenido .order-card', '#contenido .next li', '#contenido .pdp__info', '#contenido .pdp__media', '#contenido .refs', '#contenido .cta-band',
+  '#contenido .sbox', '#contenido .tcard', '#contenido .prose > *', '#contenido .news-card', '#contenido .acard',
+].join(',')
+
 export function RevealOnScroll() {
   const { pathname } = useLocation()
   useEffect(() => {
@@ -20,7 +28,16 @@ export function RevealOnScroll() {
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
     )
-    const scan = () => document.querySelectorAll<HTMLElement>('[data-rv]:not([data-in])').forEach((el) => io.observe(el))
+    const scan = () => {
+      // Efecto Apple en toda la web: los bloques comunes aparecen al entrar en pantalla, en cascada
+      document.querySelectorAll<HTMLElement>(AUTO).forEach((el) => {
+        if (el.hasAttribute('data-rv') || el.closest('[data-rv]:not([data-in])') || el.closest('.hdr, .sheet, .srch, .cs')) return
+        const sibs = el.parentElement ? [...el.parentElement.children].filter((c) => c.matches(AUTO)) : []
+        el.style.setProperty('--rv-i', String(Math.min(sibs.indexOf(el), 8)))
+        el.setAttribute('data-rv', '')
+      })
+      document.querySelectorAll<HTMLElement>('[data-rv]:not([data-in])').forEach((el) => io.observe(el))
+    }
     scan()
     // Las páginas se cargan bajo demanda: observa también lo que aparece después
     const mo = new MutationObserver(scan)

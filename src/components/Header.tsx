@@ -1,6 +1,21 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { NAV, NAV_MORE } from '../data/site'
+import { NAV, SITE } from '../data/site'
+
+/* Menú con la estructura de Tilín: dos columnas grandes, un botón y enlaces pequeños */
+const MENU_A = [
+  { to: '/catalogo', label: 'Comprar' },
+  { to: '/carrito', label: 'Cotizar' },
+  { to: '/como-comprar', label: 'Por qué ARIA' },
+  { to: '/empresas', label: 'Empresas y flotas' },
+]
+const MENU_B = [
+  { to: '/', label: 'Inicio' },
+  { to: '/catalogo', label: 'Catálogo' },
+  { to: '/como-comprar', label: 'Cómo funciona' },
+  { to: '/nosotros', label: 'Sobre nosotros' },
+  { to: '/preguntas', label: 'Preguntas' },
+]
 import { useCart } from '../state/cart'
 import { Icon } from './Icon'
 import { Logo } from './Logo'
@@ -58,17 +73,21 @@ export function Header() {
       </div>
     </header>
     {/* Fuera del encabezado: su desenfoque crearía un contexto que encoge el menú */}
-      <nav id="menu-movil" className="hdr__sheet" aria-label="Menú" inert={!open} data-open={open ? '' : undefined}>
-        <NavLink to="/" end className="hdr__sheetlink">Inicio</NavLink>
-        {NAV.map((n) => (
-          <NavLink key={n.to} to={n.to} className="hdr__sheetlink">
-            {n.label}
-          </NavLink>
-        ))}
-        <div className="hdr__more">
-          {NAV_MORE.map((n) => (
-            <NavLink key={n.to} to={n.to}>{n.label}</NavLink>
-          ))}
+      <nav id="menu-movil" className="hdr__sheet tmenu" aria-label="Menú" inert={!open} data-open={open ? '' : undefined}>
+        <div className="tmenu__cols">
+          <div>
+            {MENU_A.map((n) => <NavLink key={n.label} to={n.to} className="tmenu__link">{n.label}</NavLink>)}
+          </div>
+          <div>
+            {MENU_B.map((n) => <NavLink key={n.label} to={n.to} end={n.to === '/'} className="tmenu__link">{n.label}</NavLink>)}
+          </div>
+        </div>
+        <a className="tbtn tbtn--fill tmenu__cta" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noreferrer">Escribir por WhatsApp</a>
+        <div className="tmenu__small">
+          <NavLink to="/seguimiento">Seguir mi pedido</NavLink>
+          <NavLink to="/carrito">Mi carrito</NavLink>
+          <NavLink to="/aliados">Ser aliado</NavLink>
+          <NavLink to="/contacto">Contacto</NavLink>
         </div>
       </nav>
       <Search open={search} onClose={() => setSearch(false)} />

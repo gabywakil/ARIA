@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import { Link } from 'react-router-dom'
-import { fromPrice, priceLabel, productImage, type Product } from '../data/products'
+import { fromPrice, priceLabel, productImage, imageKind, type Product } from '../data/products'
 import { useCart } from '../state/cart'
 import { Icon } from './Icon'
 
@@ -8,7 +8,7 @@ import { Icon } from './Icon'
 export function ProductShot({ product, className = '', eager = false }: { product: Product; className?: string; eager?: boolean }) {
   const src = productImage(product)
   return (
-    <div className={`shot shot--studio ${className}`}>
+    <div className={`shot shot--studio shot--${imageKind(product.image)} ${className}`}>
       {src ? <img src={src} alt={product.name} loading={eager ? 'eager' : 'lazy'} decoding="async" /> : <span className="shot__ph" aria-hidden="true"><Icon name="tag" size={32} /></span>}
     </div>
   )

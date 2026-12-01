@@ -366,3 +366,39 @@ details.faq p { padding: 0 0 22px; color: var(--ink-2); max-width: 62ch; }
 }
 @media (min-width: 861px) and (max-width: 1100px) { .ftr__grid { grid-template-columns: 1fr 1fr 1fr; } .ftr__brand { grid-column: 1 / -1; } }
 .seg__opt[aria-pressed='true'] .muted { color: inherit; opacity: 0.75; }
+
+/* ---------- Fotos originales de ARIA ---------- */
+/* Fondo blanco: se funde con el estudio gris sin recortar la foto */
+.shot--foto { background: #fff; }
+.shot--foto::after { display: none; }
+.shot--studio.shot--foto img { mix-blend-mode: multiply; padding: 6%; }
+/* Fotos en sitio: llenan el recuadro */
+.shot--studio.shot--escena img { object-fit: cover; padding: 0; }
+.shot--escena::after { display: none; }
+
+/* ---------- Menú con la estructura de Tilín (en todas las pantallas) ---------- */
+.hdr__nav { display: none !important; }
+.hdr__search { margin-left: auto !important; }
+.hdr__menu { display: inline-grid !important; background: var(--green); color: #fff; border: 0; cursor: pointer; transition: transform 160ms var(--ease-out), background 160ms; }
+.hdr__menu:hover { background: #066d36; }
+.hdr__menu:active { transform: scale(0.94); }
+.hdr[data-open] { background: #1f2326; }
+.hdr[data-open] .hdr__logo { filter: brightness(0) invert(1); }
+.hdr[data-open] .hdr__cart { border-color: rgb(255 255 255 / 0.3); color: #fff; }
+.tmenu.hdr__sheet {
+  display: flex; flex-direction: column; gap: 28px; position: fixed; z-index: 49; inset: var(--hdr-h) 0 0; background: #1f2326; color: #fff;
+  padding: clamp(24px, 4vw, 56px) max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))) 48px; overflow-y: auto;
+  opacity: 0; transform: translateY(-12px); visibility: hidden;
+  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out), visibility 0s linear 260ms;
+}
+.tmenu.hdr__sheet[data-open] { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+.tmenu__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 6vw, 96px); max-width: 980px; }
+.tmenu__cols > div { display: grid; align-content: start; }
+.tmenu__link { padding: 16px 0; border-bottom: 1px solid rgb(255 255 255 / 0.12); font-size: clamp(1.15rem, 0.9rem + 1.2vw, 1.75rem); font-weight: 900; letter-spacing: 0.02em; text-transform: uppercase; color: rgb(255 255 255 / 0.92); transition: color 160ms; }
+.tmenu__link:hover, .tmenu__link.active { color: #3fd17f; }
+.tmenu__cta { align-self: flex-start; }
+.tmenu__small { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: var(--fs-sm); }
+.tmenu__small a { color: rgb(255 255 255 / 0.75); }
+.tmenu__small a:hover { color: #fff; }
+@media (max-width: 560px) { .tmenu__cols { grid-template-columns: 1fr; } .tmenu__cta { align-self: stretch; } }
+.hdr[data-open] .hdr__search { background: transparent; }

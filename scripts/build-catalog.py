@@ -150,7 +150,7 @@ add('Motos', 'HJM', 'HJ Electric Gran Sabana', cut('hjm-gransabana'), 'Scooter e
     'Scooter eléctrico con baúl trasero incluido, ideal para delivery.', {'Motor': 'Eléctrico', 'Incluye': 'Baúl trasero'}, sub='Scooters eléctricos')
 add('Motos', 'HJM', 'HJ250 Ambulancia con aire acondicionado', cut('hjm-amb1'), 'Equipada con aire, silla de ruedas y oxígeno',
     'Motocarro ambulancia HJ250 equipado con aire acondicionado, silla de ruedas y bombona de oxígeno.', {'Base': 'HJ250', 'Equipo': 'Aire acondicionado, silla de ruedas, bombona de oxígeno'}, sub='Utilitarios')
-add('Motos', 'HJM', 'HJ250 Ambulancia con ventilador', cut('hjm-amb2'), 'Equipada con ventilador, silla de ruedas y oxígeno',
+add('Motos', 'HJM', 'HJ250 Ambulancia con ventilador', cut('hjm-amb1'), 'Equipada con ventilador, silla de ruedas y oxígeno',
     'Motocarro ambulancia HJ250 equipado con ventilador, silla de ruedas y bombona de oxígeno.', {'Base': 'HJ250', 'Equipo': 'Ventilador, silla de ruedas, bombona de oxígeno'}, sub='Utilitarios')
 
 add('Motos', 'Loncin', '250NK 2026', cut('loncin-250nk'), 'Naked de 250 cc, modelo 2026',

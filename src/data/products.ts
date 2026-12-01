@@ -48,7 +48,15 @@ export const BASE_PRODUCTS = base as unknown as Product[]
 const files = import.meta.glob('../assets/products/*.webp', { eager: true, import: 'default' }) as Record<string, string>
 const IMG = new Map(Object.entries(files).map(([k, v]) => [k.split('/').pop()!.replace('.webp', ''), v]))
 
-export const imageSrc = (image: string) => (image.startsWith('data:') || image.startsWith('http') ? image : IMG.get(image) ?? '')
+// Fotos originales enviadas por ARIA (sin recortar ni retocar). Si existe una con la misma clave, manda sobre la anterior.
+const fotos = import.meta.glob('../assets/fotos/*.webp', { eager: true, import: 'default' }) as Record<string, string>
+const FOTO = new Map(Object.entries(fotos).map(([k, v]) => [k.split('/').pop()!.replace('.webp', ''), v]))
+/** Fotos tomadas en sitio (estacionamiento, sala): se muestran a sangre, sin fondo blanco */
+const SCENE = new Set(['grandlion', 'terralord', 'moto-aventura', 'suv-blanca'])
+
+export const imageSrc = (image: string) => (image.startsWith('data:') || image.startsWith('http') ? image : FOTO.get(image) ?? IMG.get(image) ?? '')
+/** 'foto' = foto con fondo blanco, 'escena' = foto en sitio, 'recorte' = imagen antigua sin fondo */
+export const imageKind = (image: string): 'foto' | 'escena' | 'recorte' => (SCENE.has(image) ? 'escena' : FOTO.has(image) ? 'foto' : 'recorte')
 export const productImage = (p: Product) => imageSrc(p.image)
 
 export const money = (n: number) =>

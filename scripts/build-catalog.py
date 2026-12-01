@@ -282,6 +282,18 @@ for brand in ('tolsen', 'nexon'):
             {'Sección': sec}, sub=sec, features=it['features'], variants=variants,
             price=variants[0]['price'] if len(variants) == 1 else None)
 
+# Fotos y vehículos que ARIA envió después (ids al final para no mover los anteriores)
+add('Vehículos', 'Toyota', 'Corolla', 'toyota-corolla', 'Sedán blanco perla, listo para entrega',
+    'Toyota Corolla sedán en blanco perla, en exhibición y listo para entrega.', {'Color': 'Blanco perla', 'Carrocería': 'Sedán'}, sub='Sedanes', featured=True)
+add('Vehículos', 'Toyota', '4Runner Platinum', 'toyota-4runner', 'SUV todoterreno, versión Platinum en negro',
+    'Toyota 4Runner en versión Platinum, color negro, con estribos y rines negros.', {'Versión': 'Platinum', 'Color': 'Negro', 'Carrocería': 'SUV'}, sub='SUV', featured=True)
+GALLERY = {'nissan-sentra': ['sentra-blanco', 'sentra-gris'], 'toyota-corolla-cross': ['corolla-par', 'corolla-cross-plata']}
+for p in products:
+    if p['slug'] in GALLERY:
+        p['gallery'] = GALLERY[p['slug']]
+# Ordena para que los vehículos nuevos queden junto a los demás
+products.sort(key=lambda p: (['Motos', 'Cuatrimotos y UTV', 'Vehículos', 'Plantas eléctricas', 'Energía solar', 'Ferretería'].index(p['category'])))
+
 # slugs únicos
 seen = {}
 for p in products:

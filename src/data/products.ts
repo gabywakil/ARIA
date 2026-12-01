@@ -24,6 +24,8 @@ export type Product = {
   description: string
   specs: Record<string, string>
   features?: string[]
+  /** Fotos adicionales (claves de imagen), por ejemplo otros colores */
+  gallery?: string[]
   variants?: Variant[]
   stock?: number
   hidden?: boolean
@@ -52,7 +54,7 @@ const IMG = new Map(Object.entries(files).map(([k, v]) => [k.split('/').pop()!.r
 const fotos = import.meta.glob('../assets/fotos/*.webp', { eager: true, import: 'default' }) as Record<string, string>
 const FOTO = new Map(Object.entries(fotos).map(([k, v]) => [k.split('/').pop()!.replace('.webp', ''), v]))
 /** Fotos tomadas en sitio (estacionamiento, sala): se muestran a sangre, sin fondo blanco */
-const SCENE = new Set(['grandlion', 'terralord', 'moto-aventura', 'suv-blanca'])
+const SCENE = new Set(['grandlion', 'terralord', 'moto-aventura', 'suv-blanca', 'cummins', 'panel550', 'gac', 'toyota-4runner', 'corolla-par', 'corolla-cross-plata', 'sentra-blanco', 'sentra-gris', 'toyota-corolla'])
 
 export const imageSrc = (image: string) => (image.startsWith('data:') || image.startsWith('http') ? image : FOTO.get(image) ?? IMG.get(image) ?? '')
 /** 'foto' = foto con fondo blanco, 'escena' = foto en sitio, 'recorte' = imagen antigua sin fondo */

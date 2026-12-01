@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { ProductCard, ProductShot } from '../components/ProductCard'
-import { IVA, money, slugByCategory } from '../data/products'
+import { IVA, imageSrc, money, slugByCategory } from '../data/products'
 import { unitPrice, useCart } from '../state/cart'
 import { useStore } from '../state/store'
 import NotFound from './NotFound'
@@ -38,6 +38,7 @@ export default function ProductPage() {
   const { bySlug, products, site } = useStore()
   const p = bySlug.get(slug)
   const [qty, setQty] = useState(1)
+  const [pic, setPic] = useState<string | null>(null)
   const [code, setCode] = useState<string | undefined>(undefined)
   const { add, clearAdded } = useCart()
   const nav = useNavigate()
@@ -63,7 +64,16 @@ export default function ProductPage() {
         </nav>
         <div className="pdp">
           <div className="pdp__media">
-            <ProductShot product={p} eager />
+            <ProductShot product={pic ? { ...p, image: pic } : p} eager />
+            {p.gallery && p.gallery.length > 1 ? (
+              <div className="pdp__thumbs" role="group" aria-label="Más fotos">
+                {p.gallery.map((g) => (
+                  <button key={g} className="pdp__thumb" aria-pressed={(pic ?? p.image) === g} onClick={() => setPic(g)} aria-label="Ver foto">
+                    <img src={imageSrc(g)} alt="" />
+                  </button>
+                ))}
+              </div>
+            ) : null}
           </div>
           <div className="pdp__info">
             <p className="pcard__meta">{p.brand}<span className="pcard__used">{p.condition}</span>{p.sub ? <span className="pcard__sub">{p.sub}</span> : null}</p>

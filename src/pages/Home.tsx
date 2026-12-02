@@ -33,7 +33,7 @@ export default function Home() {
 function Hero() {
   return (
     <section className="th">
-      <img className="th__bg" src={imageSrc('suv-blanca')} alt="" fetchPriority="high" />
+      <img className="th__bg" src={imageSrc('gac')} alt="GAC GS3 Emzoom" fetchPriority="high" />
       <div className="wrap th__in">
         <p className="th__eyebrow">Marcas originales · Garantía de fábrica</p>
         <h1 className="th__title">
@@ -46,7 +46,7 @@ function Hero() {
         </p>
         <div className="th__cta">
           <Link to="/catalogo" className="tbtn tbtn--fill">Comprar ahora</Link>
-          <Link to="/como-comprar" className="tbtn tbtn--ghost">Cómo funciona</Link>
+          <Link to="/como-comprar" className="tbtn tbtn--line">Cómo funciona</Link>
         </div>
       </div>
     </section>

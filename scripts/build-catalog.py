@@ -305,6 +305,8 @@ for p in products:
         seen[s] = 1
 
 clean = [{k: v for k, v in p.items() if v is not None} for p in products]
+# Sin precio ni información: no se publica
+clean = [p for p in clean if not (p['category'] == 'Ferretería' and not p.get('price') and not any(v.get('price') for v in p.get('variants', [])))]
 json.dump(clean, open(os.path.join(ROOT, 'src', 'data', 'catalog.json'), 'w'), ensure_ascii=False, indent=0)
 json.dump(refs, open(os.path.join(ROOT, 'public', 'catalogo', 'ferreteria.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump({'count': len(refs)}, open(os.path.join(ROOT, 'src', 'data', 'refs-count.json'), 'w'))

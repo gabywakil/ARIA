@@ -5,7 +5,7 @@ import glob, os
 from PIL import Image, ImageChops
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'assets')
-SCENE = {'grandlion', 'terralord', 'moto-aventura', 'suv-blanca', 'cummins', 'panel550', 'gac', 'toyota-4runner',
+SCENE = {'vento-dakar', 'vento-nitrox', 'forza-scrambler', 'forza-evo', 'spike-disco', 'vento-gts', 'vento-thunderstar', 'vento-cyclone', 'forza-sf501', 'forza-batllos', 'forza-nova', 'spike-banda', 'vento-reptile', 'forza-savage', 'cummins', 'gd-50', 'gd-100', 'gd-30m', 'gd-25m', 'gd-30t', 'gd-33t', 'gd-75', 'gd-1000', 'construy-galon-caucho', 'construy-galon-esmalte', 'grandlion', 'terralord', 'moto-aventura', 'suv-blanca', 'cummins', 'panel550', 'gac', 'toyota-4runner',
          'corolla-par', 'corolla-cross-plata', 'sentra-blanco', 'sentra-gris', 'toyota-corolla'}
 MARGIN = 0.08  # margen mínimo alrededor del producto
 

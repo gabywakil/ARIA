@@ -54,7 +54,7 @@ const IMG = new Map(Object.entries(files).map(([k, v]) => [k.split('/').pop()!.r
 const fotos = import.meta.glob('../assets/fotos/*.webp', { eager: true, import: 'default' }) as Record<string, string>
 const FOTO = new Map(Object.entries(fotos).map(([k, v]) => [k.split('/').pop()!.replace('.webp', ''), v]))
 /** Fotos tomadas en sitio (estacionamiento, sala): se muestran a sangre, sin fondo blanco */
-const SCENE = new Set(['grandlion', 'terralord', 'moto-aventura', 'suv-blanca', 'cummins', 'panel550', 'gac', 'toyota-4runner', 'corolla-par', 'corolla-cross-plata', 'sentra-blanco', 'sentra-gris', 'toyota-corolla'])
+const SCENE = new Set(['vento-dakar','vento-nitrox','forza-scrambler','forza-evo','spike-disco','vento-gts','vento-thunderstar','vento-cyclone','forza-sf501','forza-batllos','forza-nova','spike-banda','vento-reptile','forza-savage','gd-50','gd-100','gd-30m','gd-25m','gd-30t','gd-33t','gd-75','gd-1000','construy-galon-caucho','construy-galon-esmalte','grandlion', 'terralord', 'moto-aventura', 'suv-blanca', 'cummins', 'panel550', 'gac', 'toyota-4runner', 'corolla-par', 'corolla-cross-plata', 'sentra-blanco', 'sentra-gris', 'toyota-corolla'])
 
 export const imageSrc = (image: string) => (image.startsWith('data:') || image.startsWith('http') ? image : FOTO.get(image) ?? IMG.get(image) ?? '')
 /** 'foto' = foto con fondo blanco, 'escena' = foto en sitio, 'recorte' = imagen antigua sin fondo */

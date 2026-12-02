@@ -2332,32 +2332,6 @@
 ]
 },
 {
-"id": 190,
-"slug": "tolsen-cortador-de-tubos-6-64mm",
-"category": "Ferretería",
-"sub": "Herramientas de plomería",
-"brand": "Tolsen",
-"name": "Cortador De Tubos 6-64Mm",
-"image": "tolsen-cortador-de-tubos-6-64mm-33006",
-"condition": "Nuevo",
-"highlight": "Código 33006",
-"description": "Cuerpo de aleación de aluminio, Embalaje: tarjeta blister.",
-"specs": {
-"Sección": "Herramientas de plomería"
-},
-"features": [
-"Cuerpo de aleación de aluminio",
-"Embalaje: tarjeta blister"
-],
-"variants": [
-{
-"code": "33006",
-"size": "",
-"price": null
-}
-]
-},
-{
 "id": 191,
 "slug": "tolsen-tarraja-manual-para-tubo-pvc",
 "category": "Ferretería",
@@ -2419,34 +2393,6 @@
 "code": "35023",
 "size": "50 m / 150 pies x 12,5 mm",
 "price": 11.98
-}
-]
-},
-{
-"id": 193,
-"slug": "tolsen-bisel-ajustable-con-nivel",
-"category": "Ferretería",
-"sub": "Herramientas de medición",
-"brand": "Tolsen",
-"name": "Bisel Ajustable Con Nivel",
-"image": "tolsen-bisel-ajustable-con-nivel-35035",
-"condition": "Nuevo",
-"highlight": "Código 35035",
-"description": "Acero inoxidable (2Cr13), Mango de ABS.",
-"specs": {
-"Sección": "Herramientas de medición"
-},
-"features": [
-"Acero inoxidable (2Cr13)",
-"Mango de ABS",
-"Con nivel de burbuja",
-"Embalaje: etiqueta de color"
-],
-"variants": [
-{
-"code": "35035",
-"size": "",
-"price": null
 }
 ]
 },
@@ -2666,35 +2612,6 @@
 "code": "38040",
 "size": "205 mm",
 "price": 10.0
-}
-]
-},
-{
-"id": 201,
-"slug": "tolsen-alicate-pelacable",
-"category": "Ferretería",
-"sub": "Herramientas para electricistas",
-"brand": "Tolsen",
-"name": "Alicate Pelacable",
-"image": "tolsen-alicate-pelacable-38052",
-"condition": "Nuevo",
-"highlight": "Código 38052",
-"description": "Con borde aﬁlado para cortar alambre, Con función de empujar hacia abajo.",
-"specs": {
-"Sección": "Herramientas para electricistas"
-},
-"features": [
-"Con borde aﬁlado para cortar alambre",
-"Con función de empujar hacia abajo",
-"Con función de pelado de alambre",
-"Puede pelar seis tipos de tamaños de alambre",
-"Puede cortar cinco tipos de tamaños de tornillos de cobre"
-],
-"variants": [
-{
-"code": "38052",
-"size": "215 mm, 8,5\"",
-"price": null
 }
 ]
 },
@@ -3434,33 +3351,6 @@
 "code": "50011",
 "size": "4X",
 "price": 5.71
-}
-]
-},
-{
-"id": 224,
-"slug": "tolsen-brazo-de-agarre-y-recogida",
-"category": "Ferretería",
-"sub": "Otras herramientas",
-"brand": "Tolsen",
-"name": "Brazo De Agarre Y Recogida",
-"image": "tolsen-brazo-de-agarre-y-recogida-50093",
-"condition": "Nuevo",
-"highlight": "Código 50093",
-"description": "Poliéster, Cinta reﬂectante de 5 cm de ancho.",
-"specs": {
-"Sección": "Otras herramientas"
-},
-"features": [
-"Poliéster",
-"Cinta reﬂectante de 5 cm de ancho",
-"Embalaje: bolsa de polietileno"
-],
-"variants": [
-{
-"code": "50093",
-"size": "870 mm",
-"price": null
 }
 ]
 },
@@ -4889,61 +4779,6 @@
 "code": "BDL1002ET-S",
 "size": "SATIN",
 "price": 18.0
-}
-]
-},
-{
-"id": 273,
-"slug": "nexon-cerradura-de-manilla-cuadrada-c-llave-negro",
-"category": "Ferretería",
-"sub": "Cerrajería",
-"brand": "Nexon",
-"name": "Cerradura De Manilla Cuadrada C/Llave Negro",
-"image": "nexon-cerradura-de-manilla-cuadrada-c-llave-negro-bdl1002et-b",
-"condition": "Nuevo",
-"highlight": "Código BDL1002ET-B",
-"description": "Material: Aleación de zinc, Incluye:.",
-"specs": {
-"Sección": "Cerrajería"
-},
-"features": [
-"Material: Aleación de zinc",
-"Incluye:",
-"Embalaje: caja de color"
-],
-"variants": [
-{
-"code": "BDL1002ET-B",
-"size": "NEGRO",
-"price": null
-}
-]
-},
-{
-"id": 274,
-"slug": "nexon-brazo-hidraulico-para-puerta-black",
-"category": "Ferretería",
-"sub": "Electricidad e iluminación",
-"brand": "Nexon",
-"name": "Brazo Hidraúlico Para Puerta (Black)",
-"image": "nexon-brazo-hidraulico-para-puerta-black-cd1001m-b",
-"condition": "Nuevo",
-"highlight": "Código CD1001M-B",
-"description": "Material: Aluminio, Peso de puerta: 45 - 65 kg.",
-"specs": {
-"Sección": "Electricidad e iluminación"
-},
-"features": [
-"Material: Aluminio",
-"Peso de puerta: 45 - 65 kg",
-"Incluye tornillos",
-"Embalaje: caja de color"
-],
-"variants": [
-{
-"code": "CD1001M-B",
-"size": "NEGRO",
-"price": null
 }
 ]
 },

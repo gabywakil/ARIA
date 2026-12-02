@@ -476,3 +476,17 @@ details.faq p { animation: faqIn 380ms var(--spring); }
 /* Precio "a consultar" en la ficha: tamaño de dato, no de titular */
 .pdp__price--ask { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem) !important; letter-spacing: -0.03em; }
 .empty .phead__title { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.2rem); }
+
+/* ── Fotos centradas (celular y computadora) ──
+   Cada foto ya trae el producto en el centro de un lienzo 4:3 con margen parejo,
+   así que aquí solo se deja un margen simétrico y sin sombra desalineada. */
+.shot--studio img { padding: 5%; object-fit: contain; object-position: 50% 50%; }
+.shot--studio::after { display: none; }
+.shot--studio.shot--foto img { padding: 4%; }
+.shot--studio.shot--escena img { padding: 0; object-fit: cover; }
+.tt--white img { padding: 8% 8% 26%; object-position: 50% 50%; }
+.tt--wide.tt--white img { padding: 8%; }
+@media (max-width: 720px) {
+  .shot--studio img { padding: 4%; }
+  .tt--white img { padding: 6% 6% 30%; }
+}

@@ -75,12 +75,12 @@ function Strip() {
 
 const TILES: { slug: string; name: string; image: string; cls: string; scene?: boolean }[] = [
   { slug: 'vehiculos', name: 'Vehículos', image: 'terralord', cls: 'tt--tall', scene: true },
-  { slug: 'cuatrimotos', name: 'Cuatrimotos y UTV', image: 'loncin-xwolf1000', cls: 'tt--wide' },
-  { slug: 'motos', name: 'Motos', image: 'moto-aventura', cls: '', scene: true },
-  { slug: 'motos', name: 'Scooters', image: 'hjm-udine', cls: '' },
+  { slug: 'cuatrimotos', name: 'Cuatrimotos y UTV', image: 'vento-reptile', cls: 'tt--wide', scene: true },
+  { slug: 'motos', name: 'Motos', image: 'vento-dakar', cls: '', scene: true },
+  { slug: 'plantas', name: 'Plantas eléctricas', image: 'gd-1000', cls: '', scene: true },
 ]
 const PILLS: { to: string; name: string; icon: IconName }[] = [
-  { to: '/catalogo/plantas', name: 'Plantas eléctricas', icon: 'bolt' },
+  { to: '/catalogo/motos', name: 'Scooters eléctricos', icon: 'bolt' },
   { to: '/catalogo/energia-solar', name: 'Energía solar', icon: 'sun' },
   { to: '/catalogo/ferreteria', name: 'Ferretería', icon: 'wrench' },
   { to: '/energia', name: 'Alquiler de plantas', icon: 'clock' },

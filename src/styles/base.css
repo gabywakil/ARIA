@@ -490,3 +490,4 @@ details.faq p { animation: faqIn 380ms var(--spring); }
   .shot--studio img { padding: 4%; }
   .tt--white img { padding: 6% 6% 30%; }
 }
+.pdp__price.pdp__price--ask { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem); letter-spacing: -0.01em; }

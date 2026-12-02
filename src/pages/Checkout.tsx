@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { money, type Category } from '../data/products'
+import { type Category } from '../data/products'
 import { DELIVERY, STATES_VE } from '../data/site'
 import { lineName, unitPrice, useCart, type Invoice } from '../state/cart'
 import { useStore } from '../state/store'
@@ -266,20 +266,17 @@ export default function Checkout() {
             {lines.map((l) => {
               const p = byId.get(l.id)
               if (!p) return null
-              const u = unitPrice(p, l.code)
               return (
                 <li key={l.key}>
-                  <span>{l.qty} × {lineName(p, l.code)}</span><span className="num">{u !== null ? money(u * l.qty) : 'A cotizar'}</span>
+                  <span>{l.qty} × {lineName(p, l.code)}</span>
                 </li>
               )
             })}
           </ul>
           <hr className="rule" />
           <div className="totals">
-            <div><span>Subtotal</span><span>{money(subtotal)}</span></div>
-            <div><span>IVA 16 %</span><span>{money(tax)}</span></div>
             <div><span>Entrega</span><span>{step >= 3 ? delivery.short : 'Siguiente paso'}</span></div>
-            <div className="totals__grand"><span>Total</span><span>{money(total)}</span></div>
+            <div className="totals__grand"><span>Precio</span><span>En tu factura</span></div>
           </div>
           <ul className="trust">
             <li><Icon name="shield" size={18} />Garantía de fábrica en todo el catálogo</li>

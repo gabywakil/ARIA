@@ -2,13 +2,12 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Flow } from '../components/Flow'
 import { Icon } from '../components/Icon'
 import { ProductShot } from '../components/ProductCard'
-import { money } from '../data/products'
-import { docName, lineName, unitPrice, useCart } from '../state/cart'
+import { docName, lineName, useCart } from '../state/cart'
 import { useStore } from '../state/store'
 import './pages.css'
 
 export default function Cart() {
-  const { lines, count, subtotal, tax, total, pending, setQty, remove, invoices } = useCart()
+  const { lines, count, pending, setQty, remove, invoices } = useCart()
   const { byId } = useStore()
   const nav = useNavigate()
 
@@ -28,13 +27,12 @@ export default function Cart() {
           <ul className="cart__lines">
             {lines.map((l) => {
               const p = byId.get(l.id)!
-              const u = unitPrice(p, l.code)
               return (
                 <li key={l.key} className="cline">
                   <Link to={`/producto/${p.slug}`}><ProductShot product={p} /></Link>
                   <div>
                     <Link to={`/producto/${p.slug}`} className="cline__name">{lineName(p, l.code)}</Link>
-                    <p className="cline__unit num">{p.brand}, {u !== null ? `${money(u)} c/u` : 'precio a consultar'}</p>
+                    <p className="cline__unit">{p.brand}</p>
                     <div className="cline__ctrl">
                       <div className="stepper" role="group" aria-label={`Cantidad de ${p.name}`}>
                         <button aria-label="Quitar uno" onClick={() => setQty(l.key, l.qty - 1)}><Icon name="minus" size={18} /></button>
@@ -44,7 +42,7 @@ export default function Cart() {
                       <button className="cline__rm" onClick={() => remove(l.key)}>Quitar</button>
                     </div>
                   </div>
-                  <p className="cline__total">{u !== null ? money(u * l.qty) : <span className="pcard__price--ask">A cotizar</span>}</p>
+                  
                 </li>
               )
             })}
@@ -52,15 +50,13 @@ export default function Cart() {
           <aside className="summary box" aria-label="Resumen">
             <h2 className="pdp__h">Resumen</h2>
             <div className="totals">
-              <div><span>Subtotal ({count} {count === 1 ? 'producto' : 'productos'})</span><span>{money(subtotal)}</span></div>
-              <div><span>IVA 16 %</span><span>{money(tax)}</span></div>
-              {pending ? <div><span>Productos por cotizar</span><span>{pending}</span></div> : null}
-              <div className="totals__grand"><span>Total{pending ? ' parcial' : ''}</span><span>{money(total)}</span></div>
+              <div><span>Productos</span><span>{count}</span></div>
+              <div className="totals__grand"><span>Precio</span><span>En tu factura</span></div>
             </div>
             {pending ? (
               <>
                 <p className="notice" style={{ fontSize: 'var(--fs-sm)' }}>
-                  <Icon name="doc" /> <span>Tienes {pending === 1 ? 'un producto' : `${pending} productos`} con precio a consultar. Pide la cotización y te enviamos el precio final en menos de 24 horas.</span>
+                  <Icon name="doc" /> <span>Pide tu cotización: te llega al correo con el precio de cada producto.</span>
                 </p>
                 <button className="btn btn--block" onClick={() => nav('/pedido?tipo=cotizacion')}>Solicitar cotización</button>
               </>
@@ -88,7 +84,7 @@ export default function Cart() {
                     <td>{i.date}</td>
                     <td>{docName(i.kind)}</td>
                     <td>{i.lines.reduce((s, x) => s + x.qty, 0)}</td>
-                    <td>{money(i.total)}{i.pending ? ' + por cotizar' : ''}</td>
+                    <td>En tu factura</td>
                   </tr>
                 ))}
               </tbody>

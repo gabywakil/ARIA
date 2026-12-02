@@ -1,6 +1,5 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { priceLabel } from '../data/products'
 import { useStore } from '../state/store'
 import { Icon } from './Icon'
 import { ProductShot } from './ProductCard'
@@ -67,7 +66,7 @@ export function Search({ open, onClose }: { open: boolean; onClose: () => void }
                 <Link to={`/producto/${p.slug}`} onClick={onClose}>
                   <ProductShot product={p} />
                   <span><strong>{p.name}</strong><small className="muted">{p.brand} · {p.sub ?? p.category}</small></span>
-                  <span className="srch__price">{priceLabel(p)}</span>
+                  
                 </Link>
               </li>
             ))}

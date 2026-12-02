@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { money } from '../data/products'
 import { SpringValue, VelocityTracker, project, rubberband } from '../lib/spring'
-import { lineName, unitPrice, useCart, type Added } from '../state/cart'
+import { lineName, useCart, type Added } from '../state/cart'
 import { useStore } from '../state/store'
 import { Icon } from './Icon'
 import { ProductShot } from './ProductCard'
@@ -18,7 +17,7 @@ const isSheet = () => matchMedia('(max-width: 860px)').matches
  * No bloquea la página (sin velo), como un panel paralelo.
  */
 export function CartSheet() {
-  const { count, subtotal, pending, added, clearAdded: onClose } = useCart()
+  const { count, added, clearAdded: onClose } = useCart()
   const { byId } = useStore()
   const ref = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState<Added | null>(null)
@@ -145,7 +144,6 @@ export function CartSheet() {
   if (!shown) return null
   const p = byId.get(shown.id)
   if (!p) return null
-  const u = unitPrice(p, shown.code)
 
   return (
     <div
@@ -170,12 +168,12 @@ export function CartSheet() {
         <ProductShot product={p} />
         <div>
           <p className="csheet__name">{lineName(p, shown.code)}</p>
-          <p className="muted num">{shown.qty} × {u !== null ? money(u) : 'precio a consultar'}</p>
+          <p className="muted num">Cantidad: {shown.qty}</p>
         </div>
       </div>
       <div className="csheet__sum num">
         <span>{count === 1 ? '1 producto' : `${count} productos`} en tu carrito</span>
-        <strong>{subtotal === 0 && pending > 0 ? "Por cotizar" : money(subtotal)}</strong>
+        <strong>Precio en tu factura</strong>
       </div>
       <div className="csheet__actions">
         <button className="btn btn--line" onClick={() => close()}>Seguir comprando</button>

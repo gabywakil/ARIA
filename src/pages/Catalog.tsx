@@ -88,8 +88,6 @@ export default function Catalog() {
               <span className="vh">Ordenar</span>
               <select className="input cat__select" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
                 <option value="destacados">Destacados</option>
-                <option value="menor">Precio: menor a mayor</option>
-                <option value="mayor">Precio: mayor a menor</option>
                 <option value="az">Nombre: A a Z</option>
               </select>
             </label>

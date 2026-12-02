@@ -2,7 +2,6 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { PageHead } from '../components/PageHead'
-import { money } from '../data/products'
 import { useStore } from '../state/store'
 import './pages.css'
 
@@ -76,7 +75,7 @@ export default function References() {
             <div className="scrollx">
               <table className="refs">
                 <thead>
-                  <tr><th>Código</th><th>Producto</th><th>Medida</th><th>Sección</th><th className="refs__p">Precio</th><th><span className="vh">Pedir</span></th></tr>
+                  <tr><th>Código</th><th>Producto</th><th>Medida</th><th>Sección</th><th><span className="vh">Pedir</span></th></tr>
                 </thead>
                 <tbody>
                   {list.slice(0, limit).map((r) => (
@@ -85,7 +84,7 @@ export default function References() {
                       <td><strong>{r.t}</strong><span className="refs__b">{r.b}</span></td>
                       <td>{r.z || 'Estándar'}</td>
                       <td className="muted">{r.s}</td>
-                      <td className="num refs__p">{r.p ? money(r.p) : 'Consultar'}</td>
+                      
                       <td>
                         <a className="iconbtn" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hola ARIA, quiero pedir ${r.b} ${r.c}: ${r.t} ${r.z}`)}`} target="_blank" rel="noreferrer" aria-label={`Pedir ${r.t} por WhatsApp`}>
                           <Icon name="chat" size={18} />

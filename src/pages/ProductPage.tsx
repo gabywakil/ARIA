@@ -2,36 +2,11 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { ProductCard, ProductShot } from '../components/ProductCard'
-import { IVA, imageSrc, money, slugByCategory } from '../data/products'
+import { imageSrc, slugByCategory } from '../data/products'
 import { unitPrice, useCart } from '../state/cart'
 import { useStore } from '../state/store'
 import NotFound from './NotFound'
 import './pages.css'
-
-function Finance({ price }: { price: number }) {
-  const [down, setDown] = useState(30)
-  const [months, setMonths] = useState(12)
-  const fee = (price * (1 - down / 100)) / months
-  return (
-    <div className="box finance">
-      <h2 className="pdp__h">Simula tu financiación</h2>
-      <label className="field">
-        <span className="finance__row"><span>Inicial</span><strong className="num">{down} % ({money((price * down) / 100)})</strong></span>
-        <input type="range" min={20} max={70} step={5} value={down} onChange={(e) => setDown(+e.target.value)} />
-      </label>
-      <label className="field">
-        <span className="finance__row"><span>Plazo</span><strong className="num">{months} meses</strong></span>
-        <input type="range" min={6} max={36} step={6} value={months} onChange={(e) => setMonths(+e.target.value)} />
-      </label>
-      <hr className="rule" />
-      <div className="finance__row" style={{ alignItems: 'baseline' }}>
-        <span>Cuota mensual estimada</span>
-        <span className="finance__fee num">{money(fee)}</span>
-      </div>
-      <p className="field__hint">Simulación sin intereses, sujeta a aprobación. Un asesor te confirma las condiciones.</p>
-    </div>
-  )
-}
 
 export default function ProductPage() {
   const { slug = '' } = useParams()
@@ -88,7 +63,7 @@ export default function ProductPage() {
                     <button key={v.code} type="button" className="variant" aria-pressed={variant?.code === v.code} onClick={() => setCode(v.code)}>
                       <span className="variant__code">{v.code}</span>
                       <span className="variant__size">{v.size || 'Estándar'}</span>
-                      <span className="variant__price num">{v.price ? money(v.price) : 'Consultar'}</span>
+                      
                     </button>
                   ))}
                 </div>
@@ -96,17 +71,8 @@ export default function ProductPage() {
             ) : null}
 
             <div>
-              {price !== null ? (
-                <>
-                  <p className="pdp__price num">{money(price)}</p>
-                  <p className="pdp__tax num">{money(price * (1 + IVA))} con IVA incluido{p.category === 'Ferretería' ? '. Precio de referencia a tasa BCV del día.' : '.'}</p>
-                </>
-              ) : (
-                <>
-                  <p className="pdp__price pdp__price--ask">Precio a consultar</p>
-                  <p className="pdp__tax">Agrégalo a tu cotización y te respondemos con el precio del día en menos de 24 horas.</p>
-                </>
-              )}
+              <p className="pdp__price pdp__price--ask">Recibe el precio en tu factura</p>
+              <p className="pdp__tax">Agrégalo y llena tus datos: te llega al correo la factura con el precio del día, lista para descargar en PDF.</p>
             </div>
             <div className="pdp__buy">
               <div className="stepper" role="group" aria-label="Cantidad">
@@ -151,14 +117,14 @@ export default function ProductPage() {
                 </table>
               </div>
             ) : null}
-            {price !== null && price >= 1000 ? <Finance price={price} /> : null}
+            
           </div>
         </div>
       </div>
       <div className="pdp__sticky" aria-hidden="false">
         <div>
           <strong>{p.name}</strong>
-          <span className="num">{price !== null ? money(price) : 'Precio a consultar'}</span>
+          <span>Precio en tu factura</span>
         </div>
         <button className="btn" onClick={buyNow}>{price !== null ? 'Comprar' : 'Cotizar'}</button>
       </div>

@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import { Link } from 'react-router-dom'
-import { fromPrice, priceLabel, productImage, imageKind, type Product } from '../data/products'
+import { fromPrice, productImage, imageKind, type Product } from '../data/products'
 import { useCart } from '../state/cart'
 import { Icon } from './Icon'
 
@@ -33,7 +33,7 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
         </div>
       </Link>
       <div className="pcard__foot">
-        <p className={`pcard__price${price === null ? ' pcard__price--ask' : ''}`}>{priceLabel(product)}</p>
+        <p className="pcard__price pcard__price--ask">Precio en tu factura</p>
         {hasVariants ? (
           <Link className="iconbtn" to={`/producto/${product.slug}`} aria-label={`Elegir medida de ${product.name}`}>
             <Icon name="arrowRight" />

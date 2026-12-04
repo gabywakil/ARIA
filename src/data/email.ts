@@ -8,9 +8,9 @@
  * La plantilla del correo está en /email/plantilla-factura.html.
  */
 export const EMAILJS = {
-  serviceId: '',
-  templateId: '',
-  publicKey: '',
+  serviceId: 'service_hzabik6',
+  templateId: 'template_x92s7fm',
+  publicKey: 'RRQ-iat-bbyK6v-H_',
 }
 
 export const emailReady = () => Boolean(EMAILJS.serviceId && EMAILJS.templateId && EMAILJS.publicKey)

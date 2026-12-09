@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { Invoice } from '../state/cart'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PageHead } from '../components/PageHead'
 import { Timeline } from '../components/Timeline'
@@ -11,12 +12,14 @@ import './pages.css'
 export default function Tracking() {
   const [params] = useSearchParams()
   const { invoices } = useCart()
-  const { site } = useStore()
+  const { site, remote, trackOrder } = useStore()
+  const [remoteFound, setRemoteFound] = useState<Invoice | null>(null)
+  const [busy, setBusy] = useState(false)
   const [num, setNum] = useState(params.get('n') ?? '')
   const [tail, setTail] = useState('')
   const [asked, setAsked] = useState(false)
   const clean = num.trim().toUpperCase()
-  const found = invoices.find((i) => i.number === clean && i.customer.phone.replace(/\D/g, '').endsWith(tail))
+  const found = remoteFound ?? invoices.find((i) => i.number === clean && i.customer.phone.replace(/\D/g, '').endsWith(tail))
   const ok = asked && tail.length === 4 && found
 
   return (
@@ -27,7 +30,10 @@ export default function Tracking() {
           className="track__form box"
           onSubmit={(e) => {
             e.preventDefault()
-            setAsked(true)
+            if (remote && tail.length === 4) {
+              setBusy(true)
+              void trackOrder(clean, tail).then((r) => { setRemoteFound(r); setAsked(true); setBusy(false) })
+            } else setAsked(true)
           }}
         >
           <label className="field">
@@ -38,7 +44,7 @@ export default function Tracking() {
             <span className="field__label">Últimos 4 dígitos de tu teléfono</span>
             <input className="input" value={tail} onChange={(e) => setTail(e.target.value.replace(/\D/g, '').slice(0, 4))} inputMode="numeric" placeholder="0000" required />
           </label>
-          <button className="btn btn--block" type="submit">Ver estado</button>
+          <button className="btn btn--block" type="submit" disabled={busy}>{busy ? 'Buscando…' : 'Ver estado'}</button>
           {asked && !ok ? (
             <p className="field__error" role="alert">
               No encontramos ese pedido. Revisa el número o escríbenos por{' '}

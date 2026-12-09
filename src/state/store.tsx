@@ -1,9 +1,11 @@
 // Almacén compartido entre la web y el panel admin.
-// Hoy guarda los cambios en este navegador (localStorage); al conectar un backend,
-// solo hay que reemplazar load/save por llamadas a la API.
+// Con Supabase configurado (src/data/backend.ts) todo se guarda en la base de datos y lo ve todo el mundo.
+// Sin configurar, funciona en modo demostración: se guarda en este navegador (localStorage).
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { BASE_PRODUCTS, type Product } from '../data/products'
 import { SITE as SITE_BASE } from '../data/site'
+import { db } from '../lib/db'
+import type { Invoice } from './cart'
 
 export type SiteContent = typeof SITE_BASE & { heroTitle: string; heroLead: string; announcement: string }
 /** Estados de un pedido, en el orden en que avanza */
@@ -54,12 +56,15 @@ type Data = {
   leads: Lead[]
   /** Notas internas del admin sobre cada cliente (clave: cédula o RIF) */
   customerNotes: Record<string, string>
+  /** Pedidos y cotizaciones guardados en la base de datos (solo con Supabase) */
+  orders: Invoice[]
 }
 
 const KEY = 'aria:store:v1'
-const EMPTY: Data = { edited: {}, added: [], deleted: [], content: {}, orderStatus: {}, statusLog: {}, allies: [], leads: [], customerNotes: {} }
+const EMPTY: Data = { edited: {}, added: [], deleted: [], content: {}, orderStatus: {}, statusLog: {}, allies: [], leads: [], customerNotes: {}, orders: [] }
 
 function load(): Data {
+  if (db) return EMPTY
   try {
     const raw = localStorage.getItem(KEY)
     if (raw) return { ...EMPTY, ...(JSON.parse(raw) as Data) }
@@ -91,20 +96,84 @@ type Ctx = {
   setOrderStatus: (number: string, s: OrderStatus) => void
   /** Estado actual de un pedido (los pedidos nuevos empiezan en Recibido) */
   statusOf: (number: string) => OrderStatus
-  addAlly: (a: Omit<AllyRequest, 'id' | 'date' | 'status'>) => void
+  addAlly: (a: Omit<AllyRequest, 'id' | 'date' | 'status'> & { userId?: string }) => void
   addLead: (l: Omit<Lead, 'id' | 'date' | 'status'>) => void
   setLeadStatus: (id: string, s: Lead['status']) => void
   setCustomerNote: (doc: string, note: string) => void
   setAllyStatus: (id: string, s: AllyRequest['status']) => void
   resetAll: () => void
+  /** true si los datos vienen de Supabase */
+  remote: boolean
+  /** true cuando ya se cargó lo publicado (productos y contenido) */
+  ready: boolean
+  /** Guarda un pedido o cotización nuevo en la base de datos */
+  addOrder: (inv: Invoice) => void
+  /** Vuelve a leer pedidos, aliados, empresas y notas (para el admin) */
+  refreshAdmin: () => Promise<void>
+  /** Busca un pedido en la base de datos por número y últimos 4 del teléfono */
+  trackOrder: (num: string, last4: string) => Promise<Invoice | null>
 }
 
 const StoreContext = createContext<Ctx | null>(null)
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<Data>(load)
+  const [ready, setReady] = useState(!db)
+
+  // Lo publicado (productos y contenido) se lee de Supabase al abrir la página
+  useEffect(() => {
+    if (!db) return
+    let off = false
+    ;(async () => {
+      const [pr, st] = await Promise.all([db!.from('products').select('id,data,deleted'), db!.from('settings').select('key,value').eq('key', 'content')])
+      if (off) return
+      const base = new Set(BASE_PRODUCTS.map((b) => b.id))
+      const edited: Data['edited'] = {}
+      const added: Product[] = []
+      const deleted: number[] = []
+      for (const row of (pr.data ?? []) as { id: number; data: Product; deleted: boolean }[]) {
+        if (row.deleted) deleted.push(row.id)
+        else if (base.has(row.id)) edited[row.id] = row.data
+        else added.push(row.data)
+      }
+      const content = (st.data?.[0]?.value ?? {}) as Partial<SiteContent>
+      setData((d) => ({ ...d, edited, added, deleted, content }))
+      setReady(true)
+    })()
+    return () => { off = true }
+  }, [])
+
+  const refreshAdmin = useCallback(async () => {
+    if (!db) return
+    const [o, a, l, n] = await Promise.all([
+      db.from('orders').select('number,data,status,status_log').order('created_at', { ascending: false }).limit(1000),
+      db.from('allies').select('id,data,status').order('created_at', { ascending: false }),
+      db.from('leads').select('id,data,status').order('created_at', { ascending: false }),
+      db.from('settings').select('value').eq('key', 'customerNotes'),
+    ])
+    const orders = ((o.data ?? []) as { number: string; data: Invoice; status: OrderStatus; status_log: { s: OrderStatus; at: string }[] }[])
+    setData((d) => ({
+      ...d,
+      orders: orders.map((x) => x.data),
+      orderStatus: Object.fromEntries(orders.map((x) => [x.number, x.status])),
+      statusLog: Object.fromEntries(orders.map((x) => [x.number, x.status_log ?? []])),
+      allies: ((a.data ?? []) as { id: string; data: AllyRequest; status: AllyRequest['status'] }[]).map((x) => ({ ...x.data, id: x.id, status: x.status })),
+      leads: ((l.data ?? []) as { id: string; data: Lead; status: Lead['status'] }[]).map((x) => ({ ...x.data, id: x.id, status: x.status })),
+      customerNotes: (n.data?.[0]?.value ?? {}) as Record<string, string>,
+    }))
+  }, [])
+
+  const trackOrder = useCallback(async (num: string, last4: string) => {
+    if (!db) return null
+    const { data: rows } = await db.rpc('track_order', { p_number: num, p_last4: last4 })
+    const row = (rows as { data: Invoice; status: OrderStatus; status_log: { s: OrderStatus; at: string }[] }[] | null)?.[0]
+    if (!row) return null
+    setData((d) => ({ ...d, orderStatus: { ...d.orderStatus, [row.data.number]: row.status }, statusLog: { ...d.statusLog, [row.data.number]: row.status_log ?? [] } }))
+    return row.data
+  }, [])
 
   useEffect(() => {
+    if (db) return
     try {
       localStorage.setItem(KEY, JSON.stringify(data))
     } catch {
@@ -114,12 +183,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   // Cambios hechos en otra pestaña (por ejemplo, el admin abierto al lado) se reflejan al instante
   useEffect(() => {
+    if (db) return
     const on = (e: StorageEvent) => e.key === KEY && setData(load())
     addEventListener('storage', on)
     return () => removeEventListener('storage', on)
   }, [])
 
   const saveProduct = useCallback((p: Product) => {
+    if (db) void db.from('products').upsert({ id: p.id, data: p, deleted: false, updated_at: new Date().toISOString() }).then(({ error }) => error && console.error(error))
     setData((d) => {
       const isBase = BASE_PRODUCTS.some((b) => b.id === p.id)
       if (isBase) return { ...d, edited: { ...d.edited, [p.id]: p } }
@@ -127,35 +198,63 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       return { ...d, added: exists ? d.added.map((a) => (a.id === p.id ? p : a)) : [p, ...d.added] }
     })
   }, [])
-  const deleteProduct = useCallback((id: number) => setData((d) => ({ ...d, deleted: [...new Set([...d.deleted, id])] })), [])
-  const restoreProduct = useCallback((id: number) => setData((d) => ({ ...d, deleted: d.deleted.filter((x) => x !== id) })), [])
-  const setContent = useCallback((c: Partial<SiteContent>) => setData((d) => ({ ...d, content: { ...d.content, ...c } })), [])
+  const findProduct = (d: Data, id: number) => d.added.find((a) => a.id === id) ?? (d.edited[id] ? { ...BASE_PRODUCTS.find((b) => b.id === id)!, ...d.edited[id] } : BASE_PRODUCTS.find((b) => b.id === id))
+  const deleteProduct = useCallback((id: number) => setData((d) => {
+    if (db) void db.from('products').upsert({ id, data: findProduct(d, id) ?? { id }, deleted: true, updated_at: new Date().toISOString() })
+    return { ...d, deleted: [...new Set([...d.deleted, id])] }
+  }), [])
+  const restoreProduct = useCallback((id: number) => setData((d) => {
+    if (db) {
+      const p = findProduct(d, id)
+      const isBaseUntouched = !d.edited[id] && !d.added.some((a) => a.id === id)
+      void (isBaseUntouched ? db.from('products').delete().eq('id', id) : db.from('products').upsert({ id, data: p, deleted: false, updated_at: new Date().toISOString() }))
+    }
+    return { ...d, deleted: d.deleted.filter((x) => x !== id) }
+  }), [])
+  const setContent = useCallback((c: Partial<SiteContent>) => setData((d) => {
+    const content = { ...d.content, ...c }
+    if (db) void db.from('settings').upsert({ key: 'content', value: content, updated_at: new Date().toISOString() })
+    return { ...d, content }
+  }), [])
   const setOrderStatus = useCallback(
     (n: string, s: OrderStatus) =>
-      setData((d) => ({
-        ...d,
-        orderStatus: { ...d.orderStatus, [n]: s },
-        statusLog: { ...d.statusLog, [n]: [...(d.statusLog[n] ?? []), { s, at: new Date().toISOString() }] },
-      })),
+      setData((d) => {
+        const log = [...(d.statusLog[n] ?? []), { s, at: new Date().toISOString() }]
+        if (db) void db.from('orders').update({ status: s, status_log: log }).eq('number', n)
+        return { ...d, orderStatus: { ...d.orderStatus, [n]: s }, statusLog: { ...d.statusLog, [n]: log } }
+      }),
     [],
   )
+  const addOrder = useCallback((inv: Invoice) => {
+    if (!db) return
+    const at = inv.createdAt ?? new Date().toISOString()
+    void db.from('orders').insert({ number: inv.number, data: inv, email: inv.customer.email.toLowerCase(), phone_last4: inv.customer.phone.replace(/\D/g, '').slice(-4), status: 'Recibido', status_log: [{ s: 'Recibido', at }] }).then(({ error }) => error && console.error(error))
+  }, [])
   const today = () => new Date().toLocaleDateString('es-VE', { day: '2-digit', month: 'short', year: 'numeric' })
-  const addLead = useCallback(
-    (l: Omit<Lead, 'id' | 'date' | 'status'>) =>
-      setData((d) => ({ ...d, leads: [{ ...l, id: `EM-${Date.now().toString().slice(-6)}`, date: today(), status: 'Nueva' }, ...d.leads] })),
-    [],
-  )
-  const setLeadStatus = useCallback((id: string, s: Lead['status']) => setData((d) => ({ ...d, leads: d.leads.map((l) => (l.id === id ? { ...l, status: s } : l)) })), [])
-  const setCustomerNote = useCallback((doc: string, note: string) => setData((d) => ({ ...d, customerNotes: { ...d.customerNotes, [doc]: note } })), [])
-  const addAlly = useCallback(
-    (a: Omit<AllyRequest, 'id' | 'date' | 'status'>) =>
-      setData((d) => ({
-        ...d,
-        allies: [{ ...a, id: `AL-${Date.now().toString().slice(-6)}`, date: new Date().toLocaleDateString('es-VE', { day: '2-digit', month: 'short', year: 'numeric' }), status: 'Nueva' }, ...d.allies],
-      })),
-    [],
-  )
-  const setAllyStatus = useCallback((id: string, s: AllyRequest['status']) => setData((d) => ({ ...d, allies: d.allies.map((a) => (a.id === id ? { ...a, status: s } : a)) })), [])
+  const addLead = useCallback((l: Omit<Lead, 'id' | 'date' | 'status'>) => {
+    const lead: Lead = { ...l, id: `EM-${Date.now().toString().slice(-6)}`, date: today(), status: 'Nueva' }
+    if (db) void db.from('leads').insert({ id: lead.id, data: lead, status: 'Nueva' })
+    setData((d) => ({ ...d, leads: [lead, ...d.leads] }))
+  }, [])
+  const setLeadStatus = useCallback((id: string, s: Lead['status']) => {
+    if (db) void db.from('leads').update({ status: s }).eq('id', id)
+    setData((d) => ({ ...d, leads: d.leads.map((l) => (l.id === id ? { ...l, status: s } : l)) }))
+  }, [])
+  const setCustomerNote = useCallback((doc: string, note: string) => setData((d) => {
+    const customerNotes = { ...d.customerNotes, [doc]: note }
+    if (db) void db.from('settings').upsert({ key: 'customerNotes', value: customerNotes })
+    return { ...d, customerNotes }
+  }), [])
+  const addAlly = useCallback((a: Omit<AllyRequest, 'id' | 'date' | 'status'> & { userId?: string }) => {
+    const { userId, ...rest } = a
+    const ally: AllyRequest = { ...rest, id: `AL-${Date.now().toString().slice(-6)}`, date: today(), status: 'Nueva' }
+    if (db) void db.from('allies').insert({ id: ally.id, user_id: userId ?? null, email: ally.email.toLowerCase(), data: ally, status: 'Nueva' }).then(({ error }) => error && console.error(error))
+    setData((d) => ({ ...d, allies: [ally, ...d.allies] }))
+  }, [])
+  const setAllyStatus = useCallback((id: string, s: AllyRequest['status']) => {
+    if (db) void db.from('allies').update({ status: s }).eq('id', id)
+    setData((d) => ({ ...d, allies: d.allies.map((a) => (a.id === id ? { ...a, status: s } : a)) }))
+  }, [])
   const resetAll = useCallback(() => setData(EMPTY), [])
 
   const value = useMemo<Ctx>(() => {
@@ -181,8 +280,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setLeadStatus,
       setCustomerNote,
       resetAll,
+      remote: Boolean(db),
+      ready,
+      addOrder,
+      refreshAdmin,
+      trackOrder,
     }
-  }, [data, saveProduct, deleteProduct, restoreProduct, setContent, setOrderStatus, addAlly, setAllyStatus, addLead, setLeadStatus, setCustomerNote, resetAll])
+  }, [trackOrder, ready, addOrder, refreshAdmin, data, saveProduct, deleteProduct, restoreProduct, setContent, setOrderStatus, addAlly, setAllyStatus, addLead, setLeadStatus, setCustomerNote, resetAll])
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>
 }

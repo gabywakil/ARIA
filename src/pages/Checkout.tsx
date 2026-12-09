@@ -59,7 +59,7 @@ export default function Checkout() {
   const [tried, setTried] = useState(false)
   const [accept, setAccept] = useState(false)
   const { lines, count, subtotal, tax, total, pending, saveInvoice } = useCart()
-  const { byId } = useStore()
+  const { byId, addOrder } = useStore()
   const nav = useNavigate()
   const top = useRef<HTMLDivElement>(null)
   // Con productos sin precio solo se puede cotizar
@@ -123,6 +123,7 @@ export default function Checkout() {
       pending,
     }
     saveInvoice(invoice)
+    addOrder(invoice)
     nav(`/recibo/${invoice.number}`, { state: { send: true } })
   }
 

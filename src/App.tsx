@@ -18,6 +18,8 @@ const Energy = lazy(() => import('./pages/Energy'))
 const Services = lazy(() => import('./pages/Services'))
 const About = lazy(() => import('./pages/About'))
 const Allies = lazy(() => import('./pages/Allies'))
+const AllyLogin = lazy(() => import('./pages/AllyLogin'))
+const AllyPanel = lazy(() => import('./pages/AllyPanel'))
 const News = lazy(() => import('./pages/News'))
 const Article = lazy(() => import('./pages/Article'))
 const Contact = lazy(() => import('./pages/Contact'))
@@ -78,6 +80,8 @@ export function App() {
               <Route path="/servicios" element={<Services />} />
               <Route path="/nosotros" element={<About />} />
               <Route path="/aliados" element={<Allies />} />
+              <Route path="/aliados/entrar" element={<AllyLogin />} />
+              <Route path="/aliados/panel" element={<AllyPanel />} />
               <Route path="/noticias" element={<News />} />
               <Route path="/noticias/:slug" element={<Article />} />
               <Route path="/contacto" element={<Contact />} />

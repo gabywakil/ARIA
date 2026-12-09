@@ -58,7 +58,7 @@ const SCENE = new Set(['vento-dakar','vento-nitrox','forza-scrambler','forza-evo
 
 export const imageSrc = (image: string) => (image.startsWith('data:') || image.startsWith('http') ? image : FOTO.get(image) ?? IMG.get(image) ?? '')
 /** 'foto' = foto con fondo blanco, 'escena' = foto en sitio, 'recorte' = imagen antigua sin fondo */
-export const imageKind = (image: string): 'foto' | 'escena' | 'recorte' => (SCENE.has(image) ? 'escena' : FOTO.has(image) ? 'foto' : 'recorte')
+export const imageKind = (image: string): 'foto' | 'escena' | 'recorte' => (SCENE.has(image) || image.endsWith('#cover') ? 'escena' : FOTO.has(image) ? 'foto' : 'recorte')
 export const productImage = (p: Product) => imageSrc(p.image)
 
 export const money = (n: number) =>

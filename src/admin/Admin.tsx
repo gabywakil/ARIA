@@ -1,50 +1,79 @@
 // Panel de administración de ARIA.
 // Todo lo que se guarda aquí se refleja de inmediato en la web (mismo almacén).
 // Hoy vive en este navegador; para varios administradores hace falta conectar un backend.
-import { useDeferredValue, useMemo, useRef, useState } from 'react'
-import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Icon, type IconName } from '../components/Icon'
 import { Logo } from '../components/Logo'
 import { CATEGORIES, fromPrice, imageSrc, money, priceLabel, type Category, type Product, type Variant } from '../data/products'
 import { docName, useCart, type Invoice } from '../state/cart'
 import { ORDER_STATUSES, useStore, type AllyRequest, type Lead, type OrderStatus } from '../state/store'
 import { Timeline } from '../components/Timeline'
+import { db, uploadPhoto } from '../lib/db'
 import './admin.css'
 
 const SESSION = 'aria:admin:session'
 const DEMO = { email: 'admin@aria.com', pass: 'aria2026' }
 
+/* ------------------------------------------------------------------ datos */
+
+/** Pedidos y cotizaciones: de la base de datos si hay Supabase; si no, los de este navegador */
+function useInvoices(): Invoice[] {
+  const { remote, data } = useStore()
+  const { invoices } = useCart()
+  return remote ? data.orders : invoices
+}
+
 /* ------------------------------------------------------------------ acceso */
 
-function Login({ onOk }: { onOk: () => void }) {
+function Login({ onOk }: { onOk: (name: string) => void }) {
   const [email, setEmail] = useState('')
   const [pass, setPass] = useState('')
   const [err, setErr] = useState('')
+  const [busy, setBusy] = useState(false)
   return (
     <div className="adm-login">
-      <div className="adm-login__side">
-        <Logo size="lg" />
-        <h1 className="display">Panel de ARIA</h1>
-        <p>Carga productos, actualiza precios y revisa pedidos, cotizaciones y aliados. Los cambios se ven al instante en la web.</p>
-      </div>
       <form
         className="adm-login__form"
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault()
-          if (email.trim().toLowerCase() === DEMO.email && pass === DEMO.pass) {
+          setErr('')
+          if (db) {
+            setBusy(true)
+            const { error } = await db.auth.signInWithPassword({ email: email.trim(), password: pass })
+            if (error) { setBusy(false); return setErr('Correo o contraseña incorrectos.') }
+            const { data: ok } = await db.rpc('is_admin')
+            setBusy(false)
+            if (!ok) { await db.auth.signOut(); return setErr('Este usuario no tiene acceso al panel.') }
+            onOk(email.trim())
+          } else if (email.trim().toLowerCase() === DEMO.email && pass === DEMO.pass) {
             try { sessionStorage.setItem(SESSION, '1') } catch { /* sin almacenamiento */ }
-            onOk()
+            onOk(email.trim())
           } else setErr('Correo o contraseña incorrectos.')
         }}
       >
-        <h2>Iniciar sesión</h2>
+        <Logo />
+        <p className="adm-login__eyebrow">Panel de administración</p>
+        <h1>Bienvenido de vuelta</h1>
+        <p className="muted">Entra con tu correo y tu contraseña.</p>
         <label className="field"><span className="field__label">Correo</span><input className="input" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
         <label className="field"><span className="field__label">Contraseña</span><input className="input" type="password" autoComplete="current-password" value={pass} onChange={(e) => setPass(e.target.value)} /></label>
         {err ? <p className="field__error" role="alert">{err}</p> : null}
-        <button className="btn btn--block" type="submit">Entrar</button>
-        <p className="field__hint">Acceso de demostración: {DEMO.email} / {DEMO.pass}. En producción se reemplaza por usuarios reales.</p>
+        <button className="btn btn--block" type="submit" disabled={busy}>{busy ? 'Entrando…' : 'Entrar al panel'}</button>
+        {!db ? <p className="field__hint">Modo demostración: {DEMO.email} / {DEMO.pass}</p> : null}
         <Link className="link" to="/">Volver a la web</Link>
       </form>
+      <div className="adm-login__side">
+        <div>
+          <p className="adm-login__eyebrow">ARIA Inventory &amp; Mobility</p>
+          <h2>Tu tienda, en un solo lugar.</h2>
+          <ul>
+            <li><Icon name="check" size={16} /> Publica productos con fotos y precios</li>
+            <li><Icon name="check" size={16} /> Atiende pedidos y cotizaciones</li>
+            <li><Icon name="check" size={16} /> Aprueba aliados y contacta empresas</li>
+          </ul>
+        </div>
+      </div>
     </div>
   )
 }
@@ -52,8 +81,8 @@ function Login({ onOk }: { onOk: () => void }) {
 /* ------------------------------------------------------------------ marco */
 
 const NAV: { to: string; label: string; icon: IconName }[] = [
-  { to: '/admin', label: 'Resumen', icon: 'tag' },
-  { to: '/admin/productos', label: 'Productos', icon: 'cart' },
+  { to: '/admin', label: 'Resumen', icon: 'grid' },
+  { to: '/admin/productos', label: 'Productos', icon: 'tag' },
   { to: '/admin/pedidos', label: 'Pedidos', icon: 'doc' },
   { to: '/admin/clientes', label: 'Clientes', icon: 'users' },
   { to: '/admin/aliados', label: 'Aliados', icon: 'shield' },
@@ -61,49 +90,102 @@ const NAV: { to: string; label: string; icon: IconName }[] = [
 ]
 
 export default function Admin() {
-  const [ok, setOk] = useState(() => {
-    try { return sessionStorage.getItem(SESSION) === '1' } catch { return false }
+  const [user, setUser] = useState<string | null>(() => {
+    if (db) return null
+    try { return sessionStorage.getItem(SESSION) === '1' ? DEMO.email : null } catch { return null }
   })
+  const [checking, setChecking] = useState(Boolean(db))
+  const { refreshAdmin, data } = useStore()
+  const invoices = useInvoices()
   const nav = useNavigate()
-  if (!ok) return <Login onOk={() => setOk(true)} />
+  const loc = useLocation()
+  const [q, setQ] = useState('')
+
+  // Sesión guardada de Supabase
+  useEffect(() => {
+    if (!db) return
+    void db.auth.getSession().then(async ({ data: s }) => {
+      const email = s.session?.user.email
+      if (email) {
+        const { data: ok } = await db!.rpc('is_admin')
+        if (ok) setUser(email)
+      }
+      setChecking(false)
+    })
+  }, [])
+  useEffect(() => { if (user) void refreshAdmin() }, [user, refreshAdmin])
+
+  if (checking) return <div className="adm-boot" aria-busy="true"><span className="adm-boot__dot" /></div>
+  if (!user) return <Login onOk={setUser} />
+  const pending = invoices.filter((i) => i.kind === 'Cotización').length + data.allies.filter((a) => a.status === 'Nueva').length
+  const name = data.content.name ? 'ARIA' : 'ARIA'
+  const page = NAV.find((n) => (n.to === '/admin' ? loc.pathname === '/admin' || loc.pathname === '/admin/' : loc.pathname.startsWith(n.to)))
   return (
     <div className="adm">
-      <aside className="adm__side">
-        <Link to="/admin" className="adm__logo"><Logo /></Link>
-        <nav className="adm__nav" aria-label="Panel">
+      <div className="adm__reveal" aria-hidden="true" />
+      <aside className="adm__side" aria-label="Menú del panel">
+        <Link to="/admin" className="adm__mark" aria-label="Resumen"><span>A</span></Link>
+        <nav className="adm__nav">
           {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.to === '/admin'} className="adm__link">
-              <Icon name={n.icon} size={19} /> <span>{n.label}</span>
+            <NavLink key={n.to} to={n.to} end={n.to === '/admin'} className="adm__ico" data-tip={n.label} aria-label={n.label}>
+              <Icon name={n.icon} size={19} />
             </NavLink>
           ))}
         </nav>
         <div className="adm__foot">
-          <Link className="adm__link" to="/" target="_blank"><Icon name="arrowRight" size={19} /> <span>Ver la web</span></Link>
-          <button className="adm__link" onClick={() => { try { sessionStorage.removeItem(SESSION) } catch { /* nada */ } setOk(false); nav('/admin') }}>
-            <Icon name="close" size={19} /> <span>Salir</span>
-          </button>
+          <a className="adm__ico" href="#/" target="_blank" rel="noreferrer" data-tip="Ver la web" aria-label="Ver la web"><Icon name="eye" size={19} /></a>
+          <button className="adm__ico" data-tip="Salir" aria-label="Salir" onClick={async () => {
+            if (db) await db.auth.signOut()
+            try { sessionStorage.removeItem(SESSION) } catch { /* nada */ }
+            setUser(null); nav('/admin')
+          }}><Icon name="logout" size={19} /></button>
+          <span className="adm__avatar" title={user}>{user.slice(0, 1).toUpperCase()}</span>
         </div>
       </aside>
-      <main className="adm__main">
-        <Routes>
-          <Route index element={<Dashboard />} />
-          <Route path="productos" element={<Products />} />
-          <Route path="pedidos" element={<Orders />} />
-          <Route path="clientes" element={<Customers />} />
-          <Route path="aliados" element={<Allies />} />
-          <Route path="contenido" element={<Content />} />
-          <Route path="*" element={<Navigate to="/admin" replace />} />
-        </Routes>
-      </main>
+      <div className="adm__main">
+        <header className="adm-top">
+          <div className="adm-top__hi" key={page?.to}>
+            <h1>{page?.to === '/admin' || !page ? `Hola, ${name}!` : page.label}</h1>
+            <p className="muted">{page?.to === '/admin' || !page ? 'Esto es lo que está pasando hoy en tu tienda.' : HINTS[page.label]}</p>
+          </div>
+          <form className="adm-top__search" role="search" onSubmit={(e) => { e.preventDefault(); nav(`/admin/productos?q=${encodeURIComponent(q)}`) }}>
+            <input placeholder="Buscar productos…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar productos" />
+            <button aria-label="Buscar"><Icon name="search" size={16} /></button>
+          </form>
+          <Link className="adm-top__btn" to="/admin/pedidos" aria-label="Pendientes">
+            <Icon name="bell" size={18} />
+            {pending ? <span className="adm-top__dot">{pending > 9 ? '9+' : pending}</span> : null}
+          </Link>
+        </header>
+        <main className="adm__page" key={loc.pathname}>
+          <Routes>
+            <Route index element={<Dashboard />} />
+            <Route path="productos" element={<Products />} />
+            <Route path="pedidos" element={<Orders />} />
+            <Route path="clientes" element={<Customers />} />
+            <Route path="aliados" element={<Allies />} />
+            <Route path="contenido" element={<Content />} />
+            <Route path="*" element={<Navigate to="/admin" replace />} />
+          </Routes>
+        </main>
+      </div>
     </div>
   )
+}
+
+const HINTS: Record<string, string> = {
+  Productos: 'Publica, edita precios y fotos, u oculta productos de la web.',
+  Pedidos: 'Facturas y cotizaciones que llegaron desde la web.',
+  Clientes: 'Quién te compró y quién te pidió cotización.',
+  Aliados: 'Solicitudes para ser aliado de ARIA.',
+  Contenido: 'Textos y datos de contacto que se ven en la web.',
 }
 
 function Head({ title, lead, children }: { title: string; lead?: string; children?: React.ReactNode }) {
   return (
     <header className="adm-head">
       <div>
-        <h1 className="display">{title}</h1>
+        <h2 className="adm-head__t">{title}</h2>
         {lead ? <p className="muted">{lead}</p> : null}
       </div>
       {children ? <div className="adm-head__act">{children}</div> : null}
@@ -113,68 +195,108 @@ function Head({ title, lead, children }: { title: string; lead?: string; childre
 
 /* ------------------------------------------------------------------ resumen */
 
+const DAY = 86400000
 function Dashboard() {
   const { allProducts, data, statusOf } = useStore()
-  const { invoices } = useCart()
+  const invoices = useInvoices()
   const facturas = invoices.filter((i) => i.kind === 'Factura')
   const cotiz = invoices.filter((i) => i.kind === 'Cotización')
   const ventas = facturas.filter((f) => statusOf(f.number) !== 'Cancelado').reduce((s, f) => s + f.total, 0)
   const porAtender = facturas.filter((f) => !['Entregado', 'Cancelado'].includes(statusOf(f.number))).length
   const clientes = new Set(invoices.map((i) => i.customer.doc.toUpperCase())).size
-  const byCat = CATEGORIES.map((c) => ({ c: c.name, n: allProducts.filter((p) => p.category === c.name).length }))
-  const max = Math.max(...byCat.map((x) => x.n), 1)
   const pendientesAliados = data.allies.filter((a) => a.status === 'Nueva').length
   const sinPrecio = allProducts.filter((p) => fromPrice(p) === null).length
 
+  // Pedidos y cotizaciones de los últimos 7 días
+  const now = new Date(); now.setHours(0, 0, 0, 0)
+  const days = Array.from({ length: 7 }, (_, i) => new Date(now.getTime() - (6 - i) * DAY))
+  const perDay = days.map((d) => invoices.filter((i) => { const t = new Date(i.createdAt ?? 0).getTime(); return t >= d.getTime() && t < d.getTime() + DAY }).length)
+  const maxDay = Math.max(...perDay, 1)
+  const best = perDay.indexOf(Math.max(...perDay))
+  const [hover, setHover] = useState<number | null>(null)
+
+  // Productos por categoría (dona)
+  const byCat = CATEGORIES.map((c) => ({ c: c.name, n: allProducts.filter((p) => p.category === c.name).length })).filter((x) => x.n)
+  const total = byCat.reduce((s, x) => s + x.n, 0) || 1
+  const COLORS = ['#0a7a3c', '#2fd27a', '#9ad9b5', '#14181b', '#c9a34a', '#d9dcdf']
+  let acc = 0
+
   return (
     <>
-      <Head title="Resumen" lead="Lo más importante de la tienda, de un vistazo." />
       <div className="kpis">
-        <Kpi label="Ventas" value={money(ventas)} hint={`${facturas.length} pedidos, ${porAtender} por atender`} strong />
-        <Kpi label="Cotizaciones" value={String(cotiz.length)} hint="Solicitadas desde la web" />
-        <Kpi label="Clientes" value={String(clientes)} hint={`${data.leads.filter((l) => l.status === 'Nueva').length} empresas por contactar`} />
-        <Kpi label="Productos" value={allProducts.length.toLocaleString('es-VE')} hint={`${allProducts.filter((p) => p.hidden).length} ocultos`} />
-        <Kpi label="Aliados por revisar" value={String(pendientesAliados)} hint={`${data.allies.length} solicitudes en total`} />
+        <Kpi icon="card" label="Ventas" value={money(ventas)} hint={`${facturas.length} pedidos · ${porAtender} por atender`} />
+        <Kpi icon="doc" label="Cotizaciones" value={String(cotiz.length)} hint="Pedidas desde la web" />
+        <Kpi icon="users" label="Clientes" value={String(clientes)} hint={`${data.leads.filter((l) => l.status === 'Nueva').length} empresas por contactar`} />
+        <Kpi icon="shield" label="Aliados por revisar" value={String(pendientesAliados)} hint={`${data.allies.length} solicitudes en total`} />
+      </div>
+      <div className="adm-grid adm-grid--main">
+        <section className="card">
+          <div className="card__row"><div><h3 className="card__t">Pedidos de la semana</h3><p className="muted card__s">Facturas y cotizaciones por día</p></div></div>
+          <div className="vbars" onMouseLeave={() => setHover(null)}>
+            {perDay.map((n, i) => (
+              <div key={i} className={`vbars__col${i === best && n ? ' is-best' : ''}`} onMouseEnter={() => setHover(i)}>
+                {hover === i ? <span className="vbars__tip">{n} {n === 1 ? 'documento' : 'documentos'}</span> : null}
+                <span className="vbars__bar" style={{ height: `${Math.max(6, (n / maxDay) * 100)}%`, animationDelay: `${i * 60}ms` }} />
+                <span className="vbars__d">{days[i].toLocaleDateString('es-VE', { weekday: 'short' }).replace('.', '')}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="card">
+          <div className="card__row"><div><h3 className="card__t">Catálogo</h3><p className="muted card__s">Productos por categoría</p></div><Link className="link" to="/admin/productos">Ver</Link></div>
+          <div className="donut">
+            <svg viewBox="0 0 42 42" className="donut__svg" aria-hidden="true">
+              {byCat.map((x, i) => {
+                const len = (x.n / total) * 100
+                const el = <circle key={x.c} cx="21" cy="21" r="15.915" fill="none" stroke={COLORS[i % COLORS.length]} strokeWidth="6" strokeDasharray={`${len} ${100 - len}`} strokeDashoffset={25 - acc} style={{ animationDelay: `${i * 90}ms` }} />
+                acc += len
+                return el
+              })}
+            </svg>
+            <div className="donut__c"><b className="num">{allProducts.length}</b><small>productos</small></div>
+            <ul className="donut__l">
+              {byCat.map((x, i) => <li key={x.c}><i style={{ background: COLORS[i % COLORS.length] }} />{x.c}<b className="num">{x.n}</b></li>)}
+            </ul>
+          </div>
+          {sinPrecio ? <p className="field__hint" style={{ marginTop: 12 }}>{sinPrecio} productos sin precio salen “Por cotizar” en la factura.</p> : null}
+        </section>
       </div>
       <div className="adm-grid">
         <section className="card">
-          <h2 className="card__t">Productos por categoría</h2>
-          <ul className="bars">
-            {byCat.map((x) => (
-              <li key={x.c}>
-                <span className="bars__l">{x.c}</span>
-                <span className="bars__track"><span className="bars__fill" style={{ width: `${(x.n / max) * 100}%` }} /></span>
-                <span className="bars__v num">{x.n}</span>
-              </li>
-            ))}
-          </ul>
-          {sinPrecio ? <p className="field__hint" style={{ marginTop: 14 }}>{sinPrecio} productos se muestran con “Precio a consultar”. Agrega precio desde Productos cuando lo tengas.</p> : null}
-        </section>
-        <section className="card">
-          <div className="card__row"><h2 className="card__t">Últimos documentos</h2><Link className="link" to="/admin/pedidos">Ver todos</Link></div>
+          <div className="card__row"><h3 className="card__t">Últimos pedidos</h3><Link className="link" to="/admin/pedidos">Ver todos</Link></div>
           {invoices.length ? (
             <ul className="mini">
               {invoices.slice(0, 6).map((i) => (
                 <li key={i.number}>
                   <span><strong>{i.number}</strong><small className="muted">{i.customer.name}</small></span>
-                  <span className="num">{money(i.total)}</span>
+                  <span className="num">{i.total ? money(i.total) : 'Por cotizar'}</span>
                   <StatusPill s={i.kind === 'Factura' ? statusOf(i.number) : 'Cotización'} />
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="muted">Aún no hay pedidos. Cuando alguien genere una factura o una cotización en la web, aparecerá aquí.</p>
+            <p className="muted">Aún no hay pedidos. Cuando alguien genere una factura o una cotización en la web, aparece aquí.</p>
           )}
+        </section>
+        <section className="card">
+          <div className="card__row"><h3 className="card__t">Aliados por revisar</h3><Link className="link" to="/admin/aliados">Ver todos</Link></div>
+          {data.allies.filter((a) => a.status === 'Nueva').length ? (
+            <ul className="mini">
+              {data.allies.filter((a) => a.status === 'Nueva').slice(0, 6).map((a) => (
+                <li key={a.id}><span><strong>{a.company}</strong><small className="muted">{a.contact} · {a.city}</small></span><span className="muted">{a.date}</span><StatusPill s={a.status} /></li>
+              ))}
+            </ul>
+          ) : <p className="muted">No hay solicitudes nuevas.</p>}
         </section>
       </div>
     </>
   )
 }
 
-function Kpi({ label, value, hint, strong }: { label: string; value: string; hint: string; strong?: boolean }) {
+function Kpi({ icon, label, value, hint }: { icon: IconName; label: string; value: string; hint: string }) {
   return (
-    <div className={`kpi${strong ? ' kpi--strong' : ''}`}>
-      <span className="kpi__l">{label}</span>
+    <div className="kpi">
+      <span className="kpi__top"><span className="kpi__ico"><Icon name={icon} size={16} /></span><span className="kpi__l">{label}</span></span>
       <b className="kpi__v num">{value}</b>
       <span className="kpi__h">{hint}</span>
     </div>
@@ -200,7 +322,6 @@ const EMPTY_PRODUCT = (): Product => ({
   highlight: '',
   description: '',
   specs: {},
-  stock: 1,
 })
 
 const slugify = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
@@ -208,7 +329,8 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
 
 function Products() {
   const { allProducts, saveProduct, deleteProduct, restoreProduct } = useStore()
-  const [q, setQ] = useState('')
+  const [params] = useSearchParams()
+  const [q, setQ] = useState(params.get('q') ?? '')
   const [cat, setCat] = useState<'Todas' | Category>('Todas')
   const [editing, setEditing] = useState<Product | null>(null)
   const [undo, setUndo] = useState<Product | null>(null)
@@ -316,12 +438,12 @@ function readImage(file: File): Promise<string> {
     r.onload = () => {
       const img = new Image()
       img.onload = () => {
-        const s = Math.min(1, 900 / Math.max(img.width, img.height))
+        const s = Math.min(1, 1400 / Math.max(img.width, img.height))
         const c = document.createElement('canvas')
         c.width = Math.round(img.width * s)
         c.height = Math.round(img.height * s)
         c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height)
-        resolve(c.toDataURL('image/webp', 0.86))
+        resolve(c.toDataURL('image/webp', 0.88))
       }
       img.onerror = () => reject(new Error('imagen'))
       img.src = r.result as string
@@ -330,12 +452,63 @@ function readImage(file: File): Promise<string> {
   })
 }
 
+/** Sube una foto: con Supabase va a la carpeta de fotos; sin él queda dentro del producto */
+async function storePhoto(file: File): Promise<string> {
+  const data = await readImage(file)
+  if (!db) return data
+  const blob = await (await fetch(data)).blob()
+  return uploadPhoto(blob, file.name.replace(/\.[^.]+$/, '') + '.webp')
+}
+
+function PhotoPicker({ p, set }: { p: Product; set: <K extends keyof Product>(k: K, v: Product[K]) => void }) {
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  const all = [p.image, ...(p.gallery ?? [])].filter(Boolean)
+  const cover = p.image.endsWith('#cover')
+  const put = (list: string[]) => { set('image', list[0] ?? ''); set('gallery', list.slice(1).length ? list.slice(1) : undefined) }
+  return (
+    <div className="ed-photos">
+      <div className="ed-photos__grid">
+        {all.map((src, i) => (
+          <figure key={src + i} className={`ed-photo${i === 0 ? ' is-main' : ''}`}>
+            <img src={imageSrc(src)} alt="" style={{ objectFit: i === 0 && cover ? 'cover' : 'contain' }} />
+            {i === 0 ? <span className="ed-photo__tag">Principal</span> : <button type="button" className="ed-photo__main" onClick={() => put([src, ...all.filter((_, j) => j !== i)])}>Hacer principal</button>}
+            <button type="button" className="ed-photo__rm" aria-label="Quitar foto" onClick={() => put(all.filter((_, j) => j !== i))}><Icon name="close" size={14} /></button>
+          </figure>
+        ))}
+        <label className={`ed-photo ed-photo--add${busy ? ' is-busy' : ''}`}>
+          <Icon name={busy ? 'clock' : 'upload'} size={22} />
+          <span>{busy ? 'Subiendo…' : all.length ? 'Agregar fotos' : 'Subir fotos'}</span>
+          <input type="file" accept="image/*" multiple className="vh" disabled={busy} onChange={async (e) => {
+            const files = [...(e.target.files ?? [])]
+            e.target.value = ''
+            if (!files.length) return
+            setBusy(true); setErr('')
+            try {
+              const urls = await Promise.all(files.map(storePhoto))
+              put([...all, ...urls])
+            } catch {
+              setErr('No pudimos subir la foto. Prueba con JPG o PNG.')
+            }
+            setBusy(false)
+          }} />
+        </label>
+      </div>
+      <label className="check" style={{ marginTop: 10 }}>
+        <input type="checkbox" checked={cover} disabled={!p.image} onChange={(e) => set('image', e.target.checked ? p.image + '#cover' : p.image.replace(/#cover$/, ''))} />
+        <span>La foto principal llena todo el cuadro (para fotos con fondo, como carros en la calle). Desmárcalo para fotos con fondo blanco.</span>
+      </label>
+      <p className="field__hint">Puedes subir varias a la vez. La primera es la que se ve en el catálogo; las demás salen en la ficha del producto.</p>
+      {err ? <p className="field__error">{err}</p> : null}
+    </div>
+  )
+}
+
 function Editor({ product, onClose, onSave }: { product: Product; onClose: () => void; onSave: (p: Product) => void }) {
   const [p, setP] = useState<Product>(product)
   const [specs, setSpecs] = useState(() => Object.entries(product.specs).map(([k, v]) => ({ k, v })))
   const [variants, setVariants] = useState<Variant[]>(product.variants ?? [])
   const [tried, setTried] = useState(false)
-  const [imgErr, setImgErr] = useState('')
   const isNew = !product.name
   const errs = { name: p.name.trim() ? '' : 'Escribe el nombre.', brand: p.brand.trim() ? '' : 'Escribe la marca.' }
   const set = <K extends keyof Product>(k: K, v: Product[K]) => setP((x) => ({ ...x, [k]: v }))
@@ -362,31 +535,7 @@ function Editor({ product, onClose, onSave }: { product: Product; onClose: () =>
           <button type="button" className="iconbtn" aria-label="Cerrar" onClick={onClose}><Icon name="close" size={18} /></button>
         </header>
         <div className="sheet__body">
-          <div className="ed-img">
-            <div className="ed-img__prev">{imageSrc(p.image) ? <img src={imageSrc(p.image)} alt="" /> : <Icon name="upload" size={28} />}</div>
-            <div className="ed-img__act">
-              <label className="btn btn--line btn--sm">
-                <Icon name="upload" size={16} /> {p.image ? 'Cambiar foto' : 'Subir foto'}
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="vh"
-                  onChange={async (e) => {
-                    const f = e.target.files?.[0]
-                    if (!f) return
-                    try {
-                      set('image', await readImage(f))
-                      setImgErr('')
-                    } catch {
-                      setImgErr('No pudimos leer la imagen. Prueba con JPG o PNG.')
-                    }
-                  }}
-                />
-              </label>
-              <p className="field__hint">Mejor con fondo blanco o sin fondo. Se reduce sola a 900 px.</p>
-              {imgErr ? <p className="field__error">{imgErr}</p> : null}
-            </div>
-          </div>
+          <PhotoPicker p={p} set={set} />
           <div className="form__row">
             <label className="field"><span className="field__label">Nombre</span><input className="input" value={p.name} onChange={(e) => set('name', e.target.value)} aria-invalid={tried && !!errs.name} />{tried && errs.name ? <span className="field__error">{errs.name}</span> : null}</label>
             <label className="field"><span className="field__label">Marca</span><input className="input" value={p.brand} onChange={(e) => set('brand', e.target.value)} aria-invalid={tried && !!errs.brand} />{tried && errs.brand ? <span className="field__error">{errs.brand}</span> : null}</label>
@@ -460,7 +609,7 @@ function Editor({ product, onClose, onSave }: { product: Product; onClose: () =>
 
 
 function Orders() {
-  const { invoices } = useCart()
+  const invoices = useInvoices()
   const { setOrderStatus, statusOf } = useStore()
   const [tab, setTab] = useState<'Todos' | Invoice['kind']>('Todos')
   const [open, setOpen] = useState<Invoice | null>(null)
@@ -568,7 +717,7 @@ type Customer = {
 }
 
 function useCustomers(): Customer[] {
-  const { invoices } = useCart()
+  const invoices = useInvoices()
   const { statusOf } = useStore()
   return useMemo(() => {
     const map = new Map<string, Customer>()

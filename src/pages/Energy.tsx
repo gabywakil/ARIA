@@ -71,7 +71,7 @@ export default function Energy() {
   const solar = products.filter((p) => p.category === 'Energía solar')
   return (
     <>
-      <PageHead crumb="Energía" title="Luz cuando la necesitas." lead="Plantas Hyundai GD Power de 25 a 1000 kVA, generadores residenciales Cummins y energía solar Greenenergy. Venta, alquiler e instalación." />
+      <PageHead crumb="Energía" title="Luz cuando | la necesitas." lead="Plantas Hyundai GD Power de 25 a 1000 kVA, generadores residenciales Cummins y energía solar Greenenergy. Venta, alquiler e instalación." />
       <section className="sec wrap">
         <div className="two">
           <div style={{ display: 'grid', gap: 18 }}>

@@ -17,7 +17,7 @@ const DETAIL: Record<string, string> = {
 export default function Services() {
   return (
     <>
-      <PageHead crumb="Servicios" title="Antes, durante y después de tu compra." lead="Vender es solo el comienzo. Esto es lo que ARIA hace por ti." />
+      <PageHead crumb="Servicios" title="Antes, durante y | después de tu compra." lead="Vender es solo el comienzo. Esto es lo que ARIA hace por ti." />
       <section className="sec wrap">
         <ul className="list-rows">
           {SERVICES.map((s) => (

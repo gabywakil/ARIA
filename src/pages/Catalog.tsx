@@ -53,8 +53,8 @@ export default function Catalog() {
   return (
     <>
       <PageHead
-        crumb={category ? category.name : 'Catálogo'}
-        title={category ? category.name : 'Catálogo completo'}
+        crumb={category ? 'Catálogo' : 'Catálogo ARIA'}
+        title={category ? category.name : 'Nuestros | productos.'}
         lead={category ? category.blurb : 'Motos, vehículos, plantas, energía solar y ferretería. Busca por modelo, marca o código del catálogo.'}
       >
         {category?.slug === 'ferreteria' ? (

@@ -16,7 +16,7 @@ const STEPS: { icon: IconName; t: string; d: string; more: string }[] = [
 export default function HowToBuy() {
   return (
     <>
-      <PageHead crumb="Cómo comprar" title="Comprar en ARIA es así de simple." lead="Seis pasos, sin cuentas y sin pagar en la web. Un asesor real te acompaña en todo momento.">
+      <PageHead crumb="El proceso" title="Así funciona | comprar en ARIA." lead="Seis pasos, sin cuentas y sin pagar en la web. Un asesor real te acompaña en todo momento.">
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 24 }}>
           <Link className="btn" to="/catalogo">Empezar a comprar</Link>
           <Link className="btn btn--line" to="/seguimiento">Seguir mi pedido</Link>

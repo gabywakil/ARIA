@@ -21,7 +21,7 @@ export default function Tracking() {
 
   return (
     <>
-      <PageHead crumb="Seguimiento" title="¿Dónde está mi pedido?" lead="Escribe el número que aparece en tu factura y los últimos 4 dígitos de tu teléfono. No necesitas cuenta." />
+      <PageHead crumb="Seguimiento" title="¿Dónde está | mi pedido?" lead="Escribe el número que aparece en tu factura y los últimos 4 dígitos de tu teléfono. No necesitas cuenta." />
       <div className="wrap track">
         <form
           className="track__form box"

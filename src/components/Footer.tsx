@@ -13,10 +13,12 @@ export function Footer() {
       <div className="wrap ftr__grid">
         <div className="ftr__brand">
           <Logo size="lg" />
-          <p>Motos, vehículos, energía y ferretería con garantía real, desde Lechería, Anzoátegui, con envíos a todo el país.</p>
-          <a className="ftr__ig" href={SITE.instagram} target="_blank" rel="noreferrer">
-            <Icon name="instagram" size={18} /> @ariainventory
-          </a>
+          <p>Evolución y sostenibilidad. Propósito en cada entrega. Motos, vehículos, energía y ferretería desde Lechería, Anzoátegui, con envíos a todo el país.</p>
+          <div className="ftr__social">
+            <a href={SITE.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Icon name="instagram" size={18} /></a>
+            <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Icon name="chat" size={18} /></a>
+            <a href={`mailto:${SITE.email}`} aria-label="Correo"><Icon name="mail" size={18} /></a>
+          </div>
         </div>
         <div>
           <h2 className="ftr__h">Catálogo</h2>

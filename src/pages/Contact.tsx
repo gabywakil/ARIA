@@ -22,7 +22,7 @@ export default function Contact() {
 
   return (
     <>
-      <PageHead crumb="Contacto" title="Hablemos." lead="Escríbenos, llámanos o agenda una visita. Respondemos en horario de tienda el mismo día." />
+      <PageHead crumb="Contacto" title="Hablemos, | estamos para ayudarte." lead="Escríbenos, llámanos o agenda una visita. Respondemos en horario de tienda el mismo día." />
       <section className="sec wrap">
         <div className="two">
           <div style={{ display: 'grid', gap: 28 }}>

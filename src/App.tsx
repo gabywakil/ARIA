@@ -41,7 +41,7 @@ function SiteLayout() {
       <a className="skip" href="#contenido">Saltar al contenido</a>
       <Header />
       <main id="contenido">
-        <div className="route" key={pathname}>
+        <div className={pathname === '/' ? 'route' : 'route route--in'} key={pathname}>
           <Suspense fallback={<div className="loading" aria-busy="true" />}>
             <Outlet />
           </Suspense>

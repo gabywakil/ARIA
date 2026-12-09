@@ -52,7 +52,7 @@ export default function Allies() {
 
   return (
     <>
-      <PageHead crumb="Aliados" title="Crece con ARIA." lead="Para talleres, constructoras, comercios y flotas que compran con frecuencia. Postúlate y un asesor te contacta en menos de 24 horas." />
+      <PageHead crumb="Aliados" title="Crece | con ARIA." lead="Para talleres, constructoras, comercios y flotas que compran con frecuencia. Postúlate y un asesor te contacta en menos de 24 horas." />
       <section className="sec wrap">
         <div className="two">
           <div style={{ display: 'grid', gap: 28, position: 'sticky', top: 'calc(var(--hdr-h) + 24px)' }}>

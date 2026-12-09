@@ -491,3 +491,80 @@ details.faq p { animation: faqIn 380ms var(--spring); }
   .tt--white img { padding: 6% 6% 30%; }
 }
 .pdp__price.pdp__price--ask { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem); letter-spacing: -0.01em; }
+
+/* ══════════ Estructura Tilín en las páginas interiores ══════════ */
+/* Banda oscura del encabezado */
+.phead { background: radial-gradient(120% 140% at 50% -20%, #134a2c 0%, #121619 55%, #0d1012 100%); color: #fff; border-radius: 0 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px); }
+.phead__in { padding-block: clamp(3.2rem, 2rem + 5vw, 6.5rem) clamp(3rem, 2rem + 4vw, 5.5rem); gap: 18px; }
+.phead__pill { display: inline-block; padding: 7px 16px; border-radius: 999px; background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.16); font-size: 11px; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(255 255 255 / 0.9); }
+.phead__title { color: #fff; max-width: 20ch; }
+.phead__accent { color: #2fd27a; }
+.phead__lead { color: rgb(255 255 255 / 0.74); }
+.phead .btn--line { color: #fff; border-color: rgb(255 255 255 / 0.55); background: transparent; }
+.phead .btn--line:hover { background: rgb(255 255 255 / 0.1); }
+.phead .chip, .phead .phead__tag { color: #fff; }
+.phead__tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.phead__tag { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.2); font-size: 13px; font-weight: 600; }
+/* Carrito, pedido y recibo: su encabezado propio con la misma banda */
+#contenido .wrap > div:has(> .phead__title) { background: radial-gradient(120% 140% at 50% -20%, #134a2c 0%, #121619 55%, #0d1012 100%) !important; color: #fff; border-radius: 0 0 32px 32px; }
+#contenido .wrap > div:has(> .phead__title) .phead__title, #contenido .wrap > div:has(> .phead__title) h1 { color: #fff; }
+#contenido .wrap > div:has(> .phead__title) p, #contenido .wrap > div:has(> .phead__title) a { color: rgb(255 255 255 / 0.75); }
+
+/* Fondo gris y tarjetas blancas redondeadas */
+.route--in { background: #f2f3f4; padding-bottom: clamp(3rem, 2rem + 3vw, 5rem); }
+.route--in .box, .route--in .card, .route--in .biz__card, .route--in .steps6 li, .route--in .cta-band, .route--in .order-card { background: #fff; border: 0; border-radius: 24px; box-shadow: 0 1px 2px rgb(16 24 32 / 0.04), 0 8px 24px rgb(16 24 32 / 0.05); }
+.route--in .pcard { background: #fff; border-radius: 22px; padding: 12px 12px 16px; box-shadow: 0 1px 2px rgb(16 24 32 / 0.04), 0 8px 24px rgb(16 24 32 / 0.05); }
+.route--in .pcard .shot { border: 0; border-radius: 16px; }
+.route--in .pcard__body, .route--in .pcard__foot { padding-inline: 6px; }
+.route--in .sec__title { text-align: left; }
+.route--in .sec__head { text-align: center; justify-items: center; }
+/* Preguntas frecuentes: tarjetas con flecha, como Tilín */
+.route--in details.faq { background: #fff; border: 0; border-radius: 16px; padding: 0 22px; margin-bottom: 10px; box-shadow: 0 1px 2px rgb(16 24 32 / 0.04); }
+.route--in details.faq summary { font-size: var(--fs-base, 1rem); padding: 18px 0; }
+.route--in details.faq summary svg { color: var(--green); }
+.route--in .seg__opt[aria-pressed='true'] { background: var(--green); color: #fff; border-color: var(--green); }
+/* Empresas: una tarjeta blanca y una oscura */
+.route--in .biz__card:nth-child(2) { background: #14181b; color: #fff; }
+.route--in .biz__card:nth-child(2) .muted, .route--in .biz__card:nth-child(2) p { color: rgb(255 255 255 / 0.72); }
+.route--in .biz__card:nth-child(2) .btn--line { color: #fff; border-color: rgb(255 255 255 / 0.55); }
+/* Pasos con número en círculo */
+.route--in .steps6__n { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #14181b; color: #fff; font-size: 13px; font-weight: 800; }
+/* Listas tipo filas dentro de tarjeta */
+.route--in .list-rows { background: #fff; border: 0; border-radius: 24px; padding: 4px 28px; }
+.route--in .list-rows > li:last-child { border-bottom: 0; }
+/* Barra del catálogo integrada al gris */
+.route--in .cat__bar { background: transparent; box-shadow: none; }
+.route--in .cat__search .input, .route--in .faqpage__tools .input { border-radius: 999px; background: #fff; border-color: transparent; box-shadow: 0 1px 2px rgb(16 24 32 / 0.06); }
+
+/* Pie de página claro como Tilín */
+.ftr { background: #fff; color: var(--ink); border-top: 1px solid var(--line); margin-top: 0; }
+.ftr .logo { filter: none; }
+.ftr__grid a, .ftr__grid p, .ftr__legal, .ftr__legal a { color: var(--ink-2); }
+.ftr__grid a:hover { color: var(--ink); }
+.ftr__h { color: var(--green); }
+.ftr__chip { border-color: var(--line-strong); color: var(--ink-2); }
+.ftr__legal::before { border-color: var(--line); }
+.ftr__social { display: flex; gap: 10px; margin-top: 10px; }
+.ftr__social a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--green); color: var(--green) !important; }
+.ftr__social a:hover { background: var(--green); color: #fff !important; text-decoration: none !important; }
+/* Nosotros: cifras, misión/visión y valores en tarjetas */
+.tstats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tstats li { display: grid; gap: 6px; justify-items: center; text-align: center; padding: 26px 16px; background: #fff; border-radius: 20px; box-shadow: 0 1px 2px rgb(16 24 32 / 0.04), 0 8px 24px rgb(16 24 32 / 0.05); }
+.tstats strong { font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem); font-weight: 900; letter-spacing: -0.03em; color: var(--green); line-height: 1; }
+.tstats span { font-size: 13px; color: var(--ink-2); }
+.tmv { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tmv h2, .tvalues h3 { font-size: var(--fs-xl); font-weight: 900; letter-spacing: -0.02em; margin: 14px 0 8px; }
+.tmv p, .tvalues p { color: var(--ink-2); }
+.tvalues { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tico { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #e6f4ec; color: var(--green); }
+.cta-band--dark { background: #14181b !important; color: #fff; }
+.cta-band--dark .sec__lead, .cta-band--dark p { color: rgb(255 255 255 / 0.72); }
+.cta-band--dark .btn--line { color: #fff; border-color: rgb(255 255 255 / 0.55); background: transparent; }
+@media (max-width: 860px) {
+  .tstats { grid-template-columns: 1fr 1fr; }
+  .tmv, .tvalues { grid-template-columns: 1fr; }
+}
+.phead .link { color: #2fd27a; }
+.route--in .seg__opt.active { background: var(--green); color: #fff; border-color: var(--green); }
+#contenido .wrap > div:has(> .phead__title) { padding: clamp(28px, 4vw, 48px) !important; margin-top: 16px; border-radius: 32px; text-align: center; }
+.route--in .biz__card:nth-child(2) .btn--line, .cta-band--dark .btn--line { background: transparent !important; }

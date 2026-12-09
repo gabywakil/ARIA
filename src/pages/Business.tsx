@@ -34,7 +34,7 @@ export default function Business() {
   )
   return (
     <>
-      <PageHead crumb="Empresas y flotas" title="Para empresas, flotas y obras." lead="Lo de una sola compra se pide en la web. Las flotas, las obras y las compras que se repiten se conversan aparte, con un asesor dedicado." />
+      <PageHead crumb="Empresas y flotas" title="Para empresas, | flotas y obras." lead="Lo de una sola compra se pide en la web. Las flotas, las obras y las compras que se repiten se conversan aparte, con un asesor dedicado." />
       <section className="sec wrap">
         <div className="biz">
           <article className="biz__card">

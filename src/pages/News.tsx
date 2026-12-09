@@ -7,7 +7,7 @@ import './pages.css'
 export default function News() {
   return (
     <>
-      <PageHead crumb="Noticias" title="Guías y novedades." lead="Consejos para elegir, cuidar y sacarle provecho a tu moto, tu vehículo o tu planta." />
+      <PageHead crumb="Noticias" title="Guías y | novedades." lead="Consejos para elegir, cuidar y sacarle provecho a tu moto, tu vehículo o tu planta." />
       <section className="sec wrap">
         <ul className="newsl">
           {NEWS.map((n) => (

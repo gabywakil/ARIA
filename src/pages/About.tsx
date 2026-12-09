@@ -10,14 +10,14 @@ export default function About() {
   const { products } = useStore()
   return (
     <>
-      <PageHead crumb="Nosotros" title="Somos ARIA Inventory & Mobility." lead="Una comercializadora de Anzoátegui y Distrito Capital que reúne movilidad, energía y ferretería de marcas reconocidas, con precio claro, garantía y seguimiento después de la venta." />
+      <PageHead crumb="Nosotros" title="Somos ARIA Inventory & Mobility." lead="Evolución y sostenibilidad. Propósito en cada entrega." />
       <section className="sec wrap">
         <img className="photo-band" src={showroom} alt="Nissan Sentra en la sala de exhibición de ARIA" />
         <div className="two" style={{ marginTop: 48 }}>
           <h2 className="sec__title">Todo lo que mueve tu día, en un solo lugar.</h2>
           <div style={{ display: 'grid', gap: 16 }}>
-            <p className="sec__lead">Vendemos motos, cuatrimotos, vehículos, plantas eléctricas, energía solar y ferretería, para personas, talleres, obras, comercios e industria.</p>
-            <p className="muted">Trabajamos con {BRANDS.length} marcas y más de {products.length} productos publicados, con atención directa por WhatsApp, en la tienda y desde esta página, donde puedes cotizar, facturar y pagar.</p>
+            <p className="sec__lead">Somos una empresa de suministros enfocada en la venta y la procura. Conectamos a fabricantes y mayoristas con clientes finales: personas, comercios, industrias e instituciones.</p>
+            <p className="muted">Trabajamos con {BRANDS.length} marcas y más de {products.length} productos publicados, con atención directa por WhatsApp, en la tienda y desde esta página, donde puedes cotizar y recibir tu factura al correo. Con sede en Lechería, Anzoátegui.</p>
           </div>
         </div>
       </section>

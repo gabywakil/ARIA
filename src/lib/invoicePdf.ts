@@ -116,7 +116,7 @@ export async function downloadInvoicePdf(inv: Invoice, site: { city: string; ema
         `Si quieres adelantarte, escríbenos al ${site.phone} con tu número de factura ${inv.number}.`,
       ]
     : [
-        inv.pending ? `Te enviamos el precio de los productos marcados "Por cotizar" en menos de 24 horas.` : 'Precios válidos por 7 días.',
+        inv.pending ? `Te enviamos el precio de los productos marcados "Por cotizar" en menos de 24 horas.` : 'Un asesor te confirma la disponibilidad y el pago por WhatsApp.',
         'Un asesor de ARIA te escribe por WhatsApp para resolver tus dudas. La cotización no te compromete.',
         `Para confirmar, escríbenos al ${site.phone} con tu número ${inv.number}.`,
       ]
@@ -139,7 +139,7 @@ export async function downloadInvoicePdf(inv: Invoice, site: { city: string; ema
 
   // Pie
   doc.setFont('helvetica', 'normal').setFontSize(8).setTextColor(...GREY)
-  doc.text('ARIA Inventory & Mobility · Anzoátegui y Distrito Capital · Precios en dólares estadounidenses.', W / 2, H - 28, { align: 'center' })
+  doc.text('ARIA Inventory & Mobility · RIF J-50760347-4 · Lechería, Anzoátegui · ariainventory.ventas@gmail.com', W / 2, H - 28, { align: 'center' })
 
   doc.save(`ARIA-${inv.number}.pdf`)
 }

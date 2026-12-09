@@ -91,7 +91,7 @@ export default function ProductPage() {
             ) : null}
             <a className="link pdp__wa" href={wa} target="_blank" rel="noreferrer"><Icon name="chat" size={18} /> Preguntar por WhatsApp</a>
             <ul className="feature-list" style={{ fontSize: 'var(--fs-sm)' }}>
-              {p.specs['Garantía'] ? <li><Icon name="shield" size={18} /> Garantía: {p.specs['Garantía']}</li> : <li><Icon name="shield" size={18} /> Garantía de fábrica</li>}
+              {p.specs['Garantía'] ? <li><Icon name="shield" size={18} /> Garantía: {p.specs['Garantía']}</li> : <li><Icon name="shield" size={18} /> Garantía según el producto</li>}
               <li><Icon name="truck" size={18} /> Retiro gratis en tienda o envío a todo el país</li>
               <li><Icon name="card" size={18} /> Sin pagos en la web: recibes tu factura y un asesor acuerda el pago contigo</li>
               <li><Icon name="doc" size={18} /> Factura en tu correo y seguimiento en línea</li>

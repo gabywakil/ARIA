@@ -170,7 +170,7 @@ export default function Checkout() {
                     ? 'Tu carrito tiene productos con precio a consultar, así que te enviamos una cotización.'
                     : effKind === 'Factura'
                       ? 'Te llega al correo una factura en PDF con el detalle de tu pedido. Un asesor te escribe para confirmar y acordar el pago y la entrega.'
-                      : 'Recibes los precios por escrito, válidos por 7 días, sin compromiso.'}
+                      : 'Recibes los precios por escrito, sin compromiso.'}
                   {' '}En la web no se paga nada.
                 </p>
               </fieldset>
@@ -279,7 +279,7 @@ export default function Checkout() {
             <div className="totals__grand"><span>Precio</span><span>En tu factura</span></div>
           </div>
           <ul className="trust">
-            <li><Icon name="shield" size={18} />Garantía de fábrica en todo el catálogo</li>
+            <li><Icon name="shield" size={18} />Garantía según el producto, confirmada por tu asesor</li>
             <li><Icon name="card" size={18} />En la web no se paga nada: el pago lo acuerdas con tu asesor</li>
             <li><Icon name="chat" size={18} />Un asesor te escribe para confirmar</li>
           </ul>

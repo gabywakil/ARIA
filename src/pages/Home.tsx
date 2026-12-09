@@ -35,7 +35,7 @@ function Hero() {
     <section className="th">
       <img className="th__bg" src={imageSrc('gac')} alt="GAC GS3 Emzoom" fetchPriority="high" />
       <div className="wrap th__in">
-        <p className="th__eyebrow">Marcas originales · Garantía de fábrica</p>
+        <p className="th__eyebrow">Evolución y sostenibilidad · Propósito en cada entrega</p>
         <h1 className="th__title">
           Elige lo que necesitas.
           <span>Nosotros te lo llevamos.</span>
@@ -124,7 +124,7 @@ function Products() {
 
 const WHAT = [
   'Fácil de usar desde la web o WhatsApp',
-  'Marcas originales con garantía de fábrica',
+  'Marcas originales, garantía según el producto',
   'Factura al instante en tu correo',
   'Un asesor real en cada etapa',
   'Envíos a todo el país',
@@ -193,7 +193,7 @@ function How() {
 
 const DIFF = [
   { k: 'Cómo compras', a: 'Eliges en la web y un asesor te confirma todo.', b: 'Buscas solo, sin saber si es de fiar.', c: '“Te paso el número, pero no sé si contesta…”' },
-  { k: 'Productos originales', a: 'Marcas originales con garantía de fábrica.', b: 'Algunos sí, otros… depende del vendedor.', c: 'Sin forma de comprobarlo.' },
+  { k: 'Productos originales', a: 'Marcas originales, con la garantía de cada producto.', b: 'Algunos sí, otros… depende del vendedor.', c: 'Sin forma de comprobarlo.' },
   { k: 'Factura', a: 'Factura al instante en tu correo.', b: 'Varía por vendedor.', c: 'Sin factura.' },
   { k: 'Seguimiento', a: 'Número de pedido y estado en línea.', b: 'Por tu cuenta.', c: 'Esperar y preguntar.' },
 ]
@@ -227,7 +227,7 @@ function Difference() {
 
 /* ---------------- 7. Confianza ---------------- */
 
-const TRUST = ['Marcas originales', 'Garantía de fábrica', 'Revisión antes de entregar', 'Asesor dedicado']
+const TRUST = ['Marcas originales', 'Garantía según el producto', 'Revisión antes de entregar', 'Asesor dedicado']
 
 function Trust() {
   return (

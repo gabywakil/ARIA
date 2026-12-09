@@ -13,7 +13,7 @@ export function Footer() {
       <div className="wrap ftr__grid">
         <div className="ftr__brand">
           <Logo size="lg" />
-          <p>Motos, vehículos, energía y ferretería con garantía real, en Anzoátegui y Distrito Capital, con envíos a todo el país.</p>
+          <p>Motos, vehículos, energía y ferretería con garantía real, desde Lechería, Anzoátegui, con envíos a todo el país.</p>
           <a className="ftr__ig" href={SITE.instagram} target="_blank" rel="noreferrer">
             <Icon name="instagram" size={18} /> @ariainventory
           </a>
@@ -52,10 +52,10 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap ftr__pay">
-        {['Factura al correo', 'Sin pagos en la web', 'Garantía de fábrica', 'Envíos a todo el país'].map((m) => <span key={m} className="ftr__chip">{m}</span>)}
+        {['Factura al correo', 'Sin pagos en la web', 'Pago en dólares o bolívares', 'Envíos a todo el país'].map((m) => <span key={m} className="ftr__chip">{m}</span>)}
       </div>
       <div className="wrap ftr__legal">
-        <span>© {year} ARIA Inventory & Mobility. Precios en dólares, IVA 16 % aparte.</span>
+        <span>© {year} ARIA Inventory & Mobility. RIF J-50760347-4.</span>
         <span><Link to="/admin" className="link-quiet">Administración</Link> · Diseño y desarrollo: GW Studios</span>
       </div>
     </footer>

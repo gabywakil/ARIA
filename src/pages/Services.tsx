@@ -6,11 +6,11 @@ import { SERVICES } from '../data/site'
 import './pages.css'
 
 const DETAIL: Record<string, string> = {
-  Financiación: 'Inicial desde 30 % y plazos de 6 a 36 meses en motos y vehículos. La aprobación toma uno o dos días hábiles con tu cédula, constancia de ingresos y referencias.',
-  'Póliza y garantía': 'Las motos Vento salen con póliza de Seguros Caracas. Todos los productos tienen garantía de fábrica y nosotros hacemos el trámite por ti.',
-  'Entrega coordinada': 'Entregamos en Anzoátegui y Distrito Capital el mismo día o el siguiente. Al resto del país despachamos por transporte con seguimiento.',
+  Financiación: 'Disponible según el producto. Escríbenos por WhatsApp y tu asesor te explica las condiciones de lo que quieres comprar.',
+  'Póliza y garantía': 'Las motos financiadas salen con póliza de seguro. La garantía depende de cada producto y te la confirmamos antes de la compra.',
+  'Entrega coordinada': 'Retiro en nuestra sede de Lechería, entrega local según la zona y envíos a todo el país por MRW, Zoom o Tealca.',
   'Servicio técnico': 'Taller propio para motos y plantas eléctricas: mantenimiento preventivo, diagnóstico y repuestos originales de las marcas que vendemos.',
-  'Alquiler de plantas': 'Plantas Hyundai GD Power de 25 a 1000 kVA por días, semanas o meses, con transporte, instalación y soporte durante el alquiler.',
+  'Alquiler de plantas': 'A partir de enero de 2027: plantas Hyundai GD Power por días, semanas o meses. Escríbenos para reservar.',
   Asesoría: 'Te ayudamos a escoger la moto, el vehículo o la planta según tu uso y presupuesto, por WhatsApp, por teléfono o en la tienda.',
 }
 

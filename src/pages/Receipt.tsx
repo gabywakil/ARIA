@@ -69,7 +69,7 @@ export default function Receipt() {
         { t: 'Recibe tu pedido', d: 'Muestra tu factura, impresa o en el teléfono, al retirar o recibir.' },
       ]
     : [
-        { t: 'Descarga tu cotización', d: inv.pending ? 'Te enviamos el precio de lo que está “por cotizar” en menos de 24 horas.' : 'Los precios son válidos por 7 días. No te compromete a nada.' },
+        { t: 'Descarga tu cotización', d: inv.pending ? 'Te enviamos el precio de lo que está “por cotizar” en menos de 24 horas.' : 'No te compromete a nada.' },
         { t: 'Te escribimos por WhatsApp', d: 'Un asesor de ARIA resuelve tus dudas y, si quieres, la convierte en pedido.' },
         { t: 'Confirma cuando quieras', d: `Escríbenos con tu número ${inv.number}.` },
       ]

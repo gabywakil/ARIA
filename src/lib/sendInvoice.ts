@@ -35,7 +35,7 @@ export async function sendInvoiceEmail(inv: Invoice, site: { whatsapp: string; p
     intro: isF
       ? 'Recibimos tu pedido. Aquí tienes tu factura con el detalle de los productos.'
       : 'Recibimos tu solicitud. Aquí tienes tu cotización con el detalle de los productos.',
-    step1: isF ? 'Revisa tu factura. No es un comprobante de pago: en la web no se cobra nada.' : (inv.pending ? 'Te enviamos el precio de los productos “por cotizar” en menos de 24 horas.' : 'Revisa los precios: son válidos por 7 días.'),
+    step1: isF ? 'Revisa tu factura. No es un comprobante de pago: en la web no se cobra nada.' : (inv.pending ? 'Te enviamos el precio de los productos “por cotizar” en menos de 24 horas.' : 'Revisa los precios y el detalle de tu cotización.'),
     step2: 'Un asesor de ARIA te escribe por WhatsApp para confirmar la disponibilidad y acordar contigo el pago y la entrega.',
     step3: `Si quieres adelantarte, escríbenos con tu número ${inv.number}.`,
     view_link: invoiceUrl(inv),

@@ -23,14 +23,18 @@ export function Search({ open, onClose }: { open: boolean; onClose: () => void }
     return () => removeEventListener('keydown', onKey)
   }, [open, onClose])
 
+  // Índice de búsqueda: se arma una vez por catálogo (miles de productos)
+  const index = useMemo(() => (open ? products.map((p) => [p, norm(`${p.brand} ${p.name} ${p.sub ?? ''} ${p.category} ${p.highlight} ${p.variants?.map((v) => v.code).join(' ') ?? ''}`)] as const) : []), [products, open])
   const results = useMemo(() => {
     if (dq.length < 2) return []
     const words = dq.split(/\s+/)
-    return products.filter((p) => {
-      const hay = norm(`${p.brand} ${p.name} ${p.sub ?? ''} ${p.category} ${p.variants?.map((v) => v.code).join(' ') ?? ''}`)
-      return words.every((w) => hay.includes(w))
-    }).slice(0, 8)
-  }, [products, dq])
+    const out = []
+    for (const [p, hay] of index) {
+      if (words.every((w) => hay.includes(w))) out.push(p)
+      if (out.length >= 8) break
+    }
+    return out
+  }, [index, dq])
 
   if (!open) return null
   const go = (term: string) => {

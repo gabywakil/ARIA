@@ -7,6 +7,12 @@ import { SITE as SITE_BASE } from '../data/site'
 import { db } from '../lib/db'
 import type { Invoice } from './cart'
 
+/** Productos del catálogo grande (repuestos y ferretería completa) que se cargan aparte: ids 100000–299999 */
+const isExtraId = (id: number) => id >= 100000 && id < 300000
+let EXTRA: Product[] = []
+const isBaseId = (id: number) => isExtraId(id) || BASE_PRODUCTS.some((b) => b.id === id)
+const baseById = (id: number) => (isExtraId(id) ? EXTRA.find((e) => e.id === id) : BASE_PRODUCTS.find((b) => b.id === id))
+
 export type SiteContent = typeof SITE_BASE & { heroTitle: string; heroLead: string; announcement: string }
 /** Estados de un pedido, en el orden en que avanza */
 export const ORDER_FLOW = ['Recibido', 'Confirmado', 'Preparando', 'Listo para entregar', 'Entregado'] as const
@@ -106,6 +112,8 @@ type Ctx = {
   remote: boolean
   /** true cuando ya se cargó lo publicado (productos y contenido) */
   ready: boolean
+  /** true cuando ya llegó el catálogo grande (repuestos y ferretería) */
+  catalogReady: boolean
   /** Guarda un pedido o cotización nuevo en la base de datos */
   addOrder: (inv: Invoice) => void
   /** Vuelve a leer pedidos, aliados, empresas y notas (para el admin) */
@@ -119,6 +127,20 @@ const StoreContext = createContext<Ctx | null>(null)
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<Data>(load)
   const [ready, setReady] = useState(!db)
+  const [extra, setExtra] = useState<Product[]>(EXTRA)
+  const [catalogReady, setCatalogReady] = useState(EXTRA.length > 0)
+
+  // El catálogo grande se descarga aparte para que el inicio abra rápido
+  useEffect(() => {
+    if (EXTRA.length) return
+    let off = false
+    fetch(`${import.meta.env.BASE_URL}catalogo/extra.json`)
+      .then((r) => r.json())
+      .then((x: Product[]) => { EXTRA = x; if (!off) setExtra(x) })
+      .catch(() => { /* sin conexión: queda el catálogo principal */ })
+      .finally(() => { if (!off) setCatalogReady(true) })
+    return () => { off = true }
+  }, [])
 
   // Lo publicado (productos y contenido) se lee de Supabase al abrir la página
   useEffect(() => {
@@ -133,7 +155,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const deleted: number[] = []
       for (const row of (pr.data ?? []) as { id: number; data: Product; deleted: boolean }[]) {
         if (row.deleted) deleted.push(row.id)
-        else if (base.has(row.id)) edited[row.id] = row.data
+        else if (base.has(row.id) || isExtraId(row.id)) edited[row.id] = row.data
         else added.push(row.data)
       }
       const content = (st.data?.[0]?.value ?? {}) as Partial<SiteContent>
@@ -192,13 +214,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const saveProduct = useCallback((p: Product) => {
     if (db) void db.from('products').upsert({ id: p.id, data: p, deleted: false, updated_at: new Date().toISOString() }).then(({ error }) => error && console.error(error))
     setData((d) => {
-      const isBase = BASE_PRODUCTS.some((b) => b.id === p.id)
+      const isBase = isBaseId(p.id)
       if (isBase) return { ...d, edited: { ...d.edited, [p.id]: p } }
       const exists = d.added.some((a) => a.id === p.id)
       return { ...d, added: exists ? d.added.map((a) => (a.id === p.id ? p : a)) : [p, ...d.added] }
     })
   }, [])
-  const findProduct = (d: Data, id: number) => d.added.find((a) => a.id === id) ?? (d.edited[id] ? { ...BASE_PRODUCTS.find((b) => b.id === id)!, ...d.edited[id] } : BASE_PRODUCTS.find((b) => b.id === id))
+  const findProduct = (d: Data, id: number) => d.added.find((a) => a.id === id) ?? (d.edited[id] ? { ...baseById(id)!, ...d.edited[id] } : baseById(id))
   const deleteProduct = useCallback((id: number) => setData((d) => {
     if (db) void db.from('products').upsert({ id, data: findProduct(d, id) ?? { id }, deleted: true, updated_at: new Date().toISOString() })
     return { ...d, deleted: [...new Set([...d.deleted, id])] }
@@ -259,7 +281,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Ctx>(() => {
     const deleted = new Set(data.deleted)
-    const merged = [...data.added, ...BASE_PRODUCTS.map((p) => (data.edited[p.id] ? { ...p, ...data.edited[p.id] } : p))].filter((p) => !deleted.has(p.id))
+    const merged = [...data.added, ...[...BASE_PRODUCTS, ...extra].map((p) => (data.edited[p.id] ? { ...p, ...data.edited[p.id] } : p))].filter((p) => !deleted.has(p.id))
     const visible = merged.filter((p) => !p.hidden)
     return {
       products: visible,
@@ -285,8 +307,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       addOrder,
       refreshAdmin,
       trackOrder,
+      catalogReady,
     }
-  }, [trackOrder, ready, addOrder, refreshAdmin, data, saveProduct, deleteProduct, restoreProduct, setContent, setOrderStatus, addAlly, setAllyStatus, addLead, setLeadStatus, setCustomerNote, resetAll])
+  }, [extra, catalogReady, trackOrder, ready, addOrder, refreshAdmin, data, saveProduct, deleteProduct, restoreProduct, setContent, setOrderStatus, addAlly, setAllyStatus, addLead, setLeadStatus, setCustomerNote, resetAll])
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Icon } from '../components/Icon'
+import { MinOrder } from '../components/MinOrder'
 import { ProductCard, ProductShot } from '../components/ProductCard'
 import { imageSrc, slugByCategory } from '../data/products'
 import { unitPrice, useCart } from '../state/cart'
@@ -10,14 +11,14 @@ import './pages.css'
 
 export default function ProductPage() {
   const { slug = '' } = useParams()
-  const { bySlug, products, site } = useStore()
+  const { bySlug, products, site, catalogReady } = useStore()
   const p = bySlug.get(slug)
   const [qty, setQty] = useState(1)
   const [pic, setPic] = useState<string | null>(null)
   const [code, setCode] = useState<string | undefined>(undefined)
   const { add, clearAdded } = useCart()
   const nav = useNavigate()
-  if (!p) return <NotFound />
+  if (!p) return catalogReady ? <NotFound /> : <div className="loading" aria-busy="true" />
 
   const variant = p.variants?.find((v) => v.code === code) ?? p.variants?.[0]
   const price = unitPrice(p, variant?.code)
@@ -72,6 +73,7 @@ export default function ProductPage() {
 
             <div>
               <p className="pdp__price pdp__price--ask">El precio llega en tu recibo</p>
+              {p.minOrder ? <MinOrder amount={p.minOrder} /> : null}
               <p className="pdp__tax">Agrégalo y llena tus datos: te llega al correo el recibo con el precio del día, listo para descargar en PDF.</p>
             </div>
             <div className="pdp__buy">

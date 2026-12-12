@@ -43,7 +43,7 @@ export default function References() {
     <>
       <PageHead
         crumb="Referencias de ferretería"
-        title="Todas las referencias, con su precio."
+        title="Todas las referencias, | por código."
         lead="Busca por nombre, código o medida en los catálogos Tolsen y Nexon. Precios de referencia en dólares a tasa BCV, sin IVA."
       />
       <div className="cat__bar">

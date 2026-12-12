@@ -41,7 +41,7 @@ export default function Catalog() {
       (p) =>
         (sub === 'Todas' || p.sub === sub) &&
         (brand === 'Todas' || p.brand === brand) &&
-        (!q || norm(`${p.name} ${p.brand} ${p.sub ?? ''} ${p.category} ${p.variants?.map((v) => v.code).join(' ') ?? ''}`).includes(q)),
+        (!q || norm(`${p.name} ${p.brand} ${p.sub ?? ''} ${p.category} ${p.highlight} ${p.description} ${p.variants?.map((v) => v.code).join(' ') ?? ''}`).includes(q)),
     )
     const price = (p: (typeof list)[number]) => fromPrice(p) ?? Number.POSITIVE_INFINITY
     if (sort === 'menor') return list.toSorted((a, b) => price(a) - price(b))
@@ -58,7 +58,7 @@ export default function Catalog() {
         lead={category ? category.blurb : 'Motos, vehículos, plantas, energía solar y ferretería. Busca por modelo, marca o código del catálogo.'}
       >
         {category?.slug === 'ferreteria' ? (
-          <Link className="link" to="/ferreteria/referencias" style={{ marginTop: 18 }}>Buscar entre todas las referencias Tolsen y Nexon con su precio</Link>
+          <Link className="link" to="/ferreteria/referencias" style={{ marginTop: 18 }}>Buscar por código entre todas las referencias Tolsen y Nexon</Link>
         ) : null}
       </PageHead>
       <div className="cat__bar">

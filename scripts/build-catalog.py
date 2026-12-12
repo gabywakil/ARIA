@@ -249,7 +249,7 @@ def NEXON_TITLE(t):
         t = parts[1]
     return t[:1].upper() + t[1:]
 per_section = {}
-for brand in ('tolsen', 'nexon'):
+for brand in ():  # Tolsen y Nexon completos ahora salen de scripts/build-extra.py
     path = os.path.join(EX, brand + '.json')
     if not os.path.exists(path):
         print('falta', path, file=sys.stderr)

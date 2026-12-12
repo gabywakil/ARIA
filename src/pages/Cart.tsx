@@ -4,6 +4,7 @@ import { Icon } from '../components/Icon'
 import { ProductShot } from '../components/ProductCard'
 import { docName, lineName, useCart } from '../state/cart'
 import { useStore } from '../state/store'
+import { MinOrder } from '../components/MinOrder'
 import './pages.css'
 
 export default function Cart() {
@@ -53,6 +54,7 @@ export default function Cart() {
               <div><span>Productos</span><span>{count}</span></div>
               <div className="totals__grand"><span>Precio</span><span>En tu recibo</span></div>
             </div>
+            {lines.some((l) => byId.get(l.id)?.minOrder) ? <MinOrder amount={600} compact /> : null}
             {pending ? (
               <>
                 <p className="notice" style={{ fontSize: 'var(--fs-sm)' }}>

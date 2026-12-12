@@ -11,7 +11,7 @@ import './home-t.css'
   cómo funciona en 5 pasos → comparación → confianza → aliados.
 */
 
-const FIND = ['Motos', 'Scooters eléctricos', 'Cuatrimotos', 'UTV', 'Camionetas', 'SUV', 'Ambulancias', 'Plantas eléctricas', 'Paneles solares', 'Inversores', 'Herramientas', 'Pinturas', 'Cerrajería']
+const FIND = ['Motos', 'Scooters eléctricos', 'Cuatrimotos', 'UTV', 'Camionetas', 'SUV', 'Ambulancias', 'Plantas eléctricas', 'Paneles solares', 'Inversores', 'Herramientas', 'Repuestos', 'Filtros', 'Botas y bragas', 'Pinturas', 'Cerrajería']
 
 export default function Home() {
   return (
@@ -83,6 +83,8 @@ const PILLS: { to: string; name: string; icon: IconName }[] = [
   { to: '/catalogo/motos', name: 'Scooters eléctricos', icon: 'bolt' },
   { to: '/catalogo/energia-solar', name: 'Energía solar', icon: 'sun' },
   { to: '/catalogo/ferreteria', name: 'Ferretería', icon: 'wrench' },
+  { to: '/catalogo/repuestos', name: 'Repuestos', icon: 'truck' },
+  { to: '/catalogo/ferreteria?q=seguridad', name: 'Seguridad industrial', icon: 'shield' },
   { to: '/energia', name: 'Alquiler de plantas', icon: 'clock' },
 ]
 

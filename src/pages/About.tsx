@@ -9,9 +9,9 @@ import './pages.css'
 
 const VALUES: { icon: IconName; t: string; d: string }[] = [
   { icon: 'shield', t: 'Confianza', d: 'Marcas originales y un asesor que te acompaña antes y después de la compra.' },
-  { icon: 'bolt', t: 'Rapidez', d: 'Cotizas en minutos y recibes tu factura al correo al instante.' },
+  { icon: 'bolt', t: 'Rapidez', d: 'Cotizas en minutos y te llega tu recibo al correo al instante.' },
   { icon: 'check', t: 'Cumplimiento', d: 'Lo que acordamos es lo que entregamos, en el tiempo que te dijimos.' },
-  { icon: 'users', t: 'Cercanía', d: 'Atención directa por WhatsApp y en nuestra sede de Lechería.' },
+  { icon: 'users', t: 'Cercanía', d: 'Atención directa por WhatsApp y en nuestra sede en Anzoátegui.' },
 ]
 
 export default function About() {
@@ -26,7 +26,7 @@ export default function About() {
     <>
       <PageHead crumb="Nuestra historia" title="Suministros con | propósito en cada entrega." lead="Somos una empresa de suministros enfocada en la venta y la procura. Conectamos a fabricantes y mayoristas con clientes finales: personas, comercios, industrias e instituciones.">
         <div className="phead__tags">
-          <span className="phead__tag"><Icon name="pin" size={16} /> Lechería, Anzoátegui</span>
+          <span className="phead__tag"><Icon name="pin" size={16} /> Anzoátegui, Venezuela</span>
           <span className="phead__tag"><Icon name="truck" size={16} /> Envíos a todo el país</span>
         </div>
       </PageHead>

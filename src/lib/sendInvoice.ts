@@ -7,7 +7,7 @@ export type SendState = 'sending' | 'sent' | 'failed' | 'off'
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
 
-/** Envía la factura al correo del cliente con la plantilla de EmailJS */
+/** Envía el recibo al correo del cliente con la plantilla de EmailJS */
 export async function sendInvoiceEmail(inv: Invoice, site: { whatsapp: string; phone: string; email: string }): Promise<SendState> {
   if (!emailReady()) return 'off'
   const emailjs = (await import('@emailjs/browser')).default
@@ -23,7 +23,7 @@ export async function sendInvoiceEmail(inv: Invoice, site: { whatsapp: string; p
   const params = {
     to_email: inv.customer.email,
     to_name: inv.customer.name.split(' ')[0],
-    doc_type: inv.kind,
+    doc_type: inv.kind === 'Factura' ? 'Recibo' : 'Cotización',
     doc_number: inv.number,
     date: inv.date,
     items_html: rows,
@@ -33,13 +33,13 @@ export async function sendInvoiceEmail(inv: Invoice, site: { whatsapp: string; p
     total_label: inv.pending ? 'Total parcial' : 'Total',
     delivery: d ? [d.mode, d.city ? `${d.city}, ${d.state}` : ''].filter(Boolean).join(' · ') : 'Por coordinar con tu asesor',
     intro: isF
-      ? 'Recibimos tu pedido. Aquí tienes tu factura con el detalle de los productos.'
+      ? 'Recibimos tu pedido. Aquí tienes tu recibo con el detalle de los productos.'
       : 'Recibimos tu solicitud. Aquí tienes tu cotización con el detalle de los productos.',
-    step1: isF ? 'Revisa tu factura. No es un comprobante de pago: en la web no se cobra nada.' : (inv.pending ? 'Te enviamos el precio de los productos “por cotizar” en menos de 24 horas.' : 'Revisa los precios y el detalle de tu cotización.'),
+    step1: isF ? 'Revisa tu recibo. No es un comprobante de pago: en la web no se cobra nada.' : (inv.pending ? 'Te enviamos el precio de los productos “por cotizar” en menos de 24 horas.' : 'Revisa los precios y el detalle de tu cotización.'),
     step2: 'Un asesor de ARIA te escribe por WhatsApp para confirmar la disponibilidad y acordar contigo el pago y la entrega.',
     step3: `Si quieres adelantarte, escríbenos con tu número ${inv.number}.`,
     view_link: invoiceUrl(inv),
-    whatsapp_link: `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hola ARIA, tengo la ${inv.kind.toLowerCase()} ${inv.number}.`)}`,
+    whatsapp_link: `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hola ARIA, tengo ${inv.kind === 'Factura' ? 'el recibo' : 'la cotización'} ${inv.number}.`)}`,
     reply_to: site.email,
   }
   try {

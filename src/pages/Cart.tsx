@@ -51,7 +51,7 @@ export default function Cart() {
             <h2 className="pdp__h">Resumen</h2>
             <div className="totals">
               <div><span>Productos</span><span>{count}</span></div>
-              <div className="totals__grand"><span>Precio</span><span>En tu factura</span></div>
+              <div className="totals__grand"><span>Precio</span><span>En tu recibo</span></div>
             </div>
             {pending ? (
               <>
@@ -66,7 +66,7 @@ export default function Cart() {
                 <button className="btn btn--line btn--block" onClick={() => nav('/pedido?tipo=cotizacion')}>Solicitar cotización</button>
               </>
             )}
-            <p className="field__hint">En la web no se paga nada: recibes la factura o la cotización en tu correo, en PDF, y un asesor te contacta para acordar el pago.</p>
+            <p className="field__hint">En la web no se paga nada: te llega el recibo o la cotización en tu correo, en PDF, y un asesor te contacta para acordar el pago.</p>
           </aside>
         </div>
       )}
@@ -84,7 +84,7 @@ export default function Cart() {
                     <td>{i.date}</td>
                     <td>{docName(i.kind)}</td>
                     <td>{i.lines.reduce((s, x) => s + x.qty, 0)}</td>
-                    <td>En tu factura</td>
+                    <td>En tu recibo</td>
                   </tr>
                 ))}
               </tbody>

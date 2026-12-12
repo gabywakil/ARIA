@@ -7,6 +7,7 @@ import { Header } from './components/Header'
 import { ScrollToTop } from './components/ScrollToTop'
 import Home from './pages/Home'
 import { CartProvider } from './state/cart'
+import { AuthProvider } from './state/auth'
 import { StoreProvider } from './state/store'
 import { ToastProvider } from './state/toast'
 
@@ -19,6 +20,8 @@ const Services = lazy(() => import('./pages/Services'))
 const About = lazy(() => import('./pages/About'))
 const Allies = lazy(() => import('./pages/Allies'))
 const AllyLogin = lazy(() => import('./pages/AllyLogin'))
+const AccountLogin = lazy(() => import('./pages/AccountLogin'))
+const Account = lazy(() => import('./pages/Account'))
 const AllyPanel = lazy(() => import('./pages/AllyPanel'))
 const News = lazy(() => import('./pages/News'))
 const Article = lazy(() => import('./pages/Article'))
@@ -59,6 +62,7 @@ export function App() {
   return (
     <ToastProvider>
       <StoreProvider>
+        <AuthProvider>
         <CartProvider>
           <ScrollToTop />
           <Routes>
@@ -82,6 +86,8 @@ export function App() {
               <Route path="/aliados" element={<Allies />} />
               <Route path="/aliados/entrar" element={<AllyLogin />} />
               <Route path="/aliados/panel" element={<AllyPanel />} />
+              <Route path="/cuenta" element={<Account />} />
+              <Route path="/cuenta/entrar" element={<AccountLogin />} />
               <Route path="/noticias" element={<News />} />
               <Route path="/noticias/:slug" element={<Article />} />
               <Route path="/contacto" element={<Contact />} />
@@ -98,6 +104,7 @@ export function App() {
             </Route>
           </Routes>
         </CartProvider>
+        </AuthProvider>
       </StoreProvider>
     </ToastProvider>
   )

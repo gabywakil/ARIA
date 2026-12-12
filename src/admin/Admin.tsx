@@ -175,7 +175,7 @@ export default function Admin() {
 
 const HINTS: Record<string, string> = {
   Productos: 'Publica, edita precios y fotos, u oculta productos de la web.',
-  Pedidos: 'Facturas y cotizaciones que llegaron desde la web.',
+  Pedidos: 'Recibos y cotizaciones que llegaron desde la web.',
   Clientes: 'Quién te compró y quién te pidió cotización.',
   Aliados: 'Solicitudes para ser aliado de ARIA.',
   Contenido: 'Textos y datos de contacto que se ven en la web.',
@@ -231,7 +231,7 @@ function Dashboard() {
       </div>
       <div className="adm-grid adm-grid--main">
         <section className="card">
-          <div className="card__row"><div><h3 className="card__t">Pedidos de la semana</h3><p className="muted card__s">Facturas y cotizaciones por día</p></div></div>
+          <div className="card__row"><div><h3 className="card__t">Pedidos de la semana</h3><p className="muted card__s">Recibos y cotizaciones por día</p></div></div>
           <div className="vbars" onMouseLeave={() => setHover(null)}>
             {perDay.map((n, i) => (
               <div key={i} className={`vbars__col${i === best && n ? ' is-best' : ''}`} onMouseEnter={() => setHover(i)}>
@@ -258,7 +258,7 @@ function Dashboard() {
               {byCat.map((x, i) => <li key={x.c}><i style={{ background: COLORS[i % COLORS.length] }} />{x.c}<b className="num">{x.n}</b></li>)}
             </ul>
           </div>
-          {sinPrecio ? <p className="field__hint" style={{ marginTop: 12 }}>{sinPrecio} productos sin precio salen “Por cotizar” en la factura.</p> : null}
+          {sinPrecio ? <p className="field__hint" style={{ marginTop: 12 }}>{sinPrecio} productos sin precio salen “Por cotizar” en el recibo.</p> : null}
         </section>
       </div>
       <div className="adm-grid">
@@ -275,7 +275,7 @@ function Dashboard() {
               ))}
             </ul>
           ) : (
-            <p className="muted">Aún no hay pedidos. Cuando alguien genere una factura o una cotización en la web, aparece aquí.</p>
+            <p className="muted">Aún no hay pedidos. Cuando alguien genere un recibo o una cotización en la web, aparece aquí.</p>
           )}
         </section>
         <section className="card">
@@ -616,10 +616,10 @@ function Orders() {
   const list = invoices.filter((i) => tab === 'Todos' || i.kind === tab)
   return (
     <>
-      <Head title="Pedidos y cotizaciones" lead="Facturas y cotizaciones generadas desde la web. El pago se acuerda con el cliente fuera de la web." />
+      <Head title="Pedidos y cotizaciones" lead="Recibos y cotizaciones generadas desde la web. El pago se acuerda con el cliente fuera de la web." />
       <div className="seg" role="group" aria-label="Tipo" style={{ marginBottom: 18 }}>
         {(['Todos', 'Factura', 'Cotización'] as const).map((t) => (
-          <button key={t} className="seg__opt seg__opt--sm" aria-pressed={tab === t} onClick={() => setTab(t)}>{t === 'Todos' ? 'Todos' : t === 'Factura' ? 'Facturas' : 'Cotizaciones'}</button>
+          <button key={t} className="seg__opt seg__opt--sm" aria-pressed={tab === t} onClick={() => setTab(t)}>{t === 'Todos' ? 'Todos' : t === 'Factura' ? 'Recibos' : 'Cotizaciones'}</button>
         ))}
       </div>
       <div className="card card--flush">

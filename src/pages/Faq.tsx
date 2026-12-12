@@ -14,7 +14,7 @@ export default function Faq() {
   const list = FAQ.filter((f) => (cat === 'Todas' || f.cat === cat) && (!dq || `${f.q} ${f.a}`.toLowerCase().includes(dq)))
   return (
     <>
-      <PageHead crumb="Soporte" title="Preguntas | frecuentes." lead="Todo sobre cómo pedir, la factura, la entrega y la garantía." />
+      <PageHead crumb="Soporte" title="Preguntas | frecuentes." lead="Todo sobre cómo pedir, el recibo, la entrega y la garantía." />
       <section className="wrap faqpage">
         <div className="faqpage__tools">
           <label className="cat__search">

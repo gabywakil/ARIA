@@ -17,12 +17,14 @@ const MENU_B = [
   { to: '/preguntas', label: 'Preguntas' },
 ]
 import { useCart } from '../state/cart'
+import { useAuth } from '../state/auth'
 import { Icon } from './Icon'
 import { Logo } from './Logo'
 import { Search } from './Search'
 
 export function Header() {
   const { count } = useCart()
+  const { user } = useAuth()
   const [open, setOpen] = useState(false)
   const [search, setSearch] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -63,6 +65,9 @@ export function Header() {
         <button className="hdr__cart hdr__search" aria-label="Buscar productos" onClick={() => setSearch(true)}>
           <Icon name="search" />
         </button>
+        <Link to={user ? '/cuenta' : '/cuenta/entrar'} className="hdr__cart hdr__acc" aria-label={user ? `Mi cuenta, ${user.name}` : 'Iniciar sesión o crear cuenta'}>
+          {user ? <span className="hdr__avatar">{(user.name || user.email).slice(0, 1).toUpperCase()}</span> : <Icon name="user" />}
+        </Link>
         <Link to="/carrito" className="hdr__cart" aria-label={`Carrito, ${count} productos`}>
           <Icon name="cart" />
           <span key={count} className="hdr__count" data-empty={count === 0 ? '' : undefined}>{count}</span>

@@ -71,8 +71,8 @@ export default function ProductPage() {
             ) : null}
 
             <div>
-              <p className="pdp__price pdp__price--ask">Recibe el precio en tu factura</p>
-              <p className="pdp__tax">Agrégalo y llena tus datos: te llega al correo la factura con el precio del día, lista para descargar en PDF.</p>
+              <p className="pdp__price pdp__price--ask">El precio llega en tu recibo</p>
+              <p className="pdp__tax">Agrégalo y llena tus datos: te llega al correo el recibo con el precio del día, listo para descargar en PDF.</p>
             </div>
             <div className="pdp__buy">
               <div className="stepper" role="group" aria-label="Cantidad">
@@ -93,8 +93,8 @@ export default function ProductPage() {
             <ul className="feature-list" style={{ fontSize: 'var(--fs-sm)' }}>
               {p.specs['Garantía'] ? <li><Icon name="shield" size={18} /> Garantía: {p.specs['Garantía']}</li> : <li><Icon name="shield" size={18} /> Garantía según el producto</li>}
               <li><Icon name="truck" size={18} /> Retiro gratis en tienda o envío a todo el país</li>
-              <li><Icon name="card" size={18} /> Sin pagos en la web: recibes tu factura y un asesor acuerda el pago contigo</li>
-              <li><Icon name="doc" size={18} /> Factura en tu correo y seguimiento en línea</li>
+              <li><Icon name="card" size={18} /> Sin pagos en la web: te llega tu recibo y un asesor acuerda el pago contigo</li>
+              <li><Icon name="doc" size={18} /> Recibo en tu correo y seguimiento en línea</li>
             </ul>
             {p.features?.length ? (
               <div>
@@ -124,7 +124,7 @@ export default function ProductPage() {
       <div className="pdp__sticky" aria-hidden="false">
         <div>
           <strong>{p.name}</strong>
-          <span>Precio en tu factura</span>
+          <span>Precio en tu recibo</span>
         </div>
         <button className="btn" onClick={buyNow}>{price !== null ? 'Comprar' : 'Cotizar'}</button>
       </div>

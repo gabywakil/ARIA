@@ -13,7 +13,7 @@ export function Footer() {
       <div className="wrap ftr__grid">
         <div className="ftr__brand">
           <Logo size="lg" />
-          <p>Evolución y sostenibilidad. Propósito en cada entrega. Motos, vehículos, energía y ferretería desde Lechería, Anzoátegui, con envíos a todo el país.</p>
+          <p>Evolución y sostenibilidad. Propósito en cada entrega. Procura y suministros desde Anzoátegui, con envíos a todo el país.</p>
           <div className="ftr__social">
             <a href={SITE.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Icon name="instagram" size={18} /></a>
             <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp"><Icon name="chat" size={18} /></a>
@@ -54,7 +54,7 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap ftr__pay">
-        {['Factura al correo', 'Sin pagos en la web', 'Pago en dólares o bolívares', 'Envíos a todo el país'].map((m) => <span key={m} className="ftr__chip">{m}</span>)}
+        {['Recibo al correo', 'Sin pagos en la web', 'Dólares, USDT o bolívares', 'Envíos a todo el país'].map((m) => <span key={m} className="ftr__chip">{m}</span>)}
       </div>
       <div className="wrap ftr__legal">
         <span>© {year} ARIA Inventory & Mobility. RIF J-50760347-4.</span>

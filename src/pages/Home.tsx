@@ -41,8 +41,8 @@ function Hero() {
           <span>Nosotros te lo llevamos.</span>
         </h1>
         <p className="th__lead">
-          Motos, vehículos, plantas eléctricas, energía solar y ferretería. Eliges en la web, recibes tu factura en el correo y un asesor
-          coordina contigo el pago y la entrega.
+          Procura y suministros para personas y empresas: movilidad, energía, ferretería y repuestos. Eliges en la web, te llega tu recibo al
+          correo y un asesor coordina contigo el pago y la entrega.
         </p>
         <div className="th__cta">
           <Link to="/catalogo" className="tbtn tbtn--fill">Comprar ahora</Link>
@@ -125,7 +125,7 @@ function Products() {
 const WHAT = [
   'Fácil de usar desde la web o WhatsApp',
   'Marcas originales, garantía según el producto',
-  'Factura al instante en tu correo',
+  'Recibo al instante en tu correo',
   'Un asesor real en cada etapa',
   'Envíos a todo el país',
 ]
@@ -138,7 +138,7 @@ function WhatIs() {
         <div className="twhat__txt">
           <h2>¿Qué es ARIA?</h2>
           <p>
-            Eliges en la web lo que necesitas: una moto, un vehículo, una planta eléctrica o tu ferretería. Te llega la factura al correo, un
+            Eliges en la web lo que necesitas: una moto, un vehículo, una planta eléctrica o tu ferretería. Te llega el recibo al correo, un
             asesor confirma la disponibilidad contigo y coordinan el pago y la entrega. En la web no se paga nada.
           </p>
           <ul>
@@ -161,7 +161,7 @@ function WhatIs() {
 const HOW = [
   { t: 'Elige tus productos', d: 'Busca por categoría o marca y agrégalos al carrito. Si algo no tiene precio, lo pides como cotización.' },
   { t: 'Escribe tus datos', d: 'Nombre, cédula, teléfono y correo. Sin crear cuenta. Eliges si retiras en tienda o te lo enviamos.' },
-  { t: 'Recibe tu factura', d: 'Te llega al correo en segundos y la puedes descargar en PDF.' },
+  { t: 'Te llega tu recibo', d: 'Te llega al correo en segundos y lo puedes descargar en PDF.' },
   { t: 'Un asesor te escribe', d: 'Confirma la disponibilidad por WhatsApp y acuerda contigo el pago y la entrega.' },
   { t: 'Recibe tu pedido', d: 'Retiras o te lo llevamos. Sigues cada paso con tu número de pedido.' },
 ]
@@ -194,7 +194,7 @@ function How() {
 const DIFF = [
   { k: 'Cómo compras', a: 'Eliges en la web y un asesor te confirma todo.', b: 'Buscas solo, sin saber si es de fiar.', c: '“Te paso el número, pero no sé si contesta…”' },
   { k: 'Productos originales', a: 'Marcas originales, con la garantía de cada producto.', b: 'Algunos sí, otros… depende del vendedor.', c: 'Sin forma de comprobarlo.' },
-  { k: 'Factura', a: 'Factura al instante en tu correo.', b: 'Varía por vendedor.', c: 'Sin factura.' },
+  { k: 'Recibo', a: 'Recibo al instante en tu correo.', b: 'Varía por vendedor.', c: 'Sin recibo.' },
   { k: 'Seguimiento', a: 'Número de pedido y estado en línea.', b: 'Por tu cuenta.', c: 'Esperar y preguntar.' },
 ]
 

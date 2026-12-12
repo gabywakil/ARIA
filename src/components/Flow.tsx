@@ -1,4 +1,4 @@
-const STEPS = ['Carrito', 'Datos', 'Entrega', 'Revisar', 'Factura'] as const
+const STEPS = ['Carrito', 'Datos', 'Entrega', 'Revisar', 'Recibo'] as const
 
 /** Pasos de la compra. `onPick` permite volver a un paso ya completado. */
 export function Flow({ step, onPick }: { step: number; onPick?: (step: number) => void }) {

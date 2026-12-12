@@ -173,7 +173,7 @@ export function CartSheet() {
       </div>
       <div className="csheet__sum num">
         <span>{count === 1 ? '1 producto' : `${count} productos`} en tu carrito</span>
-        <strong>Precio en tu factura</strong>
+        <strong>Precio en tu recibo</strong>
       </div>
       <div className="csheet__actions">
         <button className="btn btn--line" onClick={() => close()}>Seguir comprando</button>

@@ -77,7 +77,7 @@ export default function AllyPanel() {
       </section>
 
       <section className="apanel__quick">
-        <Link className="box" to="/catalogo"><span className="tico"><Icon name="cart" size={20} /></span><h3>Hacer un pedido</h3><p>Elige productos y recibe tu factura al correo.</p></Link>
+        <Link className="box" to="/catalogo"><span className="tico"><Icon name="cart" size={20} /></span><h3>Hacer un pedido</h3><p>Elige productos y te llega tu recibo al correo.</p></Link>
         <Link className="box" to="/empresas#solicitud"><span className="tico"><Icon name="doc" size={20} /></span><h3>Cotizar por volumen</h3><p>Flotas, obras y compras grandes.</p></Link>
         <a className="box" href={wa} target="_blank" rel="noreferrer"><span className="tico"><Icon name="chat" size={20} /></span><h3>Hablar con mi asesor</h3><p>Por WhatsApp, en horario de tienda.</p></a>
       </section>

@@ -19,7 +19,7 @@ async function loadImage(src: string) {
   return { data: c.toDataURL('image/png'), w: img.naturalWidth, h: img.naturalHeight }
 }
 
-/** Genera y descarga la factura en PDF (carta, vectorial, con texto seleccionable) */
+/** Genera y descarga el recibo en PDF (carta, vectorial, con texto seleccionable) */
 export async function downloadInvoicePdf(inv: Invoice, site: { city: string; email: string; phone: string }) {
   const doc = new jsPDF({ unit: 'pt', format: 'letter' })
   const W = doc.internal.pageSize.getWidth()
@@ -36,7 +36,7 @@ export async function downloadInvoicePdf(inv: Invoice, site: { city: string; ema
     doc.setFont('helvetica', 'bold').setFontSize(20).setTextColor(...INK).text('ARIA', M, y + 24)
   }
   doc.setFont('helvetica', 'bold').setFontSize(22).setTextColor(...INK)
-  doc.text(inv.kind.toUpperCase(), W - M, y + 14, { align: 'right' })
+  doc.text((inv.kind === 'Factura' ? 'RECIBO' : 'COTIZACIÓN'), W - M, y + 14, { align: 'right' })
   doc.setFont('helvetica', 'normal').setFontSize(10).setTextColor(...GREY)
   doc.text(`N.º ${inv.number}`, W - M, y + 30, { align: 'right' })
   doc.text(inv.date, W - M, y + 44, { align: 'right' })
@@ -111,9 +111,9 @@ export async function downloadInvoicePdf(inv: Invoice, site: { city: string; ema
   y += 14
   const steps = inv.kind === 'Factura'
     ? [
-        'Esta factura no es un comprobante de pago. En la web no se cobra nada.',
+        'Este recibo no es un comprobante de pago. En la web no se cobra nada.',
         'Un asesor de ARIA te escribe por WhatsApp para confirmar la disponibilidad y acordar el pago y la entrega.',
-        `Si quieres adelantarte, escríbenos al ${site.phone} con tu número de factura ${inv.number}.`,
+        `Si quieres adelantarte, escríbenos al ${site.phone} con tu número de recibo ${inv.number}.`,
       ]
     : [
         inv.pending ? `Te enviamos el precio de los productos marcados "Por cotizar" en menos de 24 horas.` : 'Un asesor te confirma la disponibilidad y el pago por WhatsApp.',
@@ -139,7 +139,7 @@ export async function downloadInvoicePdf(inv: Invoice, site: { city: string; ema
 
   // Pie
   doc.setFont('helvetica', 'normal').setFontSize(8).setTextColor(...GREY)
-  doc.text('ARIA Inventory & Mobility · RIF J-50760347-4 · Lechería, Anzoátegui · ariainventory.ventas@gmail.com', W / 2, H - 28, { align: 'center' })
+  doc.text('ARIA Inventory & Mobility · RIF J-50760347-4 · Anzoátegui, Venezuela · ariainventory.ventas@gmail.com', W / 2, H - 28, { align: 'center' })
 
   doc.save(`ARIA-${inv.number}.pdf`)
 }

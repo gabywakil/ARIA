@@ -1,8 +1,8 @@
 // Información de la marca. Todo lo marcado como ejemplo se reemplaza con datos reales de ARIA.
 export const SITE = {
   name: 'ARIA Inventory & Mobility',
-  city: 'Lechería, Anzoátegui',
-  address: 'Lechería, estado Anzoátegui',
+  city: 'Anzoátegui, Venezuela',
+  address: 'Estado Anzoátegui, Venezuela',
   hours: 'Lunes a sábado, 10:00 a.m. a 8:00 p.m., con cita previa',
   phone: '+58 414 801 8105',
   whatsapp: '584148018105',
@@ -34,7 +34,7 @@ export const STEPS = [
   { title: 'Elige', text: 'Busca por categoría, marca o código y compara fichas técnicas.' },
   { title: 'Agrega al carrito', text: 'Compra lo que tiene precio o pide cotización de lo que no.' },
   { title: 'Datos y entrega', text: 'Sin crear cuenta. Retiras en tienda o te lo enviamos.' },
-  { title: 'Recibe tu factura', text: 'Llega a tu correo en PDF. En la web no se paga: un asesor acuerda contigo el pago.' },
+  { title: 'Te llega tu recibo', text: 'Llega a tu correo en PDF. En la web no se paga: un asesor acuerda contigo el pago.' },
   { title: 'Sigue tu pedido', text: 'Con tu número ves cada paso hasta que lo tienes en tus manos.' },
 ]
 
@@ -50,15 +50,15 @@ export const SERVICES = [
 export const FAQ_CATS = ['Compras', 'Pagos', 'Entregas', 'Garantía', 'Productos'] as const
 export const FAQ: { q: string; a: string; cat: (typeof FAQ_CATS)[number] }[] = [
   { cat: 'Compras', q: '¿Necesito crear una cuenta para comprar?', a: 'No. Agregas los productos al carrito, escribes tus datos una sola vez y listo. Si quieres, el navegador recuerda tus datos para la próxima compra.' },
-  { cat: 'Compras', q: '¿Puedo pedir una cotización sin compromiso?', a: 'Sí. En el carrito eliges “Pedir cotización”. Te llega al correo, la puedes descargar en PDF y no te compromete a nada.' },
+  { cat: 'Compras', q: '¿Puedo pedir una cotización sin compromiso?', a: 'Sí. En el carrito eliges “Pedir cotización”. Te llega al correo, lo puedes descargar en PDF y no te compromete a nada.' },
   { cat: 'Compras', q: '¿Por qué algunos productos dicen “precio a consultar”?', a: 'Los precios de motos, vehículos y plantas cambian con frecuencia. Agrégalos a tu cotización y te enviamos el precio del día en menos de 24 horas.' },
   { cat: 'Compras', q: '¿Cómo sé en qué va mi pedido?', a: 'En “Seguir mi pedido” escribes tu número de pedido y los últimos 4 dígitos de tu teléfono. Ves cada paso: recibido, confirmado, preparando, listo y entregado.' },
-  { cat: 'Pagos', q: '¿Se paga en la página?', a: 'No. La web te envía tu factura al correo. Un asesor de ARIA te escribe para confirmar la disponibilidad y acordar el pago: Zelle, transferencia en bolívares, efectivo en dólares o Pago Móvil.' },
-  { cat: 'Pagos', q: '¿Para qué sirve la factura?', a: 'Es el detalle de tu pedido con su número, en PDF. Lo usas para hablar con tu asesor, seguir el estado del pedido y presentarlo al retirar o recibir.' },
-  { cat: 'Pagos', q: '¿Los precios de ferretería son en dólares?', a: 'Puedes pagar en dólares o en bolívares. El monto final lo confirma tu asesor.' },
-  { cat: 'Entregas', q: '¿Cómo recibo mi compra?', a: 'Puedes retirar gratis en nuestra sede de Lechería, Anzoátegui, pedir entrega local (el costo depende de la zona) o envío nacional por MRW, Zoom o Tealca.' },
+  { cat: 'Pagos', q: '¿Se paga en la página?', a: 'No. La web te envía tu recibo al correo. Un asesor de ARIA te escribe para confirmar la disponibilidad y acordar el pago: en dólares, USDT, transferencia desde EE. UU. o Panamá, o en bolívares.' },
+  { cat: 'Pagos', q: '¿Para qué sirve el recibo?', a: 'Es el detalle de tu pedido con su número, en PDF. Lo usas para hablar con tu asesor, seguir el estado del pedido y presentarlo al retirar o recibir.' },
+  { cat: 'Pagos', q: '¿Los precios de ferretería son en dólares?', a: 'Puedes pagar en dólares, USDT, transferencia desde EE. UU. o Panamá, o en bolívares. El monto final lo confirma tu asesor.' },
+  { cat: 'Entregas', q: '¿Cómo recibo mi compra?', a: 'Puedes retirar gratis en nuestra sede en Anzoátegui, pedir entrega local (el costo depende de la zona) o envío nacional por MRW, Zoom o Tealca.' },
   { cat: 'Entregas', q: '¿Y si compro una moto, un vehículo o una planta?', a: 'Un asesor coordina contigo la entrega, el traslado y los papeles. Puedes verlo en persona en la sede antes de llevártelo.' },
-  { cat: 'Entregas', q: '¿Dónde están?', a: 'En Lechería, estado Anzoátegui. Atendemos de lunes a sábado de 10:00 a.m. a 8:00 p.m., con cita previa, para que veas el producto en persona.' },
+  { cat: 'Entregas', q: '¿Dónde están?', a: 'En el estado Anzoátegui. Atendemos de lunes a sábado de 10:00 a.m. a 8:00 p.m., con cita previa, para que veas el producto en persona.' },
   { cat: 'Garantía', q: '¿Los productos tienen garantía?', a: 'Depende de cada producto. Tu asesor te confirma la garantía y sus condiciones antes de la compra.' },
   { cat: 'Garantía', q: '¿Las motos incluyen seguro?', a: 'Las motos financiadas salen con póliza de seguro. Si pagas de contado, te podemos cotizar la póliza aparte.' },
   { cat: 'Productos', q: '¿Puedo ver el producto antes de comprar?', a: 'Sí. Agenda una visita por WhatsApp y te mostramos el producto en nuestra sala de exhibición.' },
@@ -67,13 +67,13 @@ export const FAQ: { q: string; a: string; cat: (typeof FAQ_CATS)[number] }[] = [
 
 export const NEWS = [
   { slug: 'elegir-primera-moto', tag: 'Guía', date: '12 nov 2026', title: 'Cómo elegir tu primera moto', excerpt: 'Uso diario, presupuesto y cilindrada: las tres preguntas antes de comprar.', body: ['Antes de mirar colores, define para qué la vas a usar. Para ir al trabajo en ciudad, una 150 o 200 cc es suficiente y gasta poco.', 'Fija tu presupuesto total: moto, póliza, casco y la primera revisión. En ARIA te damos la cotización con todo incluido.', 'Revisa frenos, garantía y disponibilidad de repuestos. Una moto barata sin repuestos sale cara. (Texto de ejemplo.)'] },
-  { slug: 'planta-o-solar', tag: 'Energía', date: '05 nov 2026', title: 'Planta eléctrica o inversor solar: cuál te conviene', excerpt: 'Potencia inmediata o ahorro a largo plazo. Te ayudamos a decidir.', body: ['La planta eléctrica da potencia inmediata y aguanta cargas grandes, pero consume combustible y requiere mantenimiento.', 'El inversor solar con baterías no hace ruido y reduce tu factura, pero la inversión inicial es mayor.', 'Para muchos negocios la mejor opción es combinar ambos. (Texto de ejemplo.)'] },
+  { slug: 'planta-o-solar', tag: 'Energía', date: '05 nov 2026', title: 'Planta eléctrica o inversor solar: cuál te conviene', excerpt: 'Potencia inmediata o ahorro a largo plazo. Te ayudamos a decidir.', body: ['La planta eléctrica da potencia inmediata y aguanta cargas grandes, pero consume combustible y requiere mantenimiento.', 'El inversor solar con baterías no hace ruido y reduce tu recibo, pero la inversión inicial es mayor.', 'Para muchos negocios la mejor opción es combinar ambos. (Texto de ejemplo.)'] },
   { slug: 'mantenimiento-basico', tag: 'Taller', date: '28 oct 2026', title: 'Mantenimiento básico en cinco pasos', excerpt: 'Aceite, frenos, cadena, cauchos y luces: lo que debes revisar cada mes.', body: ['Cambia el aceite según el manual, normalmente cada 2.000 a 3.000 km en motos pequeñas.', 'Revisa pastillas de freno, tensión de la cadena, presión de los cauchos y que todas las luces funcionen.', 'Una revisión periódica en nuestro taller alarga la vida del vehículo. (Texto de ejemplo.)'] },
 ]
 
 /* ---------- Compra en línea ---------- */
 export const DELIVERY = [
-  { id: 'Retiro en tienda', short: 'Gratis', detail: 'Retiras en nuestra sede de Lechería, Anzoátegui, con cita previa. Te avisamos por WhatsApp cuando esté listo.' },
+  { id: 'Retiro en tienda', short: 'Gratis', detail: 'Retiras en nuestra sede en Anzoátegui, con cita previa. Te avisamos por WhatsApp cuando esté listo.' },
   { id: 'Entrega local', short: 'Según la zona', detail: 'El costo depende de la zona. Te lo confirmamos antes de despachar.' },
   { id: 'Envío nacional', short: 'Cobro en destino', detail: 'A cualquier estado por MRW, Zoom o Tealca, con cobro en destino.' },
 ] as const

@@ -1,5 +1,5 @@
 /**
- * Envío de la factura por correo con EmailJS (https://www.emailjs.com).
+ * Envío del recibo por correo con EmailJS (https://www.emailjs.com).
  * Funciona sin servidor, también en GitHub Pages.
  * Llena estos 3 datos desde tu cuenta de EmailJS:
  *  - serviceId:  Email Services → el servicio conectado (ej. Gmail) → Service ID

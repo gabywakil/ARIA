@@ -33,7 +33,7 @@ export const ProductCard = memo(function ProductCard({ product }: { product: Pro
         </div>
       </Link>
       <div className="pcard__foot">
-        <p className="pcard__price pcard__price--ask">Precio en tu factura</p>
+        <p className="pcard__price pcard__price--ask">Precio en tu recibo</p>
         {hasVariants ? (
           <Link className="iconbtn" to={`/producto/${product.slug}`} aria-label={`Elegir medida de ${product.name}`}>
             <Icon name="arrowRight" />

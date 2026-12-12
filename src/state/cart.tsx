@@ -5,8 +5,8 @@ import { useStore } from './store'
 
 /** Una línea del carrito: producto + variante opcional (código del catálogo) */
 export type Line = { key: string; id: number; code?: string; qty: number }
-/** Nombre que ve el cliente. La web no cobra: la factura llega al correo y el pago se acuerda con un asesor */
-export const docName = (k: 'Factura' | 'Cotización') => k
+/** Nombre que ve el cliente. La web no cobra: el recibo llega al correo y el pago se acuerda con un asesor */
+export const docName = (k: 'Factura' | 'Cotización') => (k === 'Factura' ? 'Recibo' : 'Cotización')
 
 export type Invoice = {
   number: string

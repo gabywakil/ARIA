@@ -26,7 +26,7 @@ export default function Receipt() {
   const [params] = useSearchParams()
   const { state } = useLocation() as { state?: { send?: boolean } }
   const { invoices } = useCart()
-  // Desde el correo la factura llega dentro del enlace (?d=…), así abre en cualquier equipo
+  // Desde el correo el recibo llega dentro del enlace (?d=…), así abre en cualquier equipo
   const inv = invoices.find((i) => i.number === number) ?? (params.get('d') ? decodeInvoice(params.get('d')!) : null)
   const fromEmail = !invoices.some((i) => i.number === number)
   const [mail, setMail] = useState<SendState | null>(null)
@@ -61,12 +61,12 @@ export default function Receipt() {
       setPdf(false)
     }
   }
-  const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hola ARIA, tengo la ${inv.kind.toLowerCase()} ${inv.number} por ${money(inv.total)}.`)}`
+  const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hola ARIA, tengo ${isF ? 'el recibo' : 'la cotización'} ${inv.number} por ${money(inv.total)}.`)}`
   const steps = isF
     ? [
-        { t: 'Descarga tu factura', d: 'Guárdala en PDF. No es un comprobante de pago: en la web no se cobra nada.' },
+        { t: 'Descarga tu recibo', d: 'Guárdalo en PDF. No es un comprobante de pago: en la web no se cobra nada.' },
         { t: 'Te escribimos por WhatsApp', d: 'Un asesor de ARIA confirma la disponibilidad y acuerda contigo el pago y la entrega.' },
-        { t: 'Recibe tu pedido', d: 'Muestra tu factura, impresa o en el teléfono, al retirar o recibir.' },
+        { t: 'Recibe tu pedido', d: 'Muestra tu recibo, impreso o en el teléfono, al retirar o recibir.' },
       ]
     : [
         { t: 'Descarga tu cotización', d: inv.pending ? 'Te enviamos el precio de lo que está “por cotizar” en menos de 24 horas.' : 'No te compromete a nada.' },
@@ -78,7 +78,7 @@ export default function Receipt() {
     <div className="wrap receipt">
       <div className="noprint">
         {fromEmail ? null : <Flow step={5} />}
-        <h1 className="phead__title">{fromEmail ? `Tu ${inv.kind.toLowerCase()}` : isF ? '¡Listo! Esta es tu factura.' : '¡Listo! Esta es tu cotización.'}</h1>
+        <h1 className="phead__title">{fromEmail ? `Tu ${isF ? 'recibo' : 'cotización'}` : isF ? '¡Listo! Este es tu recibo.' : '¡Listo! Esta es tu cotización.'}</h1>
         <p className="phead__lead">Número <strong>{inv.number}</strong>. Guárdalo: lo vas a necesitar para hablar con tu asesor.</p>
       </div>
 
@@ -88,15 +88,15 @@ export default function Receipt() {
           <span>
             {mail === 'sending' && <>Enviando una copia a <strong>{inv.customer.email}</strong>…</>}
             {mail === 'sent' && <>Te enviamos una copia a <strong>{inv.customer.email}</strong>. Si no la ves en un par de minutos, revisa la carpeta de spam o promociones.</>}
-            {mail === 'failed' && <>No pudimos enviar el correo a <strong>{inv.customer.email}</strong>. Descarga tu factura aquí abajo o escríbenos por WhatsApp.</>}
-            {mail === 'off' && <>Descarga tu {inv.kind.toLowerCase()} en PDF con el botón de abajo. El envío por correo se activa muy pronto.</>}
+            {mail === 'failed' && <>No pudimos enviar el correo a <strong>{inv.customer.email}</strong>. Descarga tu recibo aquí abajo o escríbenos por WhatsApp.</>}
+            {mail === 'off' && <>Descarga tu {isF ? 'recibo' : 'cotización'} en PDF con el botón de abajo. El envío por correo se activa muy pronto.</>}
           </span>
         </div>
       ) : null}
 
       <div className="receipt__actions noprint">
         <button className="btn btn--lg" onClick={download} disabled={pdf}>
-          <Icon name="download" size={18} /> {pdf ? 'Preparando PDF…' : `Descargar ${inv.kind.toLowerCase()} en PDF`}
+          <Icon name="download" size={18} /> {pdf ? 'Preparando PDF…' : `Descargar ${isF ? 'recibo' : 'cotización'} en PDF`}
         </button>
         <a className="btn btn--line btn--lg" href={wa} target="_blank" rel="noreferrer"><Icon name="chat" size={18} /> Hablar con un asesor</a>
       </div>
@@ -110,10 +110,10 @@ export default function Receipt() {
         </ol>
       </section>
 
-      <article className="doc" aria-label={`${inv.kind} ${inv.number}`}>
+      <article className="doc" aria-label={`${isF ? 'Recibo' : 'Cotización'} ${inv.number}`}>
         <header className="doc__top">
           <Logo />
-          <p className="doc__id">{inv.kind}<strong>{inv.number}</strong>{inv.date}</p>
+          <p className="doc__id">{isF ? 'Recibo' : 'Cotización'}<strong>{inv.number}</strong>{inv.date}</p>
         </header>
         <div className="doc__parties">
           <div>

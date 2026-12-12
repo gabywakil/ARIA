@@ -1,6 +1,6 @@
 import type { Invoice } from '../state/cart'
 
-/* La factura viaja dentro del enlace del correo: así se abre y se descarga
+/* El recibo viaja dentro del enlace del correo: así se abre y se descarga
    desde cualquier teléfono o computadora, sin base de datos. */
 
 const toB64Url = (s: string) =>
@@ -38,7 +38,7 @@ export function decodeInvoice(code: string): Invoice | null {
   }
 }
 
-/** Enlace público a la factura (lo que va en el botón del correo) */
+/** Enlace público al recibo (lo que va en el botón del correo) */
 export function invoiceUrl(inv: Invoice): string {
   const base = location.href.split('#')[0]
   return `${base}#/recibo/${inv.number}?d=${encodeInvoice(inv)}`

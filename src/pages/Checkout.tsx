@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { useAuth } from '../state/auth'
 import { type Category } from '../data/products'
 import { DELIVERY, STATES_VE } from '../data/site'
 import { lineName, unitPrice, useCart, type Invoice } from '../state/cart'
@@ -41,7 +42,7 @@ function errorsFor(step: number, f: Form) {
     if (f.name.trim().length < 3) e.name = 'Escribe tu nombre completo o el de tu empresa.'
     if (!/^[VEJGP]-?\d{6,9}(-?\d)?$/i.test(f.doc.trim())) e.doc = 'Usa el formato V-12345678 o J-12345678-9.'
     if (f.phone.replace(/\D/g, '').length < 10) e.phone = 'Escribe un teléfono con código de área.'
-    if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) e.email = 'Revisa el correo: ahí te llega la factura.'
+    if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) e.email = 'Revisa el correo: ahí te llega el recibo.'
   }
   if (step === 3 && f.mode !== DELIVERY[0].id) {
     if (f.city.trim().length < 2) e.city = 'Escribe la ciudad.'
@@ -53,7 +54,9 @@ function errorsFor(step: number, f: Form) {
 export default function Checkout() {
   const [params] = useSearchParams()
   const [kind, setKind] = useState<Invoice['kind']>(params.get('tipo') === 'cotizacion' ? 'Cotización' : 'Factura')
-  const [form, setForm] = useState<Form>(loadSaved)
+  const { user, ready } = useAuth()
+  const loc = useLocation()
+  const [form, setForm] = useState<Form>(() => { const s = loadSaved(); return user ? { ...s, name: s.name || user.name, doc: s.doc || user.doc, phone: s.phone || user.phone, email: user.email } : s })
   const [remember, setRemember] = useState(() => form.name !== '')
   const [step, setStep] = useState(2)
   const [tried, setTried] = useState(false)
@@ -73,7 +76,11 @@ export default function Checkout() {
   }, [step])
 
   if (count === 0) {
-    return (
+    // Para cotizar o pedir hay que tener cuenta (como en Amazon)
+  if (!ready) return <div className="loading" aria-busy="true" />
+  if (!user) return <Navigate to={`/cuenta/entrar?next=${encodeURIComponent(loc.pathname + loc.search)}`} replace />
+
+  return (
       <div className="wrap empty" style={{ minHeight: '50vh', alignContent: 'center' }}>
         <h1 className="phead__title">Tu carrito está vacío.</h1>
         <Link className="btn" to="/catalogo">Ir al catálogo</Link>
@@ -136,7 +143,7 @@ export default function Checkout() {
     </label>
   )
   const delivery = DELIVERY.find((d) => d.id === form.mode) ?? DELIVERY[0]
-  // Pasos: 2 datos, 3 entrega, 4 revisar (luego la factura)
+  // Pasos: 2 datos, 3 entrega, 4 revisar (luego el recibo)
   const title = { 2: 'Tus datos', 3: '¿Cómo lo recibes?', 4: 'Revisa y confirma' }[step]
 
   return (
@@ -170,7 +177,7 @@ export default function Checkout() {
                   {pending
                     ? 'Tu carrito tiene productos con precio a consultar, así que te enviamos una cotización.'
                     : effKind === 'Factura'
-                      ? 'Te llega al correo una factura en PDF con el detalle de tu pedido. Un asesor te escribe para confirmar y acordar el pago y la entrega.'
+                      ? 'Te llega al correo un recibo en PDF con el detalle de tu pedido. Un asesor te escribe para confirmar y acordar el pago y la entrega.'
                       : 'Recibes los precios por escrito, sin compromiso.'}
                   {' '}En la web no se paga nada.
                 </p>
@@ -181,7 +188,7 @@ export default function Checkout() {
                   {field('doc', 'Cédula o RIF', { placeholder: 'V-12345678' })}
                   {field('phone', 'Teléfono (WhatsApp)', { type: 'tel', autoComplete: 'tel', placeholder: '0414 000 0000' })}
                 </div>
-                {field('email', 'Correo', { type: 'email', autoComplete: 'email' }, 'Aquí te llega la factura en PDF.')}
+                {field('email', 'Correo', { type: 'email', autoComplete: 'email' }, 'Aquí te llega el recibo en PDF.')}
                 <label className="check">
                   <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />
                   <span>Recordar mis datos en este equipo para la próxima compra</span>
@@ -256,7 +263,7 @@ export default function Checkout() {
               <Link to="/carrito" className="btn btn--line">Volver al carrito</Link>
             )}
             <button className="btn" type="submit">
-              {step === 4 ? (effKind === 'Factura' ? 'Generar mi factura' : 'Enviar cotización') : 'Continuar'}
+              {step === 4 ? (effKind === 'Factura' ? 'Generar mi recibo' : 'Enviar cotización') : 'Continuar'}
             </button>
           </div>
         </form>
@@ -277,7 +284,7 @@ export default function Checkout() {
           <hr className="rule" />
           <div className="totals">
             <div><span>Entrega</span><span>{step >= 3 ? delivery.short : 'Siguiente paso'}</span></div>
-            <div className="totals__grand"><span>Precio</span><span>En tu factura</span></div>
+            <div className="totals__grand"><span>Precio</span><span>En tu recibo</span></div>
           </div>
           <ul className="trust">
             <li><Icon name="shield" size={18} />Garantía según el producto, confirmada por tu asesor</li>

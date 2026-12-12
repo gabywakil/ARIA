@@ -9,7 +9,7 @@ const STEPS: { icon: IconName; t: string; d: string; more: string }[] = [
   { icon: 'cart', t: 'Agrégalos al carrito', d: 'Compra lo que tiene precio o pide cotización de lo que dice “a consultar”.', more: 'Puedes mezclar productos: si hay alguno sin precio, te enviamos una cotización completa.' },
   { icon: 'users', t: 'Escribe tus datos una vez', d: 'Nombre, cédula o RIF, teléfono y correo. Sin crear cuenta.', more: 'Si quieres, tu navegador los recuerda para la próxima compra.' },
   { icon: 'truck', t: 'Elige cómo lo recibes', d: 'Retiro en tienda, entrega local o envío nacional.', more: 'Motos, vehículos y plantas: un asesor coordina contigo el traslado y los papeles.' },
-  { icon: 'doc', t: 'Recibe tu factura', d: 'Llega a tu correo al instante, con el detalle y un botón para descargarla en PDF.', more: 'En la web no se paga nada. Un asesor te escribe para confirmar y acordar contigo el pago.' },
+  { icon: 'doc', t: 'Te llega tu recibo', d: 'Llega a tu correo al instante, con el detalle y un botón para descargarlo en PDF.', more: 'En la web no se paga nada. Un asesor te escribe para confirmar y acordar contigo el pago.' },
   { icon: 'check', t: 'Sigue tu pedido', d: 'Con tu número de pedido ves cada paso hasta la entrega.', more: 'Recibido, confirmado, preparando, listo y entregado. También te avisamos por WhatsApp.' },
 ]
 
@@ -39,9 +39,9 @@ export default function HowToBuy() {
         <div>
           <h2 className="sec__title">¿Y el pago?</h2>
           <ul className="list-plain">
-            <li><strong>En la web no se paga nada</strong><span>La página te envía una factura al correo con el detalle y el número de tu pedido.</span></li>
+            <li><strong>En la web no se paga nada</strong><span>La página te envía un recibo al correo con el detalle y el número de tu pedido.</span></li>
             <li><strong>Un asesor te contacta</strong><span>Te escribe por WhatsApp para confirmar la disponibilidad y acordar contigo cómo y dónde pagar.</span></li>
-            <li><strong>Presenta tu factura</strong><span>Al retirar o recibir tu pedido, muestra la factura impresa o en tu teléfono.</span></li>
+            <li><strong>Presenta tu recibo</strong><span>Al retirar o recibir tu pedido, muestra el recibo impreso o en tu teléfono.</span></li>
           </ul>
         </div>
         <div>

@@ -5,7 +5,7 @@ import { PageHead } from '../components/PageHead'
 import { useStore } from '../state/store'
 import './pages.css'
 
-const NEEDS = ['Flota de motos o vehículos', 'Plantas eléctricas o energía solar', 'Ferretería para obra', 'Compra al mayor para revender', 'Otro']
+const NEEDS = ['Equipos o flota para mi empresa', 'Suministros para mi operación', 'Materiales y herramientas para obra', 'Compra al mayor para revender', 'Otro']
 type F = { company: string; rif: string; contact: string; email: string; phone: string; need: string; volume: string; message: string }
 const EMPTY: F = { company: '', rif: '', contact: '', email: '', phone: '', need: NEEDS[0], volume: '', message: '' }
 
@@ -40,7 +40,7 @@ export default function Business() {
           <article className="biz__card">
             <Icon name="truck" size={28} />
             <h2>Flotas y compras por volumen</h2>
-            <p className="muted">Motos para reparto, vehículos de trabajo, plantas para tu operación o ferretería para una obra. Te armamos una sola propuesta con precio por volumen.</p>
+            <p className="muted">Equipos para tu flota, suministros para tu operación o materiales para una obra. Te armamos una sola propuesta con precio por volumen.</p>
             <a className="btn" href="#solicitud">Pedir propuesta</a>
           </article>
           <article className="biz__card">
@@ -96,7 +96,7 @@ export default function Business() {
                   <span className="field__label">¿Qué necesitas?</span>
                   <select className="input" value={f.need} onChange={set('need')}>{NEEDS.map((n) => <option key={n}>{n}</option>)}</select>
                 </label>
-                {text('volume', 'Cantidad aproximada', { placeholder: 'Ej.: 10 motos, 3 plantas' })}
+                {text('volume', 'Cantidad aproximada', { placeholder: 'Ej.: 10 unidades del mismo producto' })}
               </div>
               <label className="field">
                 <span className="field__label">Detalles (opcional)</span>

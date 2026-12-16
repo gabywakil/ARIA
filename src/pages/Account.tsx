@@ -41,7 +41,7 @@ export default function Account() {
       </header>
 
       <section className="apanel__quick">
-        <Link className="box" to="/catalogo"><span className="tico"><Icon name="search" size={20} /></span><h3>Explorar el catálogo</h3><p>Motos, vehículos, energía, ferretería y repuestos.</p></Link>
+        <Link className="box" to="/catalogo"><span className="tico"><Icon name="search" size={20} /></span><h3>Explorar el catálogo</h3><p>Todas nuestras categorías, en un solo lugar.</p></Link>
         <Link className="box" to="/carrito"><span className="tico"><Icon name="cart" size={20} /></span><h3>Mi carrito</h3><p>Revisa lo que elegiste y pide tu cotización.</p></Link>
         <a className="box" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer"><span className="tico"><Icon name="chat" size={20} /></span><h3>Hablar con un asesor</h3><p>Por WhatsApp, en horario de tienda.</p></a>
       </section>

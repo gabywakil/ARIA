@@ -9,9 +9,9 @@ const DETAIL: Record<string, string> = {
   Financiación: 'Disponible según el producto. Escríbenos por WhatsApp y tu asesor te explica las condiciones de lo que quieres comprar.',
   'Póliza y garantía': 'Las motos financiadas salen con póliza de seguro. La garantía depende de cada producto y te la confirmamos antes de la compra.',
   'Entrega coordinada': 'Retiro en nuestra sede en Anzoátegui, entrega local según la zona y envíos a todo el país por MRW, Zoom o Tealca.',
-  'Servicio técnico': 'Taller propio para motos y plantas eléctricas: mantenimiento preventivo, diagnóstico y repuestos originales de las marcas que vendemos.',
+  'Servicio técnico': 'Mantenimiento preventivo, diagnóstico y repuestos originales de las marcas que vendemos.',
   'Alquiler de plantas': 'A partir de enero de 2027: plantas Hyundai GD Power por días, semanas o meses. Escríbenos para reservar.',
-  Asesoría: 'Te ayudamos a escoger la moto, el vehículo o la planta según tu uso y presupuesto, por WhatsApp, por teléfono o en la tienda.',
+  Asesoría: 'Te ayudamos a escoger el producto que mejor se ajusta a tu uso y presupuesto, por WhatsApp, por teléfono o en la tienda.',
 }
 
 export default function Services() {

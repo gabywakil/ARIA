@@ -51,18 +51,18 @@ export const FAQ_CATS = ['Compras', 'Pagos', 'Entregas', 'Garantía', 'Productos
 export const FAQ: { q: string; a: string; cat: (typeof FAQ_CATS)[number] }[] = [
   { cat: 'Compras', q: '¿Necesito crear una cuenta para comprar?', a: 'No. Agregas los productos al carrito, escribes tus datos una sola vez y listo. Si quieres, el navegador recuerda tus datos para la próxima compra.' },
   { cat: 'Compras', q: '¿Puedo pedir una cotización sin compromiso?', a: 'Sí. En el carrito eliges “Pedir cotización”. Te llega al correo, lo puedes descargar en PDF y no te compromete a nada.' },
-  { cat: 'Compras', q: '¿Por qué algunos productos dicen “precio a consultar”?', a: 'Los precios de motos, vehículos y plantas cambian con frecuencia. Agrégalos a tu cotización y te enviamos el precio del día en menos de 24 horas.' },
+  { cat: 'Compras', q: '¿Por qué algunos productos dicen “precio a consultar”?', a: 'Los precios de algunos productos cambian con frecuencia. Agrégalos a tu cotización y te enviamos el precio del día en menos de 24 horas.' },
   { cat: 'Compras', q: '¿Cómo sé en qué va mi pedido?', a: 'En “Seguir mi pedido” escribes tu número de pedido y los últimos 4 dígitos de tu teléfono. Ves cada paso: recibido, confirmado, preparando, listo y entregado.' },
   { cat: 'Pagos', q: '¿Se paga en la página?', a: 'No. La web te envía tu recibo al correo. Un asesor de ARIA te escribe para confirmar la disponibilidad y acordar el pago: en dólares, USDT, transferencia desde EE. UU. o Panamá, o en bolívares.' },
   { cat: 'Pagos', q: '¿Para qué sirve el recibo?', a: 'Es el detalle de tu pedido con su número, en PDF. Lo usas para hablar con tu asesor, seguir el estado del pedido y presentarlo al retirar o recibir.' },
-  { cat: 'Pagos', q: '¿Los precios de ferretería son en dólares?', a: 'Puedes pagar en dólares, USDT, transferencia desde EE. UU. o Panamá, o en bolívares. El monto final lo confirma tu asesor.' },
+  { cat: 'Pagos', q: '¿En qué moneda puedo pagar?', a: 'Puedes pagar en dólares, USDT, transferencia desde EE. UU. o Panamá, o en bolívares. El monto final lo confirma tu asesor.' },
   { cat: 'Entregas', q: '¿Cómo recibo mi compra?', a: 'Puedes retirar gratis en nuestra sede en Anzoátegui, pedir entrega local (el costo depende de la zona) o envío nacional por MRW, Zoom o Tealca.' },
-  { cat: 'Entregas', q: '¿Y si compro una moto, un vehículo o una planta?', a: 'Un asesor coordina contigo la entrega, el traslado y los papeles. Puedes verlo en persona en la sede antes de llevártelo.' },
+  { cat: 'Entregas', q: '¿Y si mi producto es grande o lleva papeles?', a: 'Un asesor coordina contigo la entrega, el traslado y los papeles. Puedes verlo en persona en la sede antes de llevártelo.' },
   { cat: 'Entregas', q: '¿Dónde están?', a: 'En el estado Anzoátegui. Atendemos de lunes a sábado de 10:00 a.m. a 8:00 p.m., con cita previa, para que veas el producto en persona.' },
   { cat: 'Garantía', q: '¿Los productos tienen garantía?', a: 'Depende de cada producto. Tu asesor te confirma la garantía y sus condiciones antes de la compra.' },
   { cat: 'Garantía', q: '¿Las motos incluyen seguro?', a: 'Las motos financiadas salen con póliza de seguro. Si pagas de contado, te podemos cotizar la póliza aparte.' },
   { cat: 'Productos', q: '¿Puedo ver el producto antes de comprar?', a: 'Sí. Agenda una visita por WhatsApp y te mostramos el producto en nuestra sala de exhibición.' },
-  { cat: 'Productos', q: '¿No encuentro lo que busco?', a: 'En ferretería tenemos más de 1.700 referencias en el buscador. Si no aparece, escríbenos por WhatsApp y lo buscamos por ti.' },
+  { cat: 'Productos', q: '¿No encuentro lo que busco?', a: 'Nuestro catálogo crece todo el tiempo. Si no aparece lo que necesitas, escríbenos por WhatsApp y lo buscamos para ti.' },
 ]
 
 export const NEWS = [

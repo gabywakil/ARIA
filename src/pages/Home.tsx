@@ -41,8 +41,8 @@ function Hero() {
           <span>Nosotros te lo llevamos.</span>
         </h1>
         <p className="th__lead">
-          Procura y suministros para personas y empresas: movilidad, energía, ferretería y repuestos. Eliges en la web, te llega tu recibo al
-          correo y un asesor coordina contigo el pago y la entrega.
+          Procura y suministros para personas, empresas e industria. Eliges en la web, te llega tu recibo al correo y un asesor
+          coordina contigo el pago y la entrega.
         </p>
         <div className="th__cta">
           <Link to="/catalogo" className="tbtn tbtn--fill">Comprar ahora</Link>
@@ -93,7 +93,7 @@ function Products() {
     <section className="tsec wrap">
       <header className="tsec__head">
         <h2 className="tsec__title">Nuestros productos</h2>
-        <p className="tsec__lead">Motos, vehículos, energía y ferretería de marcas originales.</p>
+        <p className="tsec__lead">Marcas originales en cada categoría, y cada vez más productos.</p>
       </header>
       <div className="tgrid">
         {TILES.map((t) => (
@@ -136,11 +136,11 @@ function WhatIs() {
   return (
     <section className="wrap">
       <div className="twhat">
-        <img className="twhat__img" src={imageSrc('grandlion')} alt="Camioneta blanca disponible en ARIA" loading="lazy" />
+        <img className="twhat__img" src={imageSrc('grandlion')} alt="Producto disponible en ARIA" loading="lazy" />
         <div className="twhat__txt">
           <h2>¿Qué es ARIA?</h2>
           <p>
-            Eliges en la web lo que necesitas: una moto, un vehículo, una planta eléctrica o tu ferretería. Te llega el recibo al correo, un
+            Eliges en la web lo que necesitas, para tu casa, tu negocio o tu empresa. Te llega el recibo al correo, un
             asesor confirma la disponibilidad contigo y coordinan el pago y la entrega. En la web no se paga nada.
           </p>
           <ul>

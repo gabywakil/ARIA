@@ -55,7 +55,7 @@ export default function Catalog() {
       <PageHead
         crumb={category ? 'Catálogo' : 'Catálogo ARIA'}
         title={category ? category.name : 'Nuestros | productos.'}
-        lead={category ? category.blurb : 'Motos, vehículos, plantas, energía solar y ferretería. Busca por modelo, marca o código del catálogo.'}
+        lead={category ? category.blurb : 'Todo lo que ofrecemos, en un solo lugar. Busca por nombre, marca o código.'}
       >
         {category?.slug === 'ferreteria' ? (
           <Link className="link" to="/ferreteria/referencias" style={{ marginTop: 18 }}>Buscar por código entre todas las referencias Tolsen y Nexon</Link>

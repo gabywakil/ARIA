@@ -81,8 +81,8 @@ function load(): Data {
 }
 
 const DEFAULT_CONTENT = {
-  heroTitle: 'Movilidad y energía, elevadas.',
-  heroLead: 'Motos, vehículos, plantas eléctricas, energía solar y ferretería de marcas seleccionadas, con garantía real, recibo al instante en tu correo y un asesor que te atiende por tu nombre.',
+  heroTitle: 'Procura y suministros, elevados.',
+  heroLead: 'Productos de marcas seleccionadas para tu hogar, tu negocio y tu industria, con recibo al instante en tu correo y un asesor que te atiende por tu nombre.',
   announcement: 'Nuevos ingresos cada semana',
 }
 

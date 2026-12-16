@@ -8,7 +8,7 @@ const STEPS: { icon: IconName; t: string; d: string; more: string }[] = [
   { icon: 'search', t: 'Elige tus productos', d: 'Busca por categoría, marca o código y compara fichas técnicas.', more: 'Si un producto viene en varias medidas, eliges la tuya en la ficha y ves su precio.' },
   { icon: 'cart', t: 'Agrégalos al carrito', d: 'Compra lo que tiene precio o pide cotización de lo que dice “a consultar”.', more: 'Puedes mezclar productos: si hay alguno sin precio, te enviamos una cotización completa.' },
   { icon: 'users', t: 'Escribe tus datos una vez', d: 'Nombre, cédula o RIF, teléfono y correo. Sin crear cuenta.', more: 'Si quieres, tu navegador los recuerda para la próxima compra.' },
-  { icon: 'truck', t: 'Elige cómo lo recibes', d: 'Retiro en tienda, entrega local o envío nacional.', more: 'Motos, vehículos y plantas: un asesor coordina contigo el traslado y los papeles.' },
+  { icon: 'truck', t: 'Elige cómo lo recibes', d: 'Retiro en tienda, entrega local o envío nacional.', more: 'Productos grandes o con papeles: un asesor coordina contigo el traslado y los papeles.' },
   { icon: 'doc', t: 'Te llega tu recibo', d: 'Llega a tu correo al instante, con el detalle y un botón para descargarlo en PDF.', more: 'En la web no se paga nada. Un asesor te escribe para confirmar y acordar contigo el pago.' },
   { icon: 'check', t: 'Sigue tu pedido', d: 'Con tu número de pedido ves cada paso hasta la entrega.', more: 'Recibido, confirmado, preparando, listo y entregado. También te avisamos por WhatsApp.' },
 ]

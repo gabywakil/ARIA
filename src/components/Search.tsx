@@ -53,7 +53,7 @@ export function Search({ open, onClose }: { open: boolean; onClose: () => void }
           }}
         >
           <Icon name="search" size={20} />
-          <input ref={input} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busca motos, plantas, herramientas o un código" aria-label="Buscar" />
+          <input ref={input} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Busca un producto, una marca o un código" aria-label="Buscar" />
           <button type="button" className="iconbtn" aria-label="Cerrar" onClick={onClose}><Icon name="close" size={18} /></button>
         </form>
         {dq.length < 2 ? (

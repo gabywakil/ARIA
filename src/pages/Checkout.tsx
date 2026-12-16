@@ -200,7 +200,7 @@ export default function Checkout() {
           {step === 3 ? (
             <>
               {hasBig ? (
-                <p className="notice"><Icon name="truck" /><span>Tu pedido incluye motos, vehículos o plantas. Un asesor coordina contigo la entrega, el traslado y los papeles.</span></p>
+                <p className="notice"><Icon name="truck" /><span>Tu pedido incluye productos de entrega coordinada. Un asesor coordina contigo la entrega, el traslado y los papeles.</span></p>
               ) : null}
               <fieldset className="pay co__set">
                 <legend className="pdp__h">Entrega</legend>

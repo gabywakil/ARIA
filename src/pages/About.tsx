@@ -39,7 +39,7 @@ export default function About() {
 
       <section className="sec wrap">
         <div className="tmv">
-          <article className="box"><span className="tico"><Icon name="tag" size={20} /></span><h2>Nuestra misión</h2><p>Llevar a personas y empresas productos confiables de movilidad, energía y ferretería, combinando una procura eficiente con una venta clara y bien acompañada.</p></article>
+          <article className="box"><span className="tico"><Icon name="tag" size={20} /></span><h2>Nuestra misión</h2><p>Llevar a personas y empresas productos confiables de distintas categorías, combinando una procura eficiente con una venta clara y bien acompañada.</p></article>
           <article className="box"><span className="tico"><Icon name="sun" size={20} /></span><h2>Nuestra visión</h2><p>Ser el suministrador de referencia en Venezuela para comprar con confianza: evolución y sostenibilidad, con propósito en cada entrega.</p></article>
         </div>
       </section>

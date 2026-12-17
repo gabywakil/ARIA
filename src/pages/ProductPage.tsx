@@ -28,7 +28,7 @@ export default function ProductPage() {
     clearAdded()
     nav(price !== null ? '/pedido' : '/pedido?tipo=cotizacion')
   }
-  const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hola ARIA, me interesa: ${p.brand} ${p.name}${variant ? ` (código ${variant.code})` : ''}.`)}`
+  const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`¡Hola ARIA! Quiero más información sobre: ${p.brand} ${p.name}${variant ? ` (código ${variant.code})` : ''}.\nNombre: \nEmpresa (si tiene): \nCantidad: `)}`
 
   return (
     <>
@@ -72,9 +72,9 @@ export default function ProductPage() {
             ) : null}
 
             <div>
-              <p className="pdp__price pdp__price--ask">El precio llega en tu recibo</p>
+              <p className="pdp__price pdp__price--ask">El precio llega en tu cotización</p>
               {p.minOrder ? <MinOrder amount={p.minOrder} /> : null}
-              <p className="pdp__tax">Agrégalo y llena tus datos: te llega al correo el recibo con el precio del día, listo para descargar en PDF.</p>
+              <p className="pdp__tax">Agrégalo a tu solicitud: te enviamos la cotización con precio, disponibilidad y tiempo de entrega.</p>
             </div>
             <div className="pdp__buy">
               <div className="stepper" role="group" aria-label="Cantidad">
@@ -82,8 +82,8 @@ export default function ProductPage() {
                 <output aria-live="polite">{qty}</output>
                 <button aria-label="Agregar uno" onClick={() => setQty((q) => q + 1)}><Icon name="plus" size={18} /></button>
               </div>
-              <button className="btn" onClick={() => add(p.id, qty, variant?.code)}>{price !== null ? 'Agregar al carrito' : 'Agregar a cotización'}</button>
-              <button className="btn btn--line" onClick={buyNow}>{price !== null ? 'Comprar ahora' : 'Cotizar ahora'}</button>
+              <button className="btn" onClick={() => add(p.id, qty, variant?.code)}>Agregar a mi solicitud</button>
+              <button className="btn btn--line" onClick={buyNow}>Solicitar ahora</button>
             </div>
             {typeof p.stock === 'number' ? (
               <p className={`pdp__stock${p.stock < 1 ? ' pdp__stock--out' : ''}`}>
@@ -126,7 +126,7 @@ export default function ProductPage() {
       <div className="pdp__sticky" aria-hidden="false">
         <div>
           <strong>{p.name}</strong>
-          <span>Precio en tu recibo</span>
+          <span>Precio en tu cotización</span>
         </div>
         <button className="btn" onClick={buyNow}>{price !== null ? 'Comprar' : 'Cotizar'}</button>
       </div>

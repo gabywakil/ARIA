@@ -38,7 +38,7 @@ export function Footer() {
         <div>
           <h2 className="ftr__h">Ayuda</h2>
           <Link to="/como-comprar">Cómo comprar</Link>
-          <Link to="/seguimiento">Seguir mi pedido</Link>
+          <Link to="/seguimiento">Seguir mi solicitud</Link>
           <Link to="/preguntas">Preguntas frecuentes</Link>
           <Link to="/legal/envios">Envíos y garantía</Link>
           <Link to="/legal/terminos">Términos de compra</Link>

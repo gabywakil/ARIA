@@ -8,7 +8,7 @@ import { useCart } from '../state/cart'
 import { useStore } from '../state/store'
 import './pages.css'
 
-/** Seguimiento sin cuenta: número de pedido + últimos 4 dígitos del teléfono */
+/** Seguimiento sin cuenta: número de solicitud + últimos 4 dígitos del teléfono */
 export default function Tracking() {
   const [params] = useSearchParams()
   const { invoices } = useCart()
@@ -56,7 +56,7 @@ export default function Tracking() {
           {ok ? (
             <div className="order-card">
               <div className="order-card__head">
-                <h2 className="pdp__h">{found.kind === 'Factura' ? 'Pedido' : 'Cotización'} {found.number}</h2>
+                <h2 className="pdp__h">Solicitud {found.number}</h2>
                 <span className="muted">{found.date}</span>
               </div>
               <p className="muted">{found.lines.length} {found.lines.length === 1 ? 'producto' : 'productos'} · {money(found.total)}{found.pending ? ' + productos por cotizar' : ''} · {found.delivery?.mode ?? 'Entrega por coordinar'}</p>
@@ -69,7 +69,7 @@ export default function Tracking() {
             </div>
           ) : (
             <div className="order-card muted">
-              <p>El estado se actualiza cada vez que avanzamos con tu pedido: recibido, confirmado, preparando, listo para retirar o en camino, y entregado.</p>
+              <p>El estado se actualiza cada vez que avanzamos: solicitud recibida, en revisión, cotización enviada, en logística y despachado, y entregado.</p>
             </div>
           )}
         </div>

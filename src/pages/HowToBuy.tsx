@@ -4,22 +4,22 @@ import { PageHead } from '../components/PageHead'
 import { DELIVERY } from '../data/site'
 import './pages.css'
 
+// Mismo orden que el proceso interno de ARIA: solicitud → atención al cliente → cotización → logística → despacho
 const STEPS: { icon: IconName; t: string; d: string; more: string }[] = [
-  { icon: 'search', t: 'Elige tus productos', d: 'Busca por categoría, marca o código y compara fichas técnicas.', more: 'Si un producto viene en varias medidas, eliges la tuya en la ficha y ves su precio.' },
-  { icon: 'cart', t: 'Agrégalos al carrito', d: 'Compra lo que tiene precio o pide cotización de lo que dice “a consultar”.', more: 'Puedes mezclar productos: si hay alguno sin precio, te enviamos una cotización completa.' },
-  { icon: 'users', t: 'Escribe tus datos una vez', d: 'Nombre, cédula o RIF, teléfono y correo. Sin crear cuenta.', more: 'Si quieres, tu navegador los recuerda para la próxima compra.' },
-  { icon: 'truck', t: 'Elige cómo lo recibes', d: 'Retiro en tienda, entrega local o envío nacional.', more: 'Productos grandes o con papeles: un asesor coordina contigo el traslado y los papeles.' },
-  { icon: 'doc', t: 'Te llega tu recibo', d: 'Llega a tu correo al instante, con el detalle y un botón para descargarlo en PDF.', more: 'En la web no se paga nada. Un asesor te escribe para confirmar y acordar contigo el pago.' },
-  { icon: 'check', t: 'Sigue tu pedido', d: 'Con tu número de pedido ves cada paso hasta la entrega.', more: 'Recibido, confirmado, preparando, listo y entregado. También te avisamos por WhatsApp.' },
+  { icon: 'search', t: 'Solicitud', d: 'Eliges lo que necesitas, lo agregas a tu solicitud y la envías desde tu cuenta.', more: 'Al enviarla te llega al correo el recibo de tu solicitud, con su número y el detalle de los productos.' },
+  { icon: 'users', t: 'Atención al cliente', d: 'Nuestro equipo revisa tu requerimiento y te escribe por WhatsApp.', more: 'Confirmamos cantidades, medidas y cualquier detalle para cotizarte exactamente lo que necesitas.' },
+  { icon: 'doc', t: 'Cotización', d: 'Te preparamos y enviamos la cotización con precio, disponibilidad y tiempo de entrega.', more: 'Algunos productos se despachan desde un pedido mínimo; te lo indicamos en la ficha y en la cotización.' },
+  { icon: 'shield', t: 'Logística', d: 'Una vez aprobada, revisamos, controlamos la calidad y embalamos tu producto.', more: 'El pago se acuerda directamente con tu asesor. En la web no se paga nada.' },
+  { icon: 'truck', t: 'Despacho', d: 'Retiras en nuestra sede o te lo enviamos a cualquier parte del país.', more: 'Con tu número de solicitud sigues cada paso, y también te avisamos por WhatsApp.' },
 ]
 
 export default function HowToBuy() {
   return (
     <>
-      <PageHead crumb="El proceso" title="Así funciona | comprar en ARIA." lead="Seis pasos, sin cuentas y sin pagar en la web. Un asesor real te acompaña en todo momento.">
+      <PageHead crumb="El proceso" title="Así gestionamos | tu requerimiento." lead="Cinco pasos claros, sin pagar en la web. Un equipo real te acompaña desde la solicitud hasta el despacho.">
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 24 }}>
-          <Link className="btn" to="/catalogo">Empezar a comprar</Link>
-          <Link className="btn btn--line" to="/seguimiento">Seguir mi pedido</Link>
+          <Link className="btn" to="/catalogo">Hacer una solicitud</Link>
+          <Link className="btn btn--line" to="/seguimiento">Seguir mi solicitud</Link>
         </div>
       </PageHead>
       <section className="sec wrap">

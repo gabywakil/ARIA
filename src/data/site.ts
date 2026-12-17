@@ -20,7 +20,7 @@ export const NAV = [
 
 /** Enlaces secundarios del menú del celular */
 export const NAV_MORE = [
-  { to: '/seguimiento', label: 'Seguir mi pedido' },
+  { to: '/seguimiento', label: 'Seguir mi solicitud' },
   { to: '/servicios', label: 'Servicios' },
   { to: '/nosotros', label: 'Nosotros' },
   { to: '/aliados', label: 'Aliados' },
@@ -35,7 +35,7 @@ export const STEPS = [
   { title: 'Agrega al carrito', text: 'Compra lo que tiene precio o pide cotización de lo que no.' },
   { title: 'Datos y entrega', text: 'Sin crear cuenta. Retiras en tienda o te lo enviamos.' },
   { title: 'Te llega tu recibo', text: 'Llega a tu correo en PDF. En la web no se paga: un asesor acuerda contigo el pago.' },
-  { title: 'Sigue tu pedido', text: 'Con tu número ves cada paso hasta que lo tienes en tus manos.' },
+  { title: 'Sigue tu solicitud', text: 'Con tu número ves cada paso hasta que lo tienes en tus manos.' },
 ]
 
 export const SERVICES = [
@@ -52,9 +52,9 @@ export const FAQ: { q: string; a: string; cat: (typeof FAQ_CATS)[number] }[] = [
   { cat: 'Compras', q: '¿Necesito crear una cuenta para comprar?', a: 'No. Agregas los productos al carrito, escribes tus datos una sola vez y listo. Si quieres, el navegador recuerda tus datos para la próxima compra.' },
   { cat: 'Compras', q: '¿Puedo pedir una cotización sin compromiso?', a: 'Sí. En el carrito eliges “Pedir cotización”. Te llega al correo, lo puedes descargar en PDF y no te compromete a nada.' },
   { cat: 'Compras', q: '¿Por qué algunos productos dicen “precio a consultar”?', a: 'Los precios de algunos productos cambian con frecuencia. Agrégalos a tu cotización y te enviamos el precio del día en menos de 24 horas.' },
-  { cat: 'Compras', q: '¿Cómo sé en qué va mi pedido?', a: 'En “Seguir mi pedido” escribes tu número de pedido y los últimos 4 dígitos de tu teléfono. Ves cada paso: recibido, confirmado, preparando, listo y entregado.' },
+  { cat: 'Compras', q: '¿Cómo sé en qué va mi solicitud?', a: 'En “Seguir mi solicitud” escribes tu número de solicitud y los últimos 4 dígitos de tu teléfono. Ves cada paso: recibido, confirmado, preparando, listo y entregado.' },
   { cat: 'Pagos', q: '¿Se paga en la página?', a: 'No. La web te envía tu recibo al correo. Un asesor de ARIA te escribe para confirmar la disponibilidad y acordar el pago: en dólares, USDT, transferencia desde EE. UU. o Panamá, o en bolívares.' },
-  { cat: 'Pagos', q: '¿Para qué sirve el recibo?', a: 'Es el detalle de tu pedido con su número, en PDF. Lo usas para hablar con tu asesor, seguir el estado del pedido y presentarlo al retirar o recibir.' },
+  { cat: 'Pagos', q: '¿Para qué sirve el recibo?', a: 'Es el detalle de tu solicitud con su número, en PDF. Lo usas para hablar con tu asesor, seguir el estado del pedido y presentarlo al retirar o recibir.' },
   { cat: 'Pagos', q: '¿En qué moneda puedo pagar?', a: 'Puedes pagar en dólares, USDT, transferencia desde EE. UU. o Panamá, o en bolívares. El monto final lo confirma tu asesor.' },
   { cat: 'Entregas', q: '¿Cómo recibo mi compra?', a: 'Puedes retirar gratis en nuestra sede en Anzoátegui, pedir entrega local (el costo depende de la zona) o envío nacional por MRW, Zoom o Tealca.' },
   { cat: 'Entregas', q: '¿Y si mi producto es grande o lleva papeles?', a: 'Un asesor coordina contigo la entrega, el traslado y los papeles. Puedes verlo en persona en la sede antes de llevártelo.' },

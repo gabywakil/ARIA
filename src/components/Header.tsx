@@ -89,7 +89,7 @@ export function Header() {
         </div>
         <a className="tbtn tbtn--fill tmenu__cta" href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noreferrer">Escribir por WhatsApp</a>
         <div className="tmenu__small">
-          <NavLink to="/seguimiento">Seguir mi pedido</NavLink>
+          <NavLink to="/seguimiento">Seguir mi solicitud</NavLink>
           <NavLink to="/carrito">Mi carrito</NavLink>
           <NavLink to="/aliados">Ser aliado</NavLink>
           <NavLink to="/contacto">Contacto</NavLink>

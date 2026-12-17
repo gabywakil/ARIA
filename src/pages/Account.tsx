@@ -48,7 +48,7 @@ export default function Account() {
 
       <div className="acc__grid">
         <section className="box">
-          <h2 className="pdp__h">Mis recibos y cotizaciones</h2>
+          <h2 className="pdp__h">Mis solicitudes</h2>
           {orders.length ? (
             <ul className="mini">
               {orders.map((o) => (
@@ -59,7 +59,7 @@ export default function Account() {
                 </li>
               ))}
             </ul>
-          ) : <p className="muted">Todavía no tienes recibos ni cotizaciones. Cuando pidas algo, aparece aquí.</p>}
+          ) : <p className="muted">Todavía no tienes solicitudes. Cuando pidas algo, aparece aquí.</p>}
         </section>
         <section className="box">
           <div className="card__row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>

@@ -83,7 +83,7 @@ function Login({ onOk }: { onOk: (name: string) => void }) {
 const NAV: { to: string; label: string; icon: IconName }[] = [
   { to: '/admin', label: 'Resumen', icon: 'grid' },
   { to: '/admin/productos', label: 'Productos', icon: 'tag' },
-  { to: '/admin/pedidos', label: 'Pedidos', icon: 'doc' },
+  { to: '/admin/pedidos', label: 'Solicitudes', icon: 'doc' },
   { to: '/admin/clientes', label: 'Clientes', icon: 'users' },
   { to: '/admin/aliados', label: 'Aliados', icon: 'shield' },
   { to: '/admin/contenido', label: 'Contenido', icon: 'wrench' },
@@ -175,7 +175,7 @@ export default function Admin() {
 
 const HINTS: Record<string, string> = {
   Productos: 'Publica, edita precios y fotos, u oculta productos de la web.',
-  Pedidos: 'Recibos y cotizaciones que llegaron desde la web.',
+  Solicitudes: 'Solicitudes que llegaron desde la web: revísalas, cotiza y avanza su estado.',
   Clientes: 'Quién te compró y quién te pidió cotización.',
   Aliados: 'Solicitudes para ser aliado de ARIA.',
   Contenido: 'Textos y datos de contacto que se ven en la web.',
@@ -201,8 +201,7 @@ function Dashboard() {
   const invoices = useInvoices()
   const facturas = invoices.filter((i) => i.kind === 'Factura')
   const cotiz = invoices.filter((i) => i.kind === 'Cotización')
-  const ventas = facturas.filter((f) => statusOf(f.number) !== 'Cancelado').reduce((s, f) => s + f.total, 0)
-  const porAtender = facturas.filter((f) => !['Entregado', 'Cancelado'].includes(statusOf(f.number))).length
+  const porAtender = facturas.filter((f) => !['Despachado', 'Cancelado'].includes(statusOf(f.number))).length
   const clientes = new Set(invoices.map((i) => i.customer.doc.toUpperCase())).size
   const pendientesAliados = data.allies.filter((a) => a.status === 'Nueva').length
   const sinPrecio = allProducts.filter((p) => fromPrice(p) === null).length
@@ -224,14 +223,14 @@ function Dashboard() {
   return (
     <>
       <div className="kpis">
-        <Kpi icon="card" label="Ventas" value={money(ventas)} hint={`${facturas.length} pedidos · ${porAtender} por atender`} />
-        <Kpi icon="doc" label="Cotizaciones" value={String(cotiz.length)} hint="Pedidas desde la web" />
+        <Kpi icon="card" label="Solicitudes" value={String(facturas.length)} hint={`${porAtender} por atender`} />
+        <Kpi icon="doc" label="Cotización por enviar" value={String(facturas.filter((f) => ['Solicitud recibida', 'En revisión'].includes(statusOf(f.number))).length)} hint={`${cotiz.length} cotizaciones anteriores`} />
         <Kpi icon="users" label="Clientes" value={String(clientes)} hint={`${data.leads.filter((l) => l.status === 'Nueva').length} empresas por contactar`} />
         <Kpi icon="shield" label="Aliados por revisar" value={String(pendientesAliados)} hint={`${data.allies.length} solicitudes en total`} />
       </div>
       <div className="adm-grid adm-grid--main">
         <section className="card">
-          <div className="card__row"><div><h3 className="card__t">Pedidos de la semana</h3><p className="muted card__s">Recibos y cotizaciones por día</p></div></div>
+          <div className="card__row"><div><h3 className="card__t">Solicitudes de la semana</h3><p className="muted card__s">Solicitudes por día</p></div></div>
           <div className="vbars" onMouseLeave={() => setHover(null)}>
             {perDay.map((n, i) => (
               <div key={i} className={`vbars__col${i === best && n ? ' is-best' : ''}`} onMouseEnter={() => setHover(i)}>
@@ -304,7 +303,7 @@ function Kpi({ icon, label, value, hint }: { icon: IconName; label: string; valu
 }
 
 function StatusPill({ s }: { s: string }) {
-  const cls = ['Confirmado', 'Entregado', 'Aprobada', 'Cerrada', 'Listo para entregar'].includes(s) ? 'pill--ok' : s === 'Cancelado' || s === 'Rechazada' ? 'pill--off' : 'pill--wait'
+  const cls = ['Cotización enviada', 'En logística', 'Despachado', 'Aprobada', 'Cerrada'].includes(s) ? 'pill--ok' : s === 'Cancelado' || s === 'Rechazada' ? 'pill--off' : 'pill--wait'
   return <span className={`pill ${cls}`}>{s}</span>
 }
 
@@ -616,10 +615,10 @@ function Orders() {
   const list = invoices.filter((i) => tab === 'Todos' || i.kind === tab)
   return (
     <>
-      <Head title="Pedidos y cotizaciones" lead="Recibos y cotizaciones generadas desde la web. El pago se acuerda con el cliente fuera de la web." />
+      <Head title="Solicitudes" lead="Solicitudes enviadas desde la web. El pago se acuerda con el cliente fuera de la web." />
       <div className="seg" role="group" aria-label="Tipo" style={{ marginBottom: 18 }}>
         {(['Todos', 'Factura', 'Cotización'] as const).map((t) => (
-          <button key={t} className="seg__opt seg__opt--sm" aria-pressed={tab === t} onClick={() => setTab(t)}>{t === 'Todos' ? 'Todos' : t === 'Factura' ? 'Recibos' : 'Cotizaciones'}</button>
+          <button key={t} className="seg__opt seg__opt--sm" aria-pressed={tab === t} onClick={() => setTab(t)}>{t === 'Todos' ? 'Todos' : t === 'Factura' ? 'Solicitudes' : 'Cotizaciones anteriores'}</button>
         ))}
       </div>
       <div className="card card--flush">
@@ -674,7 +673,7 @@ function Orders() {
                     <select className="input" value={statusOf(open.number)} onChange={(e) => setOrderStatus(open.number, e.target.value as OrderStatus)}>
                       {ORDER_STATUSES.map((s) => <option key={s}>{s}</option>)}
                     </select>
-                    <span className="field__hint">El cliente ve cada cambio en “Seguir mi pedido”.</span>
+                    <span className="field__hint">El cliente ve cada cambio en “Seguir mi solicitud”.</span>
                   </label>
                   <Timeline inv={open} />
                 </>

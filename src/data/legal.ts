@@ -37,7 +37,7 @@ export const LEGAL: LegalDoc[] = [
       { h: 'Envío nacional', p: ['A cualquier estado por MRW, Zoom o Tealca, con cobro en destino. Te enviamos el número de guía para que sigas el paquete.'] },
       { h: 'Productos grandes o con papeles', p: ['La entrega, el traslado y los papeles se coordinan con un asesor. Puedes revisar el equipo en persona antes de llevártelo.'] },
       { h: 'Garantía', p: ['La garantía depende de cada producto y te la confirma tu asesor. Guarda tu recibo y el comprobante de pago que te entregue tu asesor: los necesitas para cualquier reclamo.'] },
-      { h: 'Si algo llega mal', p: ['Si un producto llega dañado o no corresponde con tu pedido, escríbenos por WhatsApp con tu número de pedido y fotos lo antes posible. Revisamos el caso y te damos una solución: cambio, reparación por garantía o devolución.'] },
+      { h: 'Si algo llega mal', p: ['Si un producto llega dañado o no corresponde con tu pedido, escríbenos por WhatsApp con tu número de solicitud y fotos lo antes posible. Revisamos el caso y te damos una solución: cambio, reparación por garantía o devolución.'] },
     ],
   },
 ]

@@ -22,7 +22,7 @@ create table if not exists public.orders (
   data jsonb not null,                -- detalle completo de la factura o cotización
   email text,
   phone_last4 text,
-  status text not null default 'Recibido',
+  status text not null default 'Solicitud recibida',
   status_log jsonb not null default '[]',
   created_at timestamptz not null default now()
 );
@@ -71,7 +71,7 @@ drop policy if exists "settings: admin escribe" on public.settings;
 create policy "settings: admin escribe" on public.settings for all using (public.is_admin()) with check (public.is_admin());
 
 drop policy if exists "orders: cualquiera crea" on public.orders;
-create policy "orders: cualquiera crea" on public.orders for insert with check (status = 'Recibido');
+create policy "orders: cualquiera crea" on public.orders for insert with check (status = 'Solicitud recibida');
 drop policy if exists "orders: admin ve y cambia" on public.orders;
 create policy "orders: admin ve y cambia" on public.orders for all using (public.is_admin()) with check (public.is_admin());
 drop policy if exists "orders: aliado ve los suyos" on public.orders;

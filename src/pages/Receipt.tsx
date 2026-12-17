@@ -50,7 +50,6 @@ export default function Receipt() {
   }, [inv?.number])
 
   if (!inv) return <NotFound />
-  const isF = inv.kind === 'Factura'
 
   const download = async () => {
     setPdf(true)
@@ -61,24 +60,18 @@ export default function Receipt() {
       setPdf(false)
     }
   }
-  const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hola ARIA, tengo ${isF ? 'el recibo' : 'la cotización'} ${inv.number} por ${money(inv.total)}.`)}`
-  const steps = isF
-    ? [
-        { t: 'Descarga tu recibo', d: 'Guárdalo en PDF. No es un comprobante de pago: en la web no se cobra nada.' },
-        { t: 'Te escribimos por WhatsApp', d: 'Un asesor de ARIA confirma la disponibilidad y acuerda contigo el pago y la entrega.' },
-        { t: 'Recibe tu pedido', d: 'Muestra tu recibo, impreso o en el teléfono, al retirar o recibir.' },
-      ]
-    : [
-        { t: 'Descarga tu cotización', d: inv.pending ? 'Te enviamos el precio de lo que está “por cotizar” en menos de 24 horas.' : 'No te compromete a nada.' },
-        { t: 'Te escribimos por WhatsApp', d: 'Un asesor de ARIA resuelve tus dudas y, si quieres, la convierte en pedido.' },
-        { t: 'Confirma cuando quieras', d: `Escríbenos con tu número ${inv.number}.` },
+  const wa = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(`Hola ARIA, envié la solicitud ${inv.number}.`)}`
+  const steps = [
+        { t: 'Atención al cliente', d: 'Nuestro equipo revisa tu solicitud y te escribe por WhatsApp.' },
+        { t: 'Cotización', d: 'Te enviamos la cotización con precio, disponibilidad y tiempo de entrega.' },
+        { t: 'Logística y despacho', d: 'Al aprobarla, revisamos, embalamos y despachamos tu pedido. En la web no se paga nada.' },
       ]
 
   return (
     <div className="wrap receipt">
       <div className="noprint">
         {fromEmail ? null : <Flow step={5} />}
-        <h1 className="phead__title">{fromEmail ? `Tu ${isF ? 'recibo' : 'cotización'}` : isF ? '¡Listo! Este es tu recibo.' : '¡Listo! Esta es tu cotización.'}</h1>
+        <h1 className="phead__title">{fromEmail ? 'Recibo de tu solicitud' : '¡Listo! Recibimos tu solicitud.'}</h1>
         <p className="phead__lead">Número <strong>{inv.number}</strong>. Guárdalo: lo vas a necesitar para hablar con tu asesor.</p>
       </div>
 
@@ -89,14 +82,14 @@ export default function Receipt() {
             {mail === 'sending' && <>Enviando una copia a <strong>{inv.customer.email}</strong>…</>}
             {mail === 'sent' && <>Te enviamos una copia a <strong>{inv.customer.email}</strong>. Si no la ves en un par de minutos, revisa la carpeta de spam o promociones.</>}
             {mail === 'failed' && <>No pudimos enviar el correo a <strong>{inv.customer.email}</strong>. Descarga tu recibo aquí abajo o escríbenos por WhatsApp.</>}
-            {mail === 'off' && <>Descarga tu {isF ? 'recibo' : 'cotización'} en PDF con el botón de abajo. El envío por correo se activa muy pronto.</>}
+            {mail === 'off' && <>Descarga el recibo de tu solicitud en PDF con el botón de abajo. El envío por correo se activa muy pronto.</>}
           </span>
         </div>
       ) : null}
 
       <div className="receipt__actions noprint">
         <button className="btn btn--lg" onClick={download} disabled={pdf}>
-          <Icon name="download" size={18} /> {pdf ? 'Preparando PDF…' : `Descargar ${isF ? 'recibo' : 'cotización'} en PDF`}
+          <Icon name="download" size={18} /> {pdf ? 'Preparando PDF…' : 'Descargar recibo en PDF'}
         </button>
         <a className="btn btn--line btn--lg" href={wa} target="_blank" rel="noreferrer"><Icon name="chat" size={18} /> Hablar con un asesor</a>
       </div>
@@ -110,10 +103,10 @@ export default function Receipt() {
         </ol>
       </section>
 
-      <article className="doc" aria-label={`${isF ? 'Recibo' : 'Cotización'} ${inv.number}`}>
+      <article className="doc" aria-label={`Recibo de solicitud ${inv.number}`}>
         <header className="doc__top">
           <Logo />
-          <p className="doc__id">{isF ? 'Recibo' : 'Cotización'}<strong>{inv.number}</strong>{inv.date}</p>
+          <p className="doc__id">Recibo de solicitud<strong>{inv.number}</strong>{inv.date}</p>
         </header>
         <div className="doc__parties">
           <div>
@@ -132,25 +125,31 @@ export default function Receipt() {
           ) : null}
         </div>
         <table>
-          <thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Total</th></tr></thead>
+          <thead><tr><th>Producto</th><th>Cant.</th>{inv.total ? <><th>Precio</th><th>Total</th></> : null}</tr></thead>
           <tbody>
             {inv.lines.map((l) => (
-              <tr key={l.name}><td>{l.name}</td><td>{l.qty}</td><td>{l.price !== null ? money(l.price) : 'Por cotizar'}</td><td>{l.price !== null ? money(l.price * l.qty) : 'Por cotizar'}</td></tr>
+              <tr key={l.name}><td>{l.name}</td><td>{l.qty}</td>{inv.total ? <><td>{l.price !== null ? money(l.price) : 'Por cotizar'}</td><td>{l.price !== null ? money(l.price * l.qty) : 'Por cotizar'}</td></> : null}</tr>
             ))}
           </tbody>
         </table>
         <div className="totals">
-          <div><span>Subtotal</span><span>{money(inv.subtotal)}</span></div>
-          <div><span>IVA 16 %</span><span>{money(inv.tax)}</span></div>
-          <div className="totals__grand"><span>{inv.pending ? 'Total parcial' : 'Total'}</span><span>{money(inv.total)}</span></div>
+          {inv.total ? (
+            <>
+              <div><span>Subtotal</span><span>{money(inv.subtotal)}</span></div>
+              <div><span>IVA 16 %</span><span>{money(inv.tax)}</span></div>
+              <div className="totals__grand"><span>{inv.pending ? 'Total parcial' : 'Total'}</span><span>{money(inv.total)}</span></div>
+            </>
+          ) : (
+            <p className="muted" style={{ fontSize: 14 }}>El precio de cada producto llega en tu cotización, junto con la disponibilidad y el tiempo de entrega.</p>
+          )}
         </div>
         <footer className="doc__pay">
-          <p className="muted">Este documento no es un comprobante de pago. En la web no se cobra nada: un asesor de ARIA te contacta para acordar el pago y la entrega. Precios en dólares estadounidenses.</p>
+          <p className="muted">Este documento no es un comprobante de pago. En la web no se cobra nada: un asesor de ARIA te contacta para acordar el pago y la entrega.</p>
         </footer>
       </article>
 
       <div className="receipt__actions noprint">
-        {fromEmail ? null : <Link className="btn btn--line" to={`/seguimiento?n=${inv.number}`}>Seguir mi pedido</Link>}
+        {fromEmail ? null : <Link className="btn btn--line" to={`/seguimiento?n=${inv.number}`}>Seguir mi solicitud</Link>}
         <Link className="btn btn--line" to="/catalogo">Seguir viendo productos</Link>
       </div>
     </div>

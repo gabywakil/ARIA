@@ -3,11 +3,11 @@ import { ORDER_FLOW, useStore } from '../state/store'
 import type { Invoice } from '../state/cart'
 
 const HINT: Record<string, string> = {
-  Recibido: 'Tenemos tu pedido. Un asesor te escribe para confirmarlo.',
-  Confirmado: 'Un asesor confirmó tu pedido y acordó contigo el pago.',
-  Preparando: 'Estamos alistando tus productos.',
-  'Listo para entregar': 'Listo para retirar o en camino a tu dirección.',
-  Entregado: 'Pedido entregado. ¡Gracias por comprar en ARIA!',
+  'Solicitud recibida': 'Recibimos tu requerimiento y ya está en manos de nuestro equipo.',
+  'En revisión': 'Atención al cliente revisa tu solicitud y te escribe por WhatsApp.',
+  'Cotización enviada': 'Te enviamos la cotización con precio, disponibilidad y tiempo de entrega.',
+  'En logística': 'Aprobaste la cotización: revisamos, controlamos y embalamos tu producto.',
+  Despachado: 'Tu pedido salió. ¡Gracias por confiar en ARIA!',
 }
 
 const fmt = (iso?: string) =>
@@ -18,19 +18,19 @@ export function Timeline({ inv }: { inv: Invoice }) {
   const { statusOf, data } = useStore()
   const now = statusOf(inv.number)
   const log = data.statusLog[inv.number] ?? []
-  const when = (s: string) => (s === 'Recibido' ? inv.createdAt : [...log].reverse().find((l) => l.s === s)?.at)
+  const when = (s: string) => (s === 'Solicitud recibida' ? inv.createdAt : [...log].reverse().find((l) => l.s === s)?.at)
 
   if (now === 'Cancelado') {
     return (
       <ol className="tl tl--off">
-        <li data-now><span className="tl__dot" /><div><strong>Pedido cancelado</strong><small>Si tienes dudas, escríbenos por WhatsApp.</small></div></li>
+        <li data-now><span className="tl__dot" /><div><strong>Solicitud cancelada</strong><small>Si tienes dudas, escríbenos por WhatsApp.</small></div></li>
       </ol>
     )
   }
   const idx = ORDER_FLOW.indexOf(now as (typeof ORDER_FLOW)[number])
-  const steps = ORDER_FLOW.map((s) => (s === 'Listo para entregar' && inv.delivery?.mode === 'Retiro en tienda' ? 'Listo para retirar' : s === 'Listo para entregar' ? 'En camino' : s))
+  const steps = ORDER_FLOW.map((s) => (s === 'Despachado' && inv.delivery?.mode === 'Retiro en tienda' ? 'Listo para retirar' : s))
   return (
-    <ol className="tl" aria-label="Estado del pedido">
+    <ol className="tl" aria-label="Estado de tu solicitud">
       {ORDER_FLOW.map((s, i) => (
         <li key={s} data-done={i < idx || (i === idx && i === ORDER_FLOW.length - 1) || undefined} data-now={i === idx || undefined}>
           <span className="tl__dot">{i < idx || (i === idx && i === ORDER_FLOW.length - 1) ? <Icon name="check" size={14} /> : null}</span>

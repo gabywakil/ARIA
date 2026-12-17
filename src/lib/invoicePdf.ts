@@ -36,7 +36,7 @@ export async function downloadInvoicePdf(inv: Invoice, site: { city: string; ema
     doc.setFont('helvetica', 'bold').setFontSize(20).setTextColor(...INK).text('ARIA', M, y + 24)
   }
   doc.setFont('helvetica', 'bold').setFontSize(22).setTextColor(...INK)
-  doc.text((inv.kind === 'Factura' ? 'RECIBO' : 'COTIZACIÓN'), W - M, y + 14, { align: 'right' })
+  doc.text('RECIBO DE SOLICITUD', W - M, y + 14, { align: 'right' })
   doc.setFont('helvetica', 'normal').setFontSize(10).setTextColor(...GREY)
   doc.text(`N.º ${inv.number}`, W - M, y + 30, { align: 'right' })
   doc.text(inv.date, W - M, y + 44, { align: 'right' })
@@ -101,25 +101,21 @@ export async function downloadInvoicePdf(inv: Invoice, site: { city: string; ema
     doc.setTextColor(...INK).text(value, W - M - 10, y, { align: 'right' })
     y += bold ? 22 : 17
   }
-  row('Subtotal', money(inv.subtotal))
-  row('IVA 16 %', money(inv.tax))
-  doc.setDrawColor(...INK).setLineWidth(1).line(tl, y - 8, W - M, y - 8)
-  y += 6
-  row(inv.pending ? 'Total parcial (US$)' : 'Total (US$)', money(inv.total), true)
+if (inv.total) {
+    row('Subtotal', money(inv.subtotal))
+    row('IVA 16 %', money(inv.tax))
+    doc.setDrawColor(...INK).setLineWidth(1).line(tl, y - 8, W - M, y - 8)
+    y += 6
+    row(inv.pending ? 'Total parcial (US$)' : 'Total (US$)', money(inv.total), true)
+  } else row('Precio', 'Llega en tu cotización', true)
 
   // Qué sigue
   y += 14
-  const steps = inv.kind === 'Factura'
-    ? [
-        'Este recibo no es un comprobante de pago. En la web no se cobra nada.',
-        'Un asesor de ARIA te escribe por WhatsApp para confirmar la disponibilidad y acordar el pago y la entrega.',
-        `Si quieres adelantarte, escríbenos al ${site.phone} con tu número de recibo ${inv.number}.`,
-      ]
-    : [
-        inv.pending ? `Te enviamos el precio de los productos marcados "Por cotizar" en menos de 24 horas.` : 'Un asesor te confirma la disponibilidad y el pago por WhatsApp.',
-        'Un asesor de ARIA te escribe por WhatsApp para resolver tus dudas. La cotización no te compromete.',
-        `Para confirmar, escríbenos al ${site.phone} con tu número ${inv.number}.`,
-      ]
+  const steps = [
+    'Este documento es el recibo de tu solicitud. No es un comprobante de pago: en la web no se cobra nada.',
+    'Atención al cliente revisa tu solicitud y te escribe por WhatsApp. Luego te enviamos la cotización con precio, disponibilidad y tiempo de entrega.',
+    `Al aprobarla, logística revisa, embala y despacha tu pedido. Dudas: ${site.phone}, solicitud ${inv.number}.`,
+  ]
   const boxH = 30 + steps.length * 30
   if (y + boxH > H - M) {
     doc.addPage()

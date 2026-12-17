@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../state/auth'
 import { type Category } from '../data/products'
 import { DELIVERY, STATES_VE } from '../data/site'
@@ -52,8 +52,6 @@ function errorsFor(step: number, f: Form) {
 }
 
 export default function Checkout() {
-  const [params] = useSearchParams()
-  const [kind, setKind] = useState<Invoice['kind']>(params.get('tipo') === 'cotizacion' ? 'Cotización' : 'Factura')
   const { user, ready } = useAuth()
   const loc = useLocation()
   const [form, setForm] = useState<Form>(() => { const s = loadSaved(); return user ? { ...s, name: s.name || user.name, doc: s.doc || user.doc, phone: s.phone || user.phone, email: user.email } : s })
@@ -66,7 +64,8 @@ export default function Checkout() {
   const nav = useNavigate()
   const top = useRef<HTMLDivElement>(null)
   // Con productos sin precio solo se puede cotizar
-  const effKind: Invoice['kind'] = pending ? 'Cotización' : kind
+  // Todo pedido es una solicitud: el precio llega después en la cotización
+  const effKind: Invoice['kind'] = 'Factura'
   const hasBig = lines.some((l) => BIG.includes(byId.get(l.id)?.category as Category))
   const errors = errorsFor(step, form)
   const show = (k: keyof Form) => (tried ? errors[k] : undefined)
@@ -75,12 +74,12 @@ export default function Checkout() {
     top.current?.scrollIntoView({ block: 'start' })
   }, [step])
 
-  if (count === 0) {
-    // Para cotizar o pedir hay que tener cuenta (como en Amazon)
+  // Para enviar una solicitud hay que tener cuenta (como en Amazon)
   if (!ready) return <div className="loading" aria-busy="true" />
   if (!user) return <Navigate to={`/cuenta/entrar?next=${encodeURIComponent(loc.pathname + loc.search)}`} replace />
 
-  return (
+  if (count === 0) {
+    return (
       <div className="wrap empty" style={{ minHeight: '50vh', alignContent: 'center' }}>
         <h1 className="phead__title">Tu carrito está vacío.</h1>
         <Link className="btn" to="/catalogo">Ir al catálogo</Link>
@@ -110,7 +109,7 @@ export default function Checkout() {
     }
     const now = new Date()
     const invoice: Invoice = {
-      number: `${effKind === 'Factura' ? 'PED' : 'COT'}-${now.getTime().toString().slice(-6)}`,
+      number: `SOL-${now.getTime().toString().slice(-6)}`,
       date: now.toLocaleDateString('es-VE', { day: '2-digit', month: 'short', year: 'numeric' }),
       createdAt: now.toISOString(),
       kind: effKind,
@@ -164,24 +163,7 @@ export default function Checkout() {
         >
           {step === 2 ? (
             <>
-              <fieldset className="co__set">
-                <legend className="pdp__h">¿Qué quieres hacer?</legend>
-                <div className="seg">
-                  {(['Factura', 'Cotización'] as const).map((k) => (
-                    <button type="button" key={k} className="seg__opt" aria-pressed={effKind === k} disabled={k === 'Factura' && pending > 0} onClick={() => setKind(k)}>
-                      {k === 'Factura' ? 'Hacer mi pedido' : 'Pedir cotización'}
-                    </button>
-                  ))}
-                </div>
-                <p className="field__hint">
-                  {pending
-                    ? 'Tu carrito tiene productos con precio a consultar, así que te enviamos una cotización.'
-                    : effKind === 'Factura'
-                      ? 'Te llega al correo un recibo en PDF con el detalle de tu pedido. Un asesor te escribe para confirmar y acordar el pago y la entrega.'
-                      : 'Recibes los precios por escrito, sin compromiso.'}
-                  {' '}En la web no se paga nada.
-                </p>
-              </fieldset>
+              <p className="co__note">Envías tu solicitud y te llega al correo el recibo con su número. Atención al cliente la revisa y te escribe por WhatsApp; luego te enviamos la cotización con precio, disponibilidad y tiempo de entrega. En la web no se paga nada.</p>
               <div className="form">
                 {field('name', 'Nombre o razón social', { autoComplete: 'name' })}
                 <div className="form__row">
@@ -263,7 +245,7 @@ export default function Checkout() {
               <Link to="/carrito" className="btn btn--line">Volver al carrito</Link>
             )}
             <button className="btn" type="submit">
-              {step === 4 ? (effKind === 'Factura' ? 'Generar mi recibo' : 'Enviar cotización') : 'Continuar'}
+              {step === 4 ? 'Enviar mi solicitud' : 'Continuar'}
             </button>
           </div>
         </form>
@@ -284,7 +266,7 @@ export default function Checkout() {
           <hr className="rule" />
           <div className="totals">
             <div><span>Entrega</span><span>{step >= 3 ? delivery.short : 'Siguiente paso'}</span></div>
-            <div className="totals__grand"><span>Precio</span><span>En tu recibo</span></div>
+            <div className="totals__grand"><span>Precio</span><span>En tu cotización</span></div>
           </div>
           <ul className="trust">
             <li><Icon name="shield" size={18} />Garantía según el producto, confirmada por tu asesor</li>

@@ -98,6 +98,9 @@ for i, x in enumerate(F):
     elif variants[0]['size']: pr['specs']['Medida'] = variants[0]['size']
     if nexon: pr['minOrder'] = 600
     products.append(pr)
+# sin foto: se ocultan del catálogo hasta que el cliente suba una desde el admin
+for p in products:
+    if not p['image']: p['hidden'] = True
 # slugs únicos
 cnt = collections.Counter()
 for p in products:

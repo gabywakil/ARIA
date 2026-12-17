@@ -15,11 +15,12 @@ const baseById = (id: number) => (isExtraId(id) ? EXTRA.find((e) => e.id === id)
 
 export type SiteContent = typeof SITE_BASE & { heroTitle: string; heroLead: string; announcement: string }
 /** Estados de un pedido, en el orden en que avanza */
-export const ORDER_FLOW = ['Recibido', 'Confirmado', 'Preparando', 'Listo para entregar', 'Entregado'] as const
+// Mismo orden que el proceso interno: solicitud → atención al cliente → cotización → logística → despacho
+export const ORDER_FLOW = ['Solicitud recibida', 'En revisión', 'Cotización enviada', 'En logística', 'Despachado'] as const
 export type OrderStatus = (typeof ORDER_FLOW)[number] | 'Cancelado'
 export const ORDER_STATUSES: OrderStatus[] = [...ORDER_FLOW, 'Cancelado']
-const LEGACY: Record<string, OrderStatus> = { Pendiente: 'Recibido', Pagado: 'Confirmado', 'Pago confirmado': 'Confirmado' }
-export const normStatus = (s?: string): OrderStatus => (s ? LEGACY[s] ?? (s as OrderStatus) : 'Recibido')
+const LEGACY: Record<string, OrderStatus> = { Pendiente: 'Solicitud recibida', Recibido: 'Solicitud recibida', Pagado: 'En revisión', 'Pago confirmado': 'En revisión', Confirmado: 'En revisión', Preparando: 'En logística', 'Listo para entregar': 'En logística', Entregado: 'Despachado' }
+export const normStatus = (s?: string): OrderStatus => (s ? LEGACY[s] ?? (s as OrderStatus) : 'Solicitud recibida')
 
 /** Solicitud de una empresa, flota u obra (página Empresas) */
 export type Lead = {
@@ -250,7 +251,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const addOrder = useCallback((inv: Invoice) => {
     if (!db) return
     const at = inv.createdAt ?? new Date().toISOString()
-    void db.from('orders').insert({ number: inv.number, data: inv, email: inv.customer.email.toLowerCase(), phone_last4: inv.customer.phone.replace(/\D/g, '').slice(-4), status: 'Recibido', status_log: [{ s: 'Recibido', at }] }).then(({ error }) => error && console.error(error))
+    void db.from('orders').insert({ number: inv.number, data: inv, email: inv.customer.email.toLowerCase(), phone_last4: inv.customer.phone.replace(/\D/g, '').slice(-4), status: 'Solicitud recibida', status_log: [{ s: 'Solicitud recibida', at }] }).then(({ error }) => error && console.error(error))
   }, [])
   const today = () => new Date().toLocaleDateString('es-VE', { day: '2-digit', month: 'short', year: 'numeric' })
   const addLead = useCallback((l: Omit<Lead, 'id' | 'date' | 'status'>) => {

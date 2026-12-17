@@ -45,7 +45,7 @@ function Hero() {
           coordina contigo el pago y la entrega.
         </p>
         <div className="th__cta">
-          <Link to="/catalogo" className="tbtn tbtn--fill">Comprar ahora</Link>
+          <Link to="/catalogo" className="tbtn tbtn--fill">Hacer una solicitud</Link>
           <Link to="/como-comprar" className="tbtn tbtn--line">Cómo funciona</Link>
         </div>
       </div>
@@ -160,12 +160,13 @@ function WhatIs() {
 
 /* ---------------- 5. Cómo funciona ---------------- */
 
+// Mismo orden que el proceso interno de ARIA
 const HOW = [
-  { t: 'Elige tus productos', d: 'Busca por categoría o marca y agrégalos al carrito. Si algo no tiene precio, lo pides como cotización.' },
-  { t: 'Escribe tus datos', d: 'Nombre, cédula, teléfono y correo. Sin crear cuenta. Eliges si retiras en tienda o te lo enviamos.' },
-  { t: 'Te llega tu recibo', d: 'Te llega al correo en segundos y lo puedes descargar en PDF.' },
-  { t: 'Un asesor te escribe', d: 'Confirma la disponibilidad por WhatsApp y acuerda contigo el pago y la entrega.' },
-  { t: 'Recibe tu pedido', d: 'Retiras o te lo llevamos. Sigues cada paso con tu número de pedido.' },
+  { t: 'Solicitud', d: 'Eliges lo que necesitas y envías tu requerimiento desde la web. Te llega el recibo de tu solicitud al correo.' },
+  { t: 'Atención al cliente', d: 'Nuestro equipo revisa tu solicitud y te escribe por WhatsApp para entender bien lo que buscas.' },
+  { t: 'Cotización', d: 'Te preparamos y enviamos la cotización con precio, disponibilidad y tiempo de entrega.' },
+  { t: 'Logística', d: 'Una vez aprobada, revisamos, controlamos la calidad y embalamos tu producto.' },
+  { t: 'Despacho', d: 'Retiras en nuestra sede o te lo enviamos. Sigues cada paso con tu número de solicitud.' },
 ]
 
 function How() {

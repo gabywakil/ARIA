@@ -8,7 +8,7 @@ import { MinOrder } from '../components/MinOrder'
 import './pages.css'
 
 export default function Cart() {
-  const { lines, count, pending, setQty, remove, invoices } = useCart()
+  const { lines, count, setQty, remove, invoices } = useCart()
   const { byId } = useStore()
   const nav = useNavigate()
 
@@ -52,23 +52,11 @@ export default function Cart() {
             <h2 className="pdp__h">Resumen</h2>
             <div className="totals">
               <div><span>Productos</span><span>{count}</span></div>
-              <div className="totals__grand"><span>Precio</span><span>En tu recibo</span></div>
+              <div className="totals__grand"><span>Precio</span><span>En tu cotización</span></div>
             </div>
             {lines.some((l) => byId.get(l.id)?.minOrder) ? <MinOrder amount={600} compact /> : null}
-            {pending ? (
-              <>
-                <p className="notice" style={{ fontSize: 'var(--fs-sm)' }}>
-                  <Icon name="doc" /> <span>Pide tu cotización: te llega al correo con el precio de cada producto.</span>
-                </p>
-                <button className="btn btn--block" onClick={() => nav('/pedido?tipo=cotizacion')}>Solicitar cotización</button>
-              </>
-            ) : (
-              <>
-                <button className="btn btn--block" onClick={() => nav('/pedido?tipo=factura')}>Hacer mi pedido</button>
-                <button className="btn btn--line btn--block" onClick={() => nav('/pedido?tipo=cotizacion')}>Solicitar cotización</button>
-              </>
-            )}
-            <p className="field__hint">En la web no se paga nada: te llega el recibo o la cotización en tu correo, en PDF, y un asesor te contacta para acordar el pago.</p>
+            <button className="btn btn--block" onClick={() => nav('/pedido')}>Enviar mi solicitud</button>
+            <p className="field__hint">En la web no se paga nada: te llega el recibo de tu solicitud al correo, atención al cliente te escribe y luego te enviamos la cotización.</p>
           </aside>
         </div>
       )}

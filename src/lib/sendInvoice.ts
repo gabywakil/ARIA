@@ -19,27 +19,24 @@ export async function sendInvoiceEmail(inv: Invoice, site: { whatsapp: string; p
     )
     .join('')
   const d = inv.delivery
-  const isF = inv.kind === 'Factura'
   const params = {
     to_email: inv.customer.email,
     to_name: inv.customer.name.split(' ')[0],
-    doc_type: inv.kind === 'Factura' ? 'Recibo' : 'Cotización',
+    doc_type: 'Recibo de solicitud',
     doc_number: inv.number,
     date: inv.date,
     items_html: rows,
-    subtotal: money(inv.subtotal),
-    tax: money(inv.tax),
-    total: money(inv.total),
-    total_label: inv.pending ? 'Total parcial' : 'Total',
+    subtotal: inv.total ? money(inv.subtotal) : 'Por cotizar',
+    tax: inv.total ? money(inv.tax) : '—',
+    total: inv.total ? money(inv.total) : 'En tu cotización',
+    total_label: inv.total ? (inv.pending ? 'Total parcial' : 'Total') : 'Precio',
     delivery: d ? [d.mode, d.city ? `${d.city}, ${d.state}` : ''].filter(Boolean).join(' · ') : 'Por coordinar con tu asesor',
-    intro: isF
-      ? 'Recibimos tu pedido. Aquí tienes tu recibo con el detalle de los productos.'
-      : 'Recibimos tu solicitud. Aquí tienes tu cotización con el detalle de los productos.',
-    step1: isF ? 'Revisa tu recibo. No es un comprobante de pago: en la web no se cobra nada.' : (inv.pending ? 'Te enviamos el precio de los productos “por cotizar” en menos de 24 horas.' : 'Revisa los precios y el detalle de tu cotización.'),
-    step2: 'Un asesor de ARIA te escribe por WhatsApp para confirmar la disponibilidad y acordar contigo el pago y la entrega.',
-    step3: `Si quieres adelantarte, escríbenos con tu número ${inv.number}.`,
+    intro: 'Recibimos tu solicitud. Aquí tienes el recibo con el detalle de lo que pediste.',
+    step1: 'Atención al cliente revisa tu solicitud y te escribe por WhatsApp.',
+    step2: 'Te enviamos la cotización con precio, disponibilidad y tiempo de entrega.',
+    step3: `Al aprobarla, logística revisa, embala y despacha tu pedido. Tu número: ${inv.number}.`,
     view_link: invoiceUrl(inv),
-    whatsapp_link: `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hola ARIA, tengo ${inv.kind === 'Factura' ? 'el recibo' : 'la cotización'} ${inv.number}.`)}`,
+    whatsapp_link: `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hola ARIA, envié la solicitud ${inv.number}.`)}`,
     reply_to: site.email,
   }
   try {

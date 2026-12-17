@@ -100,6 +100,7 @@ for i, x in enumerate(F):
     products.append(pr)
 # sin foto: se ocultan del catálogo hasta que el cliente suba una desde el admin
 for p in products:
+    p['image'] = p['image'] or {'tolsen-espatula-para-vidrio-retractil-30105':'cat:f/tolsen-30105','nexon-cajetin-plastico-4x2-rectangular-caj4x2':'cat:f/nexon-caj4x2'}.get(p['slug'],'')
     if not p['image']: p['hidden'] = True
 # slugs únicos
 cnt = collections.Counter()

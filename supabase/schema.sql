@@ -114,3 +114,26 @@ create policy "fotos: admin borra" on storage.objects for delete using (bucket_i
 
 -- ───────── Primer administrador ─────────
 insert into public.admins (email) values ('ariainventory.ventas@gmail.com') on conflict do nothing;
+
+-- ───────── Clientes con cuenta (se llena solo al registrarse) ─────────
+create table if not exists public.profiles (
+  id uuid primary key references auth.users on delete cascade,
+  email text, name text, phone text, doc text,
+  created_at timestamptz not null default now()
+);
+alter table public.profiles enable row level security;
+drop policy if exists "profiles: el cliente ve el suyo" on public.profiles;
+create policy "profiles: el cliente ve el suyo" on public.profiles for select using (id = auth.uid() or public.is_admin());
+drop policy if exists "profiles: el cliente edita el suyo" on public.profiles;
+create policy "profiles: el cliente edita el suyo" on public.profiles for update using (id = auth.uid()) with check (id = auth.uid());
+
+create or replace function public.handle_new_user() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.profiles (id, email, name, phone, doc)
+  values (new.id, new.email, new.raw_user_meta_data ->> 'name', new.raw_user_meta_data ->> 'phone', new.raw_user_meta_data ->> 'doc')
+  on conflict (id) do nothing;
+  return new;
+end $$;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user();

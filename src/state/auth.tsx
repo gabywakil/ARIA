@@ -99,7 +99,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const updateProfile = useCallback(async (d: Partial<Customer>) => {
     setUser((u) => (u ? { ...u, ...d } : u))
-    if (db) { await db.auth.updateUser({ data: { name: d.name, phone: d.phone, doc: d.doc } }); return }
+    if (db) {
+      const { data } = await db.auth.updateUser({ data: { name: d.name, phone: d.phone, doc: d.doc } })
+      if (data.user) await db.from('profiles').update({ name: d.name, phone: d.phone, doc: d.doc }).eq('id', data.user.id)
+      return
+    }
     writeAccounts(readAccounts().map((a) => (user && a.email === user.email ? { ...a, ...d, email: a.email } : a)))
   }, [user])
 

@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../state/auth'
 import { type Category } from '../data/products'
 import { DELIVERY, STATES_VE } from '../data/site'
-import { lineName, unitPrice, useCart, type Invoice } from '../state/cart'
+import { lineName, useCart, type Invoice } from '../state/cart'
 import { useStore } from '../state/store'
 import { Flow } from '../components/Flow'
 import { Icon } from '../components/Icon'
@@ -59,7 +59,7 @@ export default function Checkout() {
   const [step, setStep] = useState(2)
   const [tried, setTried] = useState(false)
   const [accept, setAccept] = useState(false)
-  const { lines, count, subtotal, tax, total, pending, saveInvoice } = useCart()
+  const { lines, count, saveInvoice } = useCart()
   const { byId, addOrder } = useStore()
   const nav = useNavigate()
   const top = useRef<HTMLDivElement>(null)
@@ -121,12 +121,12 @@ export default function Checkout() {
       method: '',
       lines: lines.flatMap((l) => {
         const p = byId.get(l.id)
-        return p ? [{ name: `${p.brand} ${lineName(p, l.code)}`, qty: l.qty, price: unitPrice(p, l.code) }] : []
+        return p ? [{ name: `${p.brand} ${lineName(p, l.code)}`, qty: l.qty, price: null }] : []
       }),
-      subtotal,
-      tax,
-      total,
-      pending,
+      subtotal: 0,
+      tax: 0,
+      total: 0,
+      pending: lines.length,
     }
     saveInvoice(invoice)
     addOrder(invoice)

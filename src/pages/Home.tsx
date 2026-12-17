@@ -31,19 +31,18 @@ export default function Home() {
 /* ---------------- 1. Portada ---------------- */
 
 function Hero() {
+  const { site } = useStore()
   return (
     <section className="th">
       <img className="th__bg" src={imageSrc('gac')} alt="GAC GS3 Emzoom" fetchPriority="high" />
       <div className="wrap th__in">
-        <p className="th__eyebrow">Evolución y sostenibilidad · Propósito en cada entrega</p>
+        {/* Textos editables desde el admin → Contenido */}
+        <p className="th__eyebrow">{site.announcement}</p>
         <h1 className="th__title">
-          Procura y suministros
-          <span>a tu alcance.</span>
+          {site.heroTitle.split(' | ')[0]}
+          {site.heroTitle.includes(' | ') ? <span>{site.heroTitle.split(' | ')[1]}</span> : null}
         </h1>
-        <p className="th__lead">
-          Atendemos requerimientos personales, corporativos e industriales. Selecciona tus productos en la web, recibe tu orden por
-          correo y coordina el pago y la entrega con atención personalizada.
-        </p>
+        <p className="th__lead">{site.heroLead}</p>
         <div className="th__cta">
           <Link to="/catalogo" className="tbtn tbtn--fill">Hacer una solicitud</Link>
           <Link to="/como-comprar" className="tbtn tbtn--line">Cómo funciona</Link>

@@ -82,9 +82,9 @@ function load(): Data {
 }
 
 const DEFAULT_CONTENT = {
-  heroTitle: 'Procura y suministros, elevados.',
-  heroLead: 'Productos de marcas seleccionadas para tu hogar, tu negocio y tu industria, con recibo al instante en tu correo y un asesor que te atiende por tu nombre.',
-  announcement: 'Nuevos ingresos cada semana',
+  heroTitle: 'Procura y suministros | a tu alcance.',
+  heroLead: 'Atendemos requerimientos personales, corporativos e industriales. Selecciona tus productos en la web, recibe tu orden por correo y coordina el pago y la entrega con atención personalizada.',
+  announcement: 'Evolución y sostenibilidad · Propósito en cada entrega',
 }
 
 type Ctx = {

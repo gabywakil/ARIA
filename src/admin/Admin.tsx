@@ -5,7 +5,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Icon, type IconName } from '../components/Icon'
 import { Logo } from '../components/Logo'
-import { CATEGORIES, fromPrice, imageSrc, money, priceLabel, type Category, type Product, type Variant } from '../data/products'
+import { CATEGORIES, imageSrc, money, priceLabel, type Category, type Product, type Variant } from '../data/products'
 import { docName, useCart, type Invoice } from '../state/cart'
 import { ORDER_STATUSES, useStore, type AllyRequest, type Lead, type OrderStatus } from '../state/store'
 import { Timeline } from '../components/Timeline'
@@ -176,7 +176,7 @@ export default function Admin() {
 const HINTS: Record<string, string> = {
   Productos: 'Publica, edita precios y fotos, u oculta productos de la web.',
   Solicitudes: 'Solicitudes que llegaron desde la web: revísalas, cotiza y avanza su estado.',
-  Clientes: 'Quién te compró y quién te pidió cotización.',
+  Clientes: 'Quién tiene cuenta y quién te envió solicitudes.',
   Aliados: 'Solicitudes para ser aliado de ARIA.',
   Contenido: 'Textos y datos de contacto que se ven en la web.',
 }
@@ -193,6 +193,15 @@ function Head({ title, lead, children }: { title: string; lead?: string; childre
   )
 }
 
+/** Mensaje de WhatsApp listo según el paso en que va la solicitud */
+const WA_BY_STATUS: Partial<Record<string, (n: string, num: string) => string>> = {
+  'Solicitud recibida': (n, num) => `¡Hola ${n}! Te escribimos de ARIA. Recibimos tu solicitud ${num} y ya la estamos revisando. ¿Nos confirmas cantidades y si es para ti o para una empresa?`,
+  'En revisión': (n, num) => `¡Hola ${n}! Seguimos con tu solicitud ${num}. En breve te enviamos la cotización con precio, disponibilidad y tiempo de entrega.`,
+  'Cotización enviada': (n, num) => `¡Hola ${n}! Te enviamos la cotización de tu solicitud ${num}. ¿La revisaste? Cuando la apruebes coordinamos el pago y la entrega.`,
+  'En logística': (n, num) => `¡Hola ${n}! Tu solicitud ${num} fue aprobada: estamos revisando y embalando tu pedido.`,
+  Despachado: (n, num) => `¡Hola ${n}! Tu pedido de la solicitud ${num} ya salió. ¡Gracias por confiar en ARIA!`,
+}
+
 /* ------------------------------------------------------------------ resumen */
 
 const DAY = 86400000
@@ -204,7 +213,6 @@ function Dashboard() {
   const porAtender = facturas.filter((f) => !['Despachado', 'Cancelado'].includes(statusOf(f.number))).length
   const clientes = new Set(invoices.map((i) => i.customer.doc.toUpperCase())).size
   const pendientesAliados = data.allies.filter((a) => a.status === 'Nueva').length
-  const sinPrecio = allProducts.filter((p) => fromPrice(p) === null).length
 
   // Pedidos y cotizaciones de los últimos 7 días
   const now = new Date(); now.setHours(0, 0, 0, 0)
@@ -257,7 +265,7 @@ function Dashboard() {
               {byCat.map((x, i) => <li key={x.c}><i style={{ background: COLORS[i % COLORS.length] }} />{x.c}<b className="num">{x.n}</b></li>)}
             </ul>
           </div>
-          {sinPrecio ? <p className="field__hint" style={{ marginTop: 12 }}>{sinPrecio} productos sin precio salen “Por cotizar” en el recibo.</p> : null}
+          {allProducts.filter((p) => !p.image).length ? <p className="field__hint" style={{ marginTop: 12 }}><Link className="link" to="/admin/productos">{allProducts.filter((p) => !p.image).length} productos sin foto</Link> están ocultos de la web hasta que les subas una.</p> : null}
         </section>
       </div>
       <div className="adm-grid">
@@ -331,19 +339,23 @@ function Products() {
   const [params] = useSearchParams()
   const [q, setQ] = useState(params.get('q') ?? '')
   const [cat, setCat] = useState<'Todas' | Category>('Todas')
+  const [only, setOnly] = useState<'' | 'foto' | 'ocultos' | 'minimo'>('')
   const [editing, setEditing] = useState<Product | null>(null)
   const [undo, setUndo] = useState<Product | null>(null)
   const [limit, setLimit] = useState(40)
   const dq = useDeferredValue(norm(q))
   const list = useMemo(
-    () => allProducts.filter((p) => (cat === 'Todas' || p.category === cat) && (!dq || norm(`${p.name} ${p.brand} ${p.sub ?? ''} ${p.variants?.map((v) => v.code).join(' ') ?? ''}`).includes(dq))),
-    [allProducts, cat, dq],
+    () => allProducts.filter((p) =>
+      (cat === 'Todas' || p.category === cat) &&
+      (only !== 'foto' || !p.image) && (only !== 'ocultos' || p.hidden) && (only !== 'minimo' || p.minOrder) &&
+      (!dq || norm(`${p.name} ${p.brand} ${p.sub ?? ''} ${p.highlight} ${p.variants?.map((v) => v.code).join(' ') ?? ''}`).includes(dq))),
+    [allProducts, cat, dq, only],
   )
   const undoTimer = useRef(0)
 
   return (
     <>
-      <Head title="Productos" lead={`${allProducts.length.toLocaleString('es-VE')} productos. Lo que cargues aquí aparece de inmediato en la web.`}>
+      <Head title="Productos" lead={`${allProducts.length.toLocaleString('es-VE')} productos. Lo que cargues aquí aparece de inmediato en la web. Los precios son internos: en la web no se muestran.`}>
         <button className="btn" onClick={() => setEditing(EMPTY_PRODUCT())}><Icon name="plus" size={18} /> Nuevo producto</button>
       </Head>
       <div className="adm-tools">
@@ -357,12 +369,17 @@ function Products() {
             <button key={c} className="seg__opt seg__opt--sm" aria-pressed={cat === c} onClick={() => { setCat(c); setLimit(40) }}>{c}</button>
           ))}
         </div>
+        <div className="seg adm-tools__seg" role="group" aria-label="Mostrar solo">
+          {([['', 'Todos'], ['foto', `Sin foto (${allProducts.filter((p) => !p.image).length})`], ['ocultos', `Ocultos (${allProducts.filter((p) => p.hidden).length})`], ['minimo', 'Pedido mínimo']] as const).map(([k, l]) => (
+            <button key={k} className="seg__opt seg__opt--sm" aria-pressed={only === k} onClick={() => { setOnly(k); setLimit(40) }}>{l}</button>
+          ))}
+        </div>
       </div>
       <div className="card card--flush">
         <div className="scrollx">
           <table className="ptable">
             <thead>
-              <tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Inventario</th><th>Visible</th><th><span className="vh">Acciones</span></th></tr>
+              <tr><th>Producto</th><th>Categoría</th><th>Precio interno</th><th>Inventario</th><th>Visible</th><th><span className="vh">Acciones</span></th></tr>
             </thead>
             <tbody>
               {list.slice(0, limit).map((p) => (
@@ -550,8 +567,12 @@ function Editor({ product, onClose, onSave }: { product: Product; onClose: () =>
           </div>
           <div className="form__row">
             <label className="field">
-              <span className="field__label">Precio en US$</span>
-              <input className="input" type="number" min={0} step="0.01" inputMode="decimal" value={p.price ?? ''} onChange={(e) => set('price', e.target.value === '' ? null : Number(e.target.value))} placeholder="Vacío = a consultar" />
+              <span className="field__label">Precio interno en US$ (no se muestra en la web)</span>
+              <input className="input" type="number" min={0} step="0.01" inputMode="decimal" value={p.price ?? ''} onChange={(e) => set('price', e.target.value === '' ? null : Number(e.target.value))} placeholder="Opcional, para tus cotizaciones" />
+            </label>
+            <label className="field">
+              <span className="field__label">Pedido mínimo acumulado (US$)</span>
+              <input className="input" type="number" min={0} step="1" value={p.minOrder ?? ''} onChange={(e) => set('minOrder', e.target.value === '' ? undefined : Number(e.target.value))} placeholder="Vacío = sin mínimo" />
             </label>
             <label className="field"><span className="field__label">Inventario</span><input className="input" type="number" min={0} value={p.stock ?? ''} onChange={(e) => set('stock', e.target.value === '' ? undefined : Number(e.target.value))} /></label>
           </div>
@@ -689,7 +710,7 @@ function Orders() {
                 <div className="totals__grand"><span>Total</span><span>{money(open.total)}</span></div>
               </div>
               <div className="ally__act">
-                <a className="btn btn--sm" href={waLink(open.customer.phone, `Hola ${open.customer.name}, te escribimos de ARIA por tu ${open.kind === 'Factura' ? 'pedido' : 'cotización'} ${open.number}.`)} target="_blank" rel="noreferrer"><Icon name="chat" size={16} /> Escribir</a>
+                <a className="btn btn--sm" href={waLink(open.customer.phone, WA_BY_STATUS[statusOf(open.number)]?.(open.customer.name.split(' ')[0], open.number) ?? `Hola ${open.customer.name}, te escribimos de ARIA por tu solicitud ${open.number}.`)} target="_blank" rel="noreferrer"><Icon name="chat" size={16} /> Escribir</a>
                 <Link className="btn btn--line btn--sm" to={`/recibo/${open.number}`} target="_blank">Abrir el documento</Link>
               </div>
             </div>
@@ -717,6 +738,7 @@ type Customer = {
 
 function useCustomers(): Customer[] {
   const invoices = useInvoices()
+  const accounts = useAccounts()
   const { statusOf } = useStore()
   return useMemo(() => {
     const map = new Map<string, Customer>()
@@ -732,8 +754,29 @@ function useCustomers(): Customer[] {
       c.orders.push(i)
       if (i.kind === 'Factura' && statusOf(i.number) !== 'Cancelado') c.spent += i.total
     }
+    // Cuentas registradas (aunque todavía no hayan enviado una solicitud)
+    for (const a of accounts) {
+      const doc = (a.doc || a.email).toUpperCase()
+      if (!map.has(doc) && ![...map.values()].some((c) => c.email.toLowerCase() === a.email.toLowerCase()))
+        map.set(doc, { doc: a.doc || '—', name: a.name, phone: a.phone, email: a.email, place: '', orders: [], spent: 0, last: a.created ?? '' })
+    }
     return [...map.values()]
-  }, [invoices, statusOf])
+  }, [invoices, statusOf, accounts])
+}
+
+type Account = { name: string; email: string; phone: string; doc: string; created?: string }
+/** Clientes con cuenta: de Supabase (tabla profiles) o, en modo demostración, de este navegador */
+function useAccounts(): Account[] {
+  const [list, setList] = useState<Account[]>([])
+  useEffect(() => {
+    if (db) {
+      void db.from('profiles').select('name,email,phone,doc,created_at').order('created_at', { ascending: false }).then(({ data }) =>
+        setList(((data ?? []) as (Account & { created_at: string })[]).map((x) => ({ ...x, created: new Date(x.created_at).toLocaleDateString('es-VE', { day: '2-digit', month: 'short', year: 'numeric' }) }))))
+    } else {
+      try { setList(JSON.parse(localStorage.getItem('aria:accounts:v1') ?? '[]')) } catch { setList([]) }
+    }
+  }, [])
+  return list
 }
 
 function toCsv(rows: Customer[]) {
@@ -763,7 +806,7 @@ function Customers() {
 
   return (
     <>
-      <Head title="Clientes" lead="Se guardan solos con cada compra o cotización. El cliente no necesita crear cuenta.">
+      <Head title="Clientes" lead="Aparecen solos al crear su cuenta en la web o al enviar una solicitud.">
         {tab === 'Compradores' && list.length ? <button className="btn btn--line btn--sm" onClick={download}><Icon name="download" size={16} /> Exportar a Excel (CSV)</button> : null}
       </Head>
       <div className="seg" role="group" aria-label="Tipo de cliente" style={{ marginBottom: 18 }}>
@@ -919,8 +962,8 @@ function Content() {
       <div className="adm-grid">
         <form className="card form" onSubmit={(e) => { e.preventDefault(); setContent(f); setSaved(true) }}>
           <h2 className="card__t">Portada</h2>
-          {field('announcement', 'Aviso pequeño sobre el título')}
-          {field('heroTitle', 'Título principal')}
+          {field('announcement', 'Frase pequeña sobre el título')}
+          {field('heroTitle', 'Título principal (lo que va después de " | " sale en verde)')}
           {field('heroLead', 'Texto bajo el título', true)}
           <h2 className="card__t" style={{ marginTop: 8 }}>Contacto</h2>
           <div className="form__row">{field('phone', 'Teléfono')}{field('whatsapp', 'WhatsApp (solo números, con 58)')}</div>
@@ -936,7 +979,7 @@ function Content() {
           <h2 className="card__t">Vista previa de la portada</h2>
           <div className="preview">
             <span className="tag">{f.announcement}</span>
-            <p className="preview__t display">{f.heroTitle}</p>
+            <p className="preview__t display">{f.heroTitle.split(' | ')[0]} <span style={{ color: 'var(--green)' }}>{f.heroTitle.split(' | ')[1] ?? ''}</span></p>
             <p className="muted">{f.heroLead}</p>
           </div>
           <hr className="rule" style={{ margin: '24px 0' }} />

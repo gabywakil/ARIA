@@ -37,12 +37,12 @@ function Hero() {
       <div className="wrap th__in">
         <p className="th__eyebrow">Evolución y sostenibilidad · Propósito en cada entrega</p>
         <h1 className="th__title">
-          Elige lo que necesitas.
-          <span>Nosotros te lo llevamos.</span>
+          Procura y suministros
+          <span>a tu alcance.</span>
         </h1>
         <p className="th__lead">
-          Procura y suministros para personas, empresas e industria. Eliges en la web, te llega tu recibo al correo y un asesor
-          coordina contigo el pago y la entrega.
+          Atendemos requerimientos personales, corporativos e industriales. Selecciona tus productos en la web, recibe tu orden por
+          correo y coordina el pago y la entrega con atención personalizada.
         </p>
         <div className="th__cta">
           <Link to="/catalogo" className="tbtn tbtn--fill">Hacer una solicitud</Link>

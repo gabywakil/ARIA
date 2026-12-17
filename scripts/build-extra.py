@@ -88,9 +88,9 @@ for i, x in enumerate(F):
         sec = old.get(rows[0]['code']) or (x['section'].strip().capitalize() if x['section'] and x['section'] != 'MUNDO' else 'Otras herramientas')
         sec = sec[:1].upper() + sec[1:].lower()
     nexon = x['brand'] == 'Nexon'
-    variants = [dict(code=r['code'], size=r['size'], price=None if nexon else r['price']) for r in rows]
+    variants = [dict(code=r['code'], size=r['size'], price=None) for r in rows]  # sin precios: llegan en el recibo
     pr = dict(id=200000 + i, slug=slug(f"{x['brand']}-{title}-{rows[0]['code']}"), category='Ferretería', sub=sec, brand=x['brand'], name=title,
-              price=None if (nexon or len(variants) > 1) else variants[0]['price'], image=f"cat:f/{x['img']}" if x.get('img') else '', condition='Nuevo',
+              price=None, image=f"cat:f/{x['img']}" if x.get('img') else '', condition='Nuevo',
               highlight=(f"{len(variants)} medidas, desde el código {variants[0]['code']}" if len(variants) > 1 else f"Código {variants[0]['code']}"),
               description=(', '.join(x['features'][:2]) + '.') if x.get('features') else f"{title} {x['brand']}.", specs={'Sección': sec, 'Marca': x['brand']})
     if x.get('features'): pr['features'] = x['features']
